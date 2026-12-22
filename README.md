@@ -8,17 +8,17 @@ Rather than replacing recurrence and sparse expert routing with a dense toy tran
 
 ## Results at a glance
 
-*Status as of December 22, 2026. Sprint 28 is in progress and excluded from verified results.*
+*Status as of December 22, 2026, after Sprint 28 disposition. A 41M-token continuation completed but failed the quality gate; Sprint 27 remains the verified 38M checkpoint. Sprint 29 is a running no-save learning-rate comparison; no results yet.*
 
 - **38.0M predicted training tokens**, 149,016 optimizer updates, with a validated model/optimizer checkpoint and live data-stream reentry.
 - **5.4252 packed held-out next-token loss**, versus 5.4383 for the same token budget at a higher learning rate. On two fixed overlap-screened document panels, the lower-rate run also wins by 0.00438 and 0.00474 bits/byte.
-- **Local hardware only:** approximately 7.51–7.52 GB peak active MLX allocation in recent checks, approximately 270 training tokens/s in the current continuation. System memory and swap are measured separately.
+- **Local hardware only:** approximately 7.51–7.52 GB peak active MLX allocation in recent checks, approximately 270 training tokens/s in the recent continuation. System memory and swap are measured separately.
 
 ![Two verified results: packed held-out loss across 32M, 35M and 38M tokens, and paired gains for the lower learning rate.](docs/research-results.svg)
 
 [Read the research report](docs/RESEARCH-REPORT.md) · [Machine-readable results](docs/research-results.json) · [Publication readiness](docs/RELEASE-READINESS.md)
 
-The strongest result so far is the **controlled learning-rate comparison**, not the absolute loss. A numerical failure mode in BF16 optimizer-state decay is reproducible, but tested repairs were inconclusive or hurt local held-out quality. We retain negative results instead of quietly replacing them.
+**More training is not automatically better.** Sprint 28 reached 41.0M predicted tokens but packed held-out loss worsened from 5.4252 to 5.4289. Its prior-mask paired document evaluation also failed the quality gate; the 41M weights were retired, not promoted. The strongest result so far remains the **controlled learning-rate comparison**, not the absolute loss. A numerical failure mode in BF16 optimizer-state decay is reproducible, but tested repairs were inconclusive or hurt local held-out quality. We retain negative results instead of quietly replacing them.
 
 ## Model design
 

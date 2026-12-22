@@ -24,4 +24,4 @@ Keep local records intact. For a public packet, select the five research documen
 
 ## Reviewer path
 
-Start at [README](../README.md), then read the matched-budget result, numerical finding and next-test proposal in the [research report](RESEARCH-REPORT.md). Inspect [research-results.json](research-results.json) for numeric values and original receipt fingerprints. At this cutoff the verified checkpoint is S27; Sprint 28 is still running. No weight release, public-repository visibility, or independent reproduction is asserted.
+Start at [README](../README.md), then read the matched-budget result, numerical finding and next-test proposal in the [research report](RESEARCH-REPORT.md). Inspect [research-results.json](research-results.json) for numeric values and original receipt fingerprints. At this cutoff the verified checkpoint is S27; Sprint 28 completed but was not promoted, and Sprint 29 is running without a result. This repository is a public documentation-only research showcase; there is no weight release, code release, or independent reproduction.

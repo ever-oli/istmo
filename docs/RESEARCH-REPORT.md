@@ -49,7 +49,16 @@ The subsequent S25 durable continuation beat its 32M parent on both overlap-scre
 | **S27 vs S26** | **Original (140)** | **1.813481 → 1.809098** | **+0.004384** | **[0.003673, 0.004925]** | **115** |
 | **S27 vs S26** | **Screened secondary (83)** | **1.721083 → 1.716348** | **+0.004735** | **[0.004011, 0.005407]** | **75** |
 
-S27's strict local reload reloaded model, optimizer and carry; the next no-save update (step 149,017) had finite loss 4.98827 and changed 1,307 elements in the witnessed query-projection tensor. Peak active MLX allocation was 7.510 GB, no swap growth in that probe. The subsequent S28 continuation separately passed actual live pinned-source reentry at chunk index 149,022 (row 34,931). S28 is running toward 40,998,900 predicted tokens; neither its transient metrics nor its intended endpoint are a verified quality result.
+S27's strict local reload reloaded model, optimizer and carry; the next no-save update (step 149,017) had finite loss 4.98827 and changed 1,307 elements in the witnessed query-projection tensor. Peak active MLX allocation was 7.510 GB, no swap growth in that probe. The subsequent S28 continuation separately passed actual live pinned-source reentry at chunk index 149,022 (row 34,931). S28 then completed 160,780 updates / 40,998,900 predicted tokens, with exit code 0 at the planned step limit. Its packed held-out loss worsened from S27's 5.425186 to 5.428927. Its strict local reload passed at step 160,781 (finite loss 4.911893, 805 changed query-projection elements, 7.519 GB peak active MLX allocation, zero swap growth). The corrected offline scorer reproduced the recorded packed loss within 1.78e-9. Despite successful completion and reload, the candidate failed the held-out quality gate.
+
+| S28 vs verified S27 (prior masks; provisional) | Control → candidate BPB | Gain BPB | Paired 95% CI | Docs improved |
+|---|---|---:|---|---:|
+| Original (140) | 1.809098 → 1.810386 | −0.001288 | [−0.002350, −0.000047] | 64 |
+| Prior screened secondary (83) | 1.716348 → 1.716533 | −0.000186 | [−0.001763, +0.001489] | 42 |
+
+The new ordered source suffix (rows 34,931–37,614 inclusive) was **not overlap-audited**, so neither S28 panel is newly screened; the secondary mask is the earlier S27 mask. The original panel's provisional paired interval favored the parent, secondary was inconclusive, and the packed loss worsened. No extra overlap download was warranted for this failed promotion. The candidate's model and optimizer tensors were retired (3,698,607,778 bytes); state, scores and logs were preserved. **S27 is still the sole verified active checkpoint.** A training completion and a resumable save are necessary, not sufficient, conditions for promotion.
+
+S29 is a no-save, matched-trajectory AdamW LR ablation from S27: 1.5e-4 versus 1e-4, 512 optimizer updates / 130,560 predicted tokens per arm, plus a shared 120-second comparison. It is running at the report cutoff; no quality result or later training run is asserted.
 
 ## 4. Negative results and numerical investigation
 
@@ -78,6 +87,7 @@ The local checkout's core implementation consists of `configs/istmo1.json`, `ist
 For a reader reviewing the numerical results without executing the model, all table values are present in the JSON, including the confidence intervals and source receipt hashes. Selected record identities:
 - S25: `2026-12-21-sprint25-durable-replay/overlap-137252/paired-screened.json`.
 - S27: `2026-12-21-sprint27-lr15e5-replacement/overlap-149016/paired-screened.json` and `result/audit.json` under that audit directory (row and transport accounting).
+- S28: `2026-12-22-sprint28-38m-to-41m-r1/paired-local-scores-corrected/paired-provisional.json`, `strict-reload/run.jsonl`, and `failed-retirement-result.json` under that run directory (provisional paired results, resumability and failed-candidate retirement).
 - S24B: `2026-12-20-s24b-lr-extension-r1/paired-lr-result.json`.
 - Negative results: respective `2026-12-20-muon-attention-pilot-r2`, `2026-12-20-attention-swa-pilot`, `2026-12-21-fp32-expert-v-pilot`, `2026-12-21-adam-v-stochastic-round-pilot` records.
 
@@ -89,6 +99,6 @@ For a reader reviewing the numerical results without executing the model, all ta
 - **Systems scope:** the hardware results refer to one 16 GB Apple M4 and local MLX runs. Active allocation is not system-wide RAM; OS pressure, actual elapsed time and swap matter.
 - **Uncertainty:** matched replay does not guarantee bit-identical GPU training; paired document intervals do not measure seed variance. Fresh seeds and independent replication are important before generalizing.
 
-Next, pre-register a genuinely untouched text panel and blinded generation tests (including repetition and exact copying). Build a matched-parameter/active-compute baseline, compare equal token and equal elapsed-time budgets under identical memory guards, and publish controlled wins **and failures**. A 100M-token milestone is a useful operational target, not by itself a scientific success criterion.
+Next, pre-register a genuinely untouched text panel and blinded generation tests (including repetition and exact copying). The primary report [INTELLECT-5-mini: Automating Pretraining Research](https://www.primeintellect.ai/pretraining) (Bakouch, Müller and Goon, 22 December 2026) motivates comparing candidates on a shared, filtered evaluation and reporting compute-normalized comparisons and ablations. That report evaluated 82 checkpoints alongside 27 other base models on its filtered UncheatableEval; Istmo has not implemented or reproduced that benchmark. For Istmo, freeze a shared document mask independently of candidate losses before scoring either arm; do not condition exclusion on a candidate's apparent performance. Build a matched-parameter/active-compute baseline, compare equal token and equal elapsed-time budgets under identical memory guards, and publish controlled wins **and failures**. A 100M-token milestone is a useful operational target, not by itself a scientific success criterion.
 
 The current packet is **work in progress**, not a paper submission, model release, or signed-off reproducibility package.

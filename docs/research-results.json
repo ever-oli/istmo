@@ -1,5 +1,5 @@
 {
-  "current_training": "S28 in progress; no verified result reported",
+  "current_training": "S29 no-save matched learning-rate ablation running at documentation cutoff; no outcomes reported",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -11,6 +11,10 @@
     "pretrain/run_records/2026-12-21-sprint27-lr15e5-replacement/overlap-149016/paired-screened.json": "9475ca29b9e5a8d313e260d5dae34ee19d1417991fbb3d185dfc01a342d0b270",
     "pretrain/run_records/2026-12-21-sprint27-lr15e5-replacement/overlap-149016/result/audit.json": "07dc350fa4daf31edbabb51a722c2a6c8fd7f414092809e59835137deeb7fee7",
     "pretrain/run_records/2026-12-21-sprint27-lr15e5-replacement/strict-reload/run.jsonl": "6e87907e387429978bdfd80da2debe574d6c0d7115f1af0f62e8c4e6639c04be",
+    "pretrain/run_records/2026-12-22-sprint28-38m-to-41m-r1/exit-code": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "pretrain/run_records/2026-12-22-sprint28-38m-to-41m-r1/failed-retirement-result.json": "8a439ed8d5224e19f838c065784b7bb20c6cf3301069ccc4f0446fe5248da168",
+    "pretrain/run_records/2026-12-22-sprint28-38m-to-41m-r1/paired-local-scores-corrected/paired-provisional.json": "2efbb1c66b60411f2857baf431eded07ae0e22d5c915b3568853346dd409ca07",
+    "pretrain/run_records/2026-12-22-sprint28-38m-to-41m-r1/strict-reload/run.jsonl": "aa32993b296a53b7fb343ab00ddef5138e8570934b0afa6440019ebe8f15830b",
     "pretrain/runs/pretrain-s1-sprint22-from-113724/metrics.jsonl": "d0ed852f9c79cd64365fde1888d728ba4f37050c314ca8acba836685cac94289",
     "pretrain/runs/pretrain-s1-sprint22-from-113724/summary.json": "da64cfc3d930346b2466f69fc5338553b26ab005127b9e3cd55b8acbe7c5a9e4",
     "pretrain/runs/pretrain-s1-sprint25-durable-replay-from-125488/metrics.jsonl": "fd16a17cd989a80df47ff97f9a1b31bb59fa6e20e7dd5633aac0eab856358ff7",
@@ -18,7 +22,9 @@
     "pretrain/runs/pretrain-s1-sprint26-retry1-from-137252/metrics.jsonl": "bbb11e7466abf310f41512fb71d02de9567c310b49f2da40c33e7d5d38222719",
     "pretrain/runs/pretrain-s1-sprint26-retry1-from-137252/summary.json": "3be02bdedd0e9ddc31c5717ab9c27d4ee0782732a11f54e28dc9c002121c9c87",
     "pretrain/runs/pretrain-s1-sprint27-lr15e5-from-137252/metrics.jsonl": "e31e04c3d073a4fc871288973bfeea2ca35e07ce92cdf1601aa7f6986d3204d5",
-    "pretrain/runs/pretrain-s1-sprint27-lr15e5-from-137252/summary.json": "bc993daffa4c864cd082cc89330c3d1b1f9e67b16cc3b3d34faa9dfc7719b0f3"
+    "pretrain/runs/pretrain-s1-sprint27-lr15e5-from-137252/summary.json": "bc993daffa4c864cd082cc89330c3d1b1f9e67b16cc3b3d34faa9dfc7719b0f3",
+    "pretrain/runs/pretrain-s1-sprint28-lr15e5-from-149016/metrics.jsonl": "e6ccd861da32f0762b8625279375bfd9e3ca5010f8215bf8a1c654e4a1cdf4bb",
+    "pretrain/runs/pretrain-s1-sprint28-lr15e5-from-149016/summary.json": "78c84e8c776e09b656242efeb3a019332e3ee4efdf856e54980d97dfc2e76be4"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -77,6 +83,58 @@
       "uniform_bpb": 1.81719685249796
     }
   },
+  "rejected_continuation_s28": {
+    "active_verified_step": 149016,
+    "control_packed_eval_loss": 5.425186422653496,
+    "disposition": "rejected_after_quality_gate; candidate tensors retired, state and scores preserved",
+    "exit_code": 0,
+    "lr": 0.00015,
+    "packed_eval_loss": 5.428927063476294,
+    "paired_evaluation": {
+      "new_suffix_audit_performed": false,
+      "panels": {
+        "original": {
+          "after_bpb": 1.8103861486259005,
+          "before_bpb": 1.809097692084341,
+          "ci95": [
+            -0.002350446338414873,
+            -4.7212999877698305e-05
+          ],
+          "docs": 140,
+          "gain_bpb": -0.001288456541559556,
+          "improved_docs": 64
+        },
+        "second": {
+          "after_bpb": 1.7165332674217775,
+          "before_bpb": 1.7163476076800408,
+          "ci95": [
+            -0.0017634831923803232,
+            0.0014887290177495749
+          ],
+          "docs": 83,
+          "gain_bpb": -0.00018565974173669455,
+          "improved_docs": 42
+        }
+      },
+      "rows_pending_inclusive": [
+        34931,
+        37614
+      ],
+      "status": "provisional_missing_new_overlap_screen"
+    },
+    "predicted_tokens": 40998900,
+    "retired_bytes": 3698607778,
+    "step": 160780,
+    "stop_reason": "max steps",
+    "strict_reload": {
+      "changed_q_projection_elements": 805,
+      "loss": 4.911893367767334,
+      "peak_mlx_bytes": 7518975948,
+      "saved": false,
+      "step": 160781,
+      "swap_growth_mb": 0.0
+    }
+  },
   "s24b_lr_comparison": {
     "original": {
       "ci95": [
@@ -116,6 +174,19 @@
     "rows_read": 2832,
     "secondary_remaining": 83,
     "tail_verified_chunks": 64
+  },
+  "s29_design": {
+    "checkpoints_written_by_ablation": false,
+    "fixed_time_seconds": 120,
+    "lrs": [
+      0.00015,
+      0.0001
+    ],
+    "matched_predicted_tokens_each": 130560,
+    "matched_updates_each": 512,
+    "parent_step": 149016,
+    "results_reported": false,
+    "status": "running at documentation cutoff"
   },
   "screened_pairs": {
     "S25_vs_S22": {

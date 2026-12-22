@@ -22,5 +22,5 @@
 <g font-size="11" fill="#546477" text-anchor="middle"><text x="500" y="263">0</text><text x="610" y="263">.002</text><text x="720" y="263">.004</text><text x="830" y="263">.006</text></g>
 <text x="667" y="285" fill="#546477" font-size="11" text-anchor="middle">Error bars: paired 95% document-bootstrap CI</text>
 <path d="M26 299H852" stroke="#dbe1e8"/>
-<text x="28" y="321" font-size="11" fill="#546477">December 22, 2026 · fixed panels, same mask within each contrast · S28 excluded (in progress)</text>
+<text x="28" y="321" font-size="11" fill="#546477">December 22, 2026 · fixed panels, same mask within each contrast · 41M candidate rejected (not plotted)</text>
 </g></svg>
