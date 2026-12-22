@@ -1,0 +1,27 @@
+# Publication readiness
+
+**Status: research packet prepared; code/data/weight release not yet audited.**
+
+The repository currently contains a self-contained research narrative, machine-readable scalar results and a figure. A reader can inspect those without accessing experiment data or a Mac. The development checkout also has local-only training code and operational records; their presence does not grant distribution rights.
+
+## Curated source release checklist
+
+1. Review and explicitly allowlist `pyproject.toml`, `configs/istmo1.json`, the core `istmo/` Python modules, and `vendor/inkling2/` + `vendor/compat.py`. Confirm origin and exact upstream revision; preserve `vendor/LICENSE.mlx-vlm` and verify every vendored dependency's license/notice. Set a root project license only with the author's choice. Check the source model's tokenizer, frozen vision and derivative-weight license separately; code and model weights may have different terms.
+2. Review the actual S25 and S27 overlays (`s23_train_overlay.py`), scoped arm, supervisor, parent-pin and strict reload code; the S27 overlap audit and paired scoring code; the S24B LR arm, Muon/SWA pilots and both optimizer-state precision pilots. Extract portable code and explicit arguments into a reviewed reproducibility directory. Do not publish hardcoded local paths, launch credentials, user message identifiers or process-control settings.
+3. Pin and document dependency versions (Python, MLX and numerical/data packages) and confirm a clean-environment CPU/static smoke test plus a guarded Mac training smoke test before presenting a run command as independently verified.
+4. Review dataset, tokenizer and held-out licenses and provenance. Publish IDs/hashes, mask algorithm, row ranges and metric definitions where permitted, not raw examples. Confirm no held-out text is accidentally exposed in logs, prompts, generation samples or queued token files.
+5. Secret/privacy scan the exact allowlisted diff and full proposed git history, including notebooks, dotenv/config, URLs, API keys, authentication tokens, signed URLs and hidden metadata. Run a file-size audit. Confirm source license, data rights, and writer intent before external sharing.
+6. Extend this public documentation-only repository with a curated source commit only after the above review. No training source or weights are included in this showcase; a separate review remains necessary before a source or model release.
+
+## Exclude from an initial publication
+
+- `.venv/`, all weight/optimizer/checkpoint tensors, `weights/`, `pretrain/checkpoints*/`, backups, scratch and diagnostic tensors.
+- Dataset caches, `pretrain/eval/`, queue contents, raw streams, token sequences, full audit ledgers, unreviewed state JSON, training samples, logs and raw run directories.
+- Local-only `swanlog/`, stream hardware/OBS details, credentials, unpublished personal learning/blog transcripts, user-specific handoff files and identifiers.
+- Any generated media, upstream source or assets whose distribution permissions have not been independently checked.
+
+Keep local records intact. For a public packet, select the five research documentation files explicitly rather than running `git add .`. The [research report](RESEARCH-REPORT.md) and [scalar evidence](research-results.json) disclose limitations and evidence scope, not raw data or unpublished artifacts.
+
+## Reviewer path
+
+Start at [README](../README.md), then read the matched-budget result, numerical finding and next-test proposal in the [research report](RESEARCH-REPORT.md). Inspect [research-results.json](research-results.json) for numeric values and original receipt fingerprints. At this cutoff the verified checkpoint is S27; Sprint 28 is still running. No weight release, public-repository visibility, or independent reproduction is asserted.

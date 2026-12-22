@@ -1,0 +1,257 @@
+{
+  "current_training": "S28 in progress; no verified result reported",
+  "original_receipt_sha256": {
+    "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
+    "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
+    "pretrain/run_records/2026-12-20-s24b-lr-extension-r1/paired-lr-result.json": "e6e04cbf623d4e3522f168c3b347c05ebc0ba3d61b393aed08d67fdd73b47298",
+    "pretrain/run_records/2026-12-21-adam-v-stochastic-round-pilot/parity.jsonl": "4b3fe08d0abf5c23add6da1ccc04cf6e36b6c36943d8f9a207756b114436209d",
+    "pretrain/run_records/2026-12-21-adam-v-stochastic-round-pilot/result.json": "e2ea1ed38d4960586383978c75ef51e52f61123330100b7c9c106c8a7b4298c7",
+    "pretrain/run_records/2026-12-21-fp32-expert-v-pilot/result.json": "547571b98ac6ce61f327b568bb76d21bd428a2132f2483e33bdd0407c2a129d6",
+    "pretrain/run_records/2026-12-21-sprint25-durable-replay/overlap-137252/paired-screened.json": "2d9658366efd36cf2523fff0b51900b455c203047563e70d29ba63d030755282",
+    "pretrain/run_records/2026-12-21-sprint27-lr15e5-replacement/overlap-149016/paired-screened.json": "9475ca29b9e5a8d313e260d5dae34ee19d1417991fbb3d185dfc01a342d0b270",
+    "pretrain/run_records/2026-12-21-sprint27-lr15e5-replacement/overlap-149016/result/audit.json": "07dc350fa4daf31edbabb51a722c2a6c8fd7f414092809e59835137deeb7fee7",
+    "pretrain/run_records/2026-12-21-sprint27-lr15e5-replacement/strict-reload/run.jsonl": "6e87907e387429978bdfd80da2debe574d6c0d7115f1af0f62e8c4e6639c04be",
+    "pretrain/runs/pretrain-s1-sprint22-from-113724/metrics.jsonl": "d0ed852f9c79cd64365fde1888d728ba4f37050c314ca8acba836685cac94289",
+    "pretrain/runs/pretrain-s1-sprint22-from-113724/summary.json": "da64cfc3d930346b2466f69fc5338553b26ab005127b9e3cd55b8acbe7c5a9e4",
+    "pretrain/runs/pretrain-s1-sprint25-durable-replay-from-125488/metrics.jsonl": "fd16a17cd989a80df47ff97f9a1b31bb59fa6e20e7dd5633aac0eab856358ff7",
+    "pretrain/runs/pretrain-s1-sprint25-durable-replay-from-125488/summary.json": "dfd70ab03462372a6e321662801d6aa9c106f816436a34f0a6f0cd605bb48b49",
+    "pretrain/runs/pretrain-s1-sprint26-retry1-from-137252/metrics.jsonl": "bbb11e7466abf310f41512fb71d02de9567c310b49f2da40c33e7d5d38222719",
+    "pretrain/runs/pretrain-s1-sprint26-retry1-from-137252/summary.json": "3be02bdedd0e9ddc31c5717ab9c27d4ee0782732a11f54e28dc9c002121c9c87",
+    "pretrain/runs/pretrain-s1-sprint27-lr15e5-from-137252/metrics.jsonl": "e31e04c3d073a4fc871288973bfeea2ca35e07ce92cdf1601aa7f6986d3204d5",
+    "pretrain/runs/pretrain-s1-sprint27-lr15e5-from-137252/summary.json": "bc993daffa4c864cd082cc89330c3d1b1f9e67b16cc3b3d34faa9dfc7719b0f3"
+  },
+  "pilot_original_panel": {
+    "fp32_selected_v": {
+      "docs": 140,
+      "fp32_v_bpb": 1.811080823035548,
+      "gain_bpb": 0.00011026561920848653,
+      "improved_docs": 68,
+      "paired_doc_ci95": [
+        -0.0001738211056558995,
+        0.00047590832001296116
+      ],
+      "stock_bpb": 1.8111910886547564
+    },
+    "muon_vs_preserved": {
+      "candidate_bpb": 1.8191077322543419,
+      "docs": 140,
+      "docs_improved": 51,
+      "gain_bpb": -0.000971000770040753,
+      "paired_document_bootstrap_ci95": [
+        -0.0017680709649276949,
+        -0.0003852361755069893
+      ],
+      "reference_bpb": 1.818136731484301
+    },
+    "reset_vs_preserved": {
+      "candidate_bpb": 1.86274380102506,
+      "docs": 140,
+      "docs_improved": 0,
+      "gain_bpb": -0.04460706954075899,
+      "paired_document_bootstrap_ci95": [
+        -0.04769535188051093,
+        -0.04218838404654362
+      ],
+      "reference_bpb": 1.818136731484301
+    },
+    "stochastic_rounding_v": {
+      "docs": 140,
+      "gain_bpb": -0.001245508613986102,
+      "improved_docs": 46,
+      "paired_doc_ci95": [
+        -0.0015764493560598337,
+        -0.0008650551909832456
+      ],
+      "sr_v_bpb": 1.8124365972687426,
+      "stock_bpb": 1.8111910886547564
+    },
+    "swa_vs_raw": {
+      "docs": 140,
+      "docs_improved": 86,
+      "gain_bpb": 0.00038443221757932113,
+      "paired_document_bootstrap_ci95": [
+        4.603097106838075e-05,
+        0.0008086917340830686
+      ],
+      "raw_bpb": 1.8175812847155393,
+      "uniform_bpb": 1.81719685249796
+    }
+  },
+  "s24b_lr_comparison": {
+    "original": {
+      "ci95": [
+        0.004924378015965595,
+        0.006557062169549327
+      ],
+      "gain_bpb": 0.005833003333331009,
+      "improved_docs": 119
+    },
+    "secondary_provisional": {
+      "ci95": [
+        0.004932178010432537,
+        0.007720351175780983
+      ],
+      "gain_bpb": 0.006282873231995798,
+      "improved_docs": 87
+    },
+    "updates_each": 1024
+  },
+  "s27_overlap": {
+    "budget": {
+      "actual_dataset_payload_bytes": 11885720,
+      "cap": 32000000,
+      "requests": 14,
+      "tls_receive": 12001009,
+      "tls_send": 18497,
+      "wire_with_overhead_reserve": 12076850
+    },
+    "carry_tokens": 1647,
+    "independent_fresh_panel": false,
+    "original_remaining": 140,
+    "revision": "3ba9d605774198c5868892d7a8deda78031a781f",
+    "rows": [
+      32099,
+      34930
+    ],
+    "rows_read": 2832,
+    "secondary_remaining": 83,
+    "tail_verified_chunks": 64
+  },
+  "screened_pairs": {
+    "S25_vs_S22": {
+      "original": {
+        "after_bpb": 1.8144774530166239,
+        "before_bpb": 1.8211210151629893,
+        "docs": 140,
+        "excluded": 0,
+        "gain_bpb": 0.006643562146365428,
+        "improved_docs": 101,
+        "paired_ci95": [
+          0.004214923489181131,
+          0.008490851577449868
+        ]
+      },
+      "second": {
+        "after_bpb": 1.7742554257173109,
+        "before_bpb": 1.7825279926851194,
+        "docs": 89,
+        "excluded": 51,
+        "gain_bpb": 0.008272566967808518,
+        "improved_docs": 66,
+        "paired_ci95": [
+          0.0035126128264617736,
+          0.014314311782340423
+        ]
+      }
+    },
+    "S27_vs_S25": {
+      "original": {
+        "after_bpb": 1.809097692084341,
+        "before_bpb": 1.8144774530166239,
+        "docs": 140,
+        "excluded": 0,
+        "gain_bpb": 0.005379760932283007,
+        "improved_docs": 104,
+        "paired_ci95": [
+          0.004242767116867095,
+          0.006588612711680641
+        ]
+      },
+      "second": {
+        "after_bpb": 1.7163476076800408,
+        "before_bpb": 1.7222702381258073,
+        "docs": 83,
+        "excluded": 57,
+        "gain_bpb": 0.005922630445766558,
+        "improved_docs": 68,
+        "paired_ci95": [
+          0.004762110878112968,
+          0.007175273921573883
+        ]
+      }
+    },
+    "S27_vs_S26": {
+      "original": {
+        "after_bpb": 1.809097692084341,
+        "before_bpb": 1.8134812945042498,
+        "docs": 140,
+        "excluded": 0,
+        "gain_bpb": 0.004383602419908715,
+        "improved_docs": 115,
+        "paired_ci95": [
+          0.0036733390255416104,
+          0.004924804041238823
+        ]
+      },
+      "second": {
+        "after_bpb": 1.7163476076800408,
+        "before_bpb": 1.7210827180662636,
+        "docs": 83,
+        "excluded": 57,
+        "gain_bpb": 0.004735110386222874,
+        "improved_docs": 75,
+        "paired_ci95": [
+          0.004010758006842211,
+          0.0054067392288681465
+        ]
+      }
+    }
+  },
+  "snapshot": "2026-12-22",
+  "status": "work_in_progress",
+  "stochastic_rounding_parity": {
+    "deterministic_vector_bit_parity": true,
+    "fp32_expected_after": 0.36769542477096373,
+    "old_v_mean_after": 0.3675079345703125,
+    "same_bytes": true,
+    "status": "passed",
+    "steps_zero_grad": 1000,
+    "stored_dtype": "BF16"
+  },
+  "strict_local_reload": {
+    "live_stream_reentry_verified": false,
+    "loss": 4.988268852233887,
+    "saved": false,
+    "step": 149017,
+    "verified": true
+  },
+  "unit_notes": {
+    "gain_bpb": "control minus candidate; positive favors candidate",
+    "packed_eval_loss": "mean held-out nats per predicted token",
+    "paired_ci95": "paired document confidence intervals; not training seed uncertainty"
+  },
+  "verified_progress": [
+    {
+      "disposition": "superseded_verified",
+      "lr": 0.0003,
+      "packed_eval_loss": 5.461121238768101,
+      "predicted_tokens": 31999440,
+      "run": "S22",
+      "step": 125488
+    },
+    {
+      "disposition": "superseded_verified",
+      "lr": 0.0002,
+      "packed_eval_loss": 5.441472874954343,
+      "predicted_tokens": 34999260,
+      "run": "S25",
+      "step": 137252
+    },
+    {
+      "disposition": "unpromoted_control",
+      "lr": 0.0002,
+      "packed_eval_loss": 5.438347708899528,
+      "predicted_tokens": 37999080,
+      "run": "S26",
+      "step": 149016
+    },
+    {
+      "disposition": "verified_active",
+      "lr": 0.00015,
+      "packed_eval_loss": 5.425186422653496,
+      "predicted_tokens": 37999080,
+      "run": "S27",
+      "step": 149016
+    }
+  ]
+}
