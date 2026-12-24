@@ -1,5 +1,5 @@
 {
-  "current_training": "S39 two native matched 2048-update arms completed; lower LR positive three panels but below practical primary threshold, no save; active S27, S36 quarantine unchanged",
+  "current_training": "S40 disjoint 1952-update native LR arms both completed; incremental lower LR inconclusive on all three reused masks, no save or promotion; active S27 and S36 quarantine unchanged",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -1576,6 +1576,220 @@
       "static_receipt_sha256": "3d2fc982b05cf5406e4cc7ecf6fbddc9dfb6abb04164285cac7480de8db272c5",
       "ordered_tape_sha256": "103e1ad295051455d6bd32891f5c7f7784c7bb560351a084a28185210aa4862b",
       "frozen_mask_sha256": "829685609e9eed58db8e46af93b2e7397ec00f430a0834cdf18c714db7a5aba7",
+      "bootstrap_replicates": 5000,
+      "bootstrap_seed": 20261221,
+      "checkpoint_written": false,
+      "promotion_allowed": false
+    },
+    "S40": {
+      "status": "complete_no_save",
+      "initial_loss": {
+        "baseline": {
+          "loss": 6.903835773468018,
+          "first_batch_sha256": "4f5319e3d4cae3b473604dd58116e823909d11f12e6ffebdbe4a747824901330",
+          "native_visits": 48,
+          "optimizer_step": 160780,
+          "source_chunk_index": 162828,
+          "phase": "pre-update"
+        },
+        "lower-lr": {
+          "loss": 6.903835773468018,
+          "first_batch_sha256": "4f5319e3d4cae3b473604dd58116e823909d11f12e6ffebdbe4a747824901330",
+          "native_visits": 48,
+          "optimizer_step": 160780,
+          "source_chunk_index": 162828,
+          "phase": "pre-update"
+        }
+      },
+      "arms": {
+        "baseline": {
+          "event": "finished",
+          "arm": "baseline",
+          "updates": 1952,
+          "targets": 497760,
+          "learning_rate": 0.0001,
+          "training_seconds": 1824.2647991699632,
+          "peak_mlx": 7519501534,
+          "ordered_tape_sha256": "090ec93214d66fd8cb2679dc9d7c3abc801c7c35d8b1f58cf014e9aaaca6e66d",
+          "native_visits": 48,
+          "native_eval": true,
+          "no_save": true,
+          "mlx_peak": 7519501534,
+          "swap_growth_peak": 0,
+          "guard_count": 2409
+        },
+        "lower-lr": {
+          "event": "finished",
+          "arm": "lower-lr",
+          "updates": 1952,
+          "targets": 497760,
+          "learning_rate": 0.000075,
+          "training_seconds": 1821.4291516969097,
+          "peak_mlx": 7519488044,
+          "ordered_tape_sha256": "090ec93214d66fd8cb2679dc9d7c3abc801c7c35d8b1f58cf014e9aaaca6e66d",
+          "native_visits": 48,
+          "native_eval": true,
+          "no_save": true,
+          "mlx_peak": 7519488044,
+          "swap_growth_peak": 0,
+          "guard_count": 2409
+        }
+      },
+      "paired": {
+        "original": {
+          "lower_vs_baseline": {
+            "reference_bpb": 1.789707120227287,
+            "candidate_bpb": 1.7896430874186209,
+            "gain_bpb": 0.0000640328086660857,
+            "paired_doc_ci95": [
+              -0.0003583827462919163,
+              0.000522665482082846
+            ],
+            "docs": 122,
+            "improved_docs": 64
+          },
+          "lower_vs_s36_parent": {
+            "reference_bpb": 1.7917661398381157,
+            "candidate_bpb": 1.7896430874186209,
+            "gain_bpb": 0.002123052419495012,
+            "paired_doc_ci95": [
+              0.0012307490605056653,
+              0.0029794186828629447
+            ],
+            "docs": 122,
+            "improved_docs": 72
+          },
+          "baseline_vs_s36_parent": {
+            "reference_bpb": 1.7917661398381157,
+            "candidate_bpb": 1.789707120227287,
+            "gain_bpb": 0.002059019610828926,
+            "paired_doc_ci95": [
+              0.0011351314605623866,
+              0.00290931043887763
+            ],
+            "docs": 122,
+            "improved_docs": 79
+          }
+        },
+        "second": {
+          "lower_vs_baseline": {
+            "reference_bpb": 1.725587391270955,
+            "candidate_bpb": 1.7253094732871352,
+            "gain_bpb": 0.00027791798381969024,
+            "paired_doc_ci95": [
+              -0.0002603102055130079,
+              0.0007839633066352769
+            ],
+            "docs": 68,
+            "improved_docs": 34
+          },
+          "lower_vs_s36_parent": {
+            "reference_bpb": 1.726091845721214,
+            "candidate_bpb": 1.7253094732871352,
+            "gain_bpb": 0.0007823724340786147,
+            "paired_doc_ci95": [
+              -0.00028762503433366515,
+              0.0017984870108930977
+            ],
+            "docs": 68,
+            "improved_docs": 36
+          },
+          "baseline_vs_s36_parent": {
+            "reference_bpb": 1.726091845721214,
+            "candidate_bpb": 1.725587391270955,
+            "gain_bpb": 0.0005044544502589244,
+            "paired_doc_ci95": [
+              -0.0005126744862808181,
+              0.0015244761186470198
+            ],
+            "docs": 68,
+            "improved_docs": 35
+          }
+        },
+        "fresh": {
+          "lower_vs_baseline": {
+            "reference_bpb": 1.687266385914573,
+            "candidate_bpb": 1.6872517480089133,
+            "gain_bpb": 0.000014637905659721148,
+            "paired_doc_ci95": [
+              -0.00039957037748152534,
+              0.0004335651488838341
+            ],
+            "docs": 137,
+            "improved_docs": 69
+          },
+          "lower_vs_s36_parent": {
+            "reference_bpb": 1.6892398491763225,
+            "candidate_bpb": 1.6872517480089133,
+            "gain_bpb": 0.001988101167409158,
+            "paired_doc_ci95": [
+              0.0012541147210319934,
+              0.0026907404071008483
+            ],
+            "docs": 137,
+            "improved_docs": 89
+          },
+          "baseline_vs_s36_parent": {
+            "reference_bpb": 1.6892398491763225,
+            "candidate_bpb": 1.687266385914573,
+            "gain_bpb": 0.0019734632617494367,
+            "paired_doc_ci95": [
+              0.0012987920292660202,
+              0.002631485746838873
+            ],
+            "docs": 137,
+            "improved_docs": 95
+          }
+        }
+      },
+      "fresh_history_sensitivity": {
+        "lower_vs_baseline": {
+          "reference_bpb": 1.6914403988830617,
+          "candidate_bpb": 1.6914450124792073,
+          "gain_bpb": -0.000004613596145601668,
+          "paired_doc_ci95": [
+            -0.00038571454287281436,
+            0.00040089591106653186
+          ],
+          "docs": 132,
+          "improved_docs": 67
+        },
+        "lower_vs_s36_parent": {
+          "reference_bpb": 1.6934313175591538,
+          "candidate_bpb": 1.6914450124792073,
+          "gain_bpb": 0.0019863050799464564,
+          "paired_doc_ci95": [
+            0.0012916663360868954,
+            0.0027506930282154276
+          ],
+          "docs": 132,
+          "improved_docs": 86
+        },
+        "baseline_vs_s36_parent": {
+          "reference_bpb": 1.6934313175591538,
+          "candidate_bpb": 1.6914403988830617,
+          "gain_bpb": 0.001990918676092058,
+          "paired_doc_ci95": [
+            0.0013086700433392671,
+            0.0026860907481480747
+          ],
+          "docs": 132,
+          "improved_docs": 92
+        },
+        "scope": "separate prespecified partially screened sensitivity; not primary adoption gate"
+      },
+      "positive_lower_lr_screen": false,
+      "lower_all_three_vs_baseline_positive_ci": false,
+      "lower_all_three_vs_parent_positive_ci": false,
+      "baseline_all_three_vs_parent_positive_ci": false,
+      "primary_lower_lr_win": false,
+      "training_time_ratio_lower_over_baseline": 0.9984455943707603,
+      "scope": "matched native 48 visit 1952-chunk disjoint interleave diagnostic, cache indices 162828..164779; non-prefix window, no cursor advancement from exact S36 quarantined candidate, constant LR single lever; both sequential freshly loaded, no durable checkpoint/promotion, partial historical overlap gap persists",
+      "original_receipt_sha256": "b1fea925fcb13c0192f52e75c364db3362ddb673a8d9baff1d2a78758048372c",
+      "static_receipt_sha256": "af1a17cd50303dd36b9c276fce8c03b34004f55447e6ae74f16617b3d5e9fd4c",
+      "ordered_tape_sha256": "090ec93214d66fd8cb2679dc9d7c3abc801c7c35d8b1f58cf014e9aaaca6e66d",
+      "canonical_tape_sha256": "d738794b64481867db307584e7e9cd4c45a013ba98745f8f1c9fa832c932f83e",
+      "frozen_mask_sha256": "d11cbf2786d9a0f9bea57f0d3e79343207911b8d6fbf2b4e215be9ce801e09a1",
       "bootstrap_replicates": 5000,
       "bootstrap_seed": 20261221,
       "checkpoint_written": false,
