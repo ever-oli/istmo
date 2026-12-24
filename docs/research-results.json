@@ -1,5 +1,5 @@
 {
-  "current_training": "S35 complete no-save positive screening; S36 durable continuation in preparation, no new active checkpoint",
+  "current_training": "S36 complete; 41M candidate passed static integrity, all three common-mask paired tests, strict no-save reload; quarantined pending historical overlap review; S27 active",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -30,7 +30,11 @@
     "pretrain/run_records/2026-12-23-sprint32-router-fp32-shadow-512-retry1/result.json": "e6ac4426e8c32d98fd13760cfd61bbd8ced2125e808e4a71da039717bbd6debf",
     "pretrain/run_records/2026-12-23-sprint33-shuffled-512/result.json": "90d6373dc662e06a9e226e234ebdeca5a3b1ecb146df1c8440748686e3a93622",
     "pretrain/run_records/2026-12-23-sprint34-disjoint-shuffle-512/result.json": "b87251ca459cc8d2f5c92a335fcc49dc780e3194d7c858716d990a850fc444f6",
-    "pretrain/run_records/2026-12-23-sprint35-interleave-2048/result.json": "374678a9bde36551fdf9d516720f071f986e4b901d44e0c77dd7f4315eedc977"
+    "pretrain/run_records/2026-12-23-sprint35-interleave-2048/result.json": "374678a9bde36551fdf9d516720f071f986e4b901d44e0c77dd7f4315eedc977",
+    "pretrain/run_records/2026-12-23-sprint36-durable-41m/result.json": "af37a816f2900df6ba505fa65cbbdf5909fd8ae596636ef8caebc17cb7ec8193",
+    "pretrain/run_records/2026-12-23-sprint36-terminal-verification/terminal-static.json": "510fc9bdcbff59f91376585df29161b70e0097d3cf1a4d40b91b6bd78e428a90",
+    "pretrain/run_records/2026-12-23-sprint36-terminal-verification/paired.json": "01917d72fe361f08652e017fdebf3d7d5bb003656d4f89487c4363a0b473bd75",
+    "pretrain/run_records/2026-12-23-sprint36-terminal-verification/reload-result.json": "d4948c95b133085df3304b04fc12b10db13d8048108d185682777c51f56fccb4"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -274,7 +278,7 @@
       }
     }
   },
-  "snapshot": "2026-12-23",
+  "snapshot": "2026-12-24",
   "status": "work_in_progress",
   "stochastic_rounding_parity": {
     "deterministic_vector_bit_parity": true,
@@ -1149,6 +1153,86 @@
         ]
       },
       "checkpoint_written": false
+    },
+    "S36": {
+      "status": "complete_quarantined_candidate",
+      "step": 160780,
+      "predicted_tokens": 40998900,
+      "updates": 11764,
+      "lr": 0.0001,
+      "recipe": "seeded four-stripe block-local interleave",
+      "additional_targets": 2999820,
+      "packed_loss": 5.417252018543727,
+      "training_seconds": 10921.316413286957,
+      "mlx_peak_bytes": 7519541576,
+      "swap_growth_mb": 0,
+      "green_guard_observations": 12225,
+      "source_reconstruction": {
+        "source_rows": 2684,
+        "row_range": [
+          34931,
+          37614
+        ],
+        "wire_bytes": 15268200,
+        "cap_bytes": 32000000,
+        "requests": 18,
+        "retries": 0,
+        "canonical_tape_sha256": "6c3bfe2cfd13068be4c7682a385e34af10c2e84c04ab2e458dcf872c4e447f29",
+        "ordered_tape_sha256": "82c75cfe3d5d6de5c54a41eed9b4b23bb83616a78905d41e25b3c934eca12244",
+        "native_end_cursor_verified": true
+      },
+      "paired": {
+        "original": {
+          "docs": 126,
+          "reference_bpb": 1.7896039118430545,
+          "candidate_bpb": 1.7873106998373292,
+          "gain_bpb": 0.002293212005725343,
+          "ci95": [
+            0.0012686323657253595,
+            0.0033453683543196696
+          ],
+          "improved_docs": 83
+        },
+        "second": {
+          "docs": 68,
+          "reference_bpb": 1.7302138992724614,
+          "candidate_bpb": 1.726091845721214,
+          "gain_bpb": 0.004122053551247421,
+          "ci95": [
+            0.002997050598235915,
+            0.005451532223004377
+          ],
+          "improved_docs": 56
+        },
+        "reused_prospective": {
+          "docs": 139,
+          "reference_bpb": 1.69364988285889,
+          "candidate_bpb": 1.6916762123162077,
+          "gain_bpb": 0.0019736705426823802,
+          "ci95": [
+            0.000974584091925639,
+            0.002983004591899931
+          ],
+          "improved_docs": 84
+        }
+      },
+      "bootstrap_replicates": 5000,
+      "bootstrap_seed": 20261221,
+      "common_mask_sha256": "e481084436ca93421fe42e0e4374aea2a638c32d455406e97505b05cb19e58bc",
+      "historical_overlap_gap_rows": [
+        13148,
+        34930
+      ],
+      "strict_reload": {
+        "step": 160781,
+        "loss": 4.861260890960693,
+        "save": false,
+        "swap_growth_mb": 0,
+        "passed": true
+      },
+      "candidate_saved": true,
+      "active_parent_unchanged": true,
+      "promotion_allowed": false
     }
   }
 }
