@@ -1,5 +1,5 @@
 {
-  "current_training": "S37R1 supervisor repair passed; missing 24-visit arm stopped at first gradient-equivalence criterion; no save; native training retained; S36 quarantined 41M, S27 active",
+  "current_training": "S38 pre-update gradient diagnostic failed fixed tolerance for both naive and topology-corrected bypasses; zero updates and no save; native 48 visits retained; S36 quarantined 41M, S27 active",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -42,7 +42,11 @@
     "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/static-receipt.json": "4d0f588f4768fc9a0b6832259fc2945b895798cb7aa24cb82648b0060e2cba39",
     "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/one.log": "85c764e7d98073dd5eac00ba423c51a6c20c0f75aaeb44973086bf50ec1b8de6",
     "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/one.stderr": "65470d5eb129ae5729dacdfd0db16b18c580ba98f64847e14df4811aa7b110c3",
-    "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/driver.log": "06223146e5760c4942269598d1f20363a36a32b08f5575225aee3b8dcad5b99e"
+    "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/driver.log": "06223146e5760c4942269598d1f20363a36a32b08f5575225aee3b8dcad5b99e",
+    "pretrain/run_records/2026-12-24-sprint38-native-topology-512/one/gradient-diagnostic.json": "f7503f9a675e7fcc8b65f38a5f124c1d62b2cb9f366f13d8867517d4cd054fe7",
+    "pretrain/run_records/2026-12-24-sprint38-native-topology-512/one.log": "580dfd3da57eb006d47f22cf8bc1729204665af96d9f0dc0fb466d3e4f83354c",
+    "pretrain/run_records/2026-12-24-sprint38-native-topology-512/one.stderr": "19d4ef02ce726dd1ddad9739958d4469d23a27cd450941ba2a0f089678f84018",
+    "pretrain/run_records/2026-12-24-sprint38-native-topology-512/static-receipt.json": "a628ec7c7c5b77845be2aad4605f4fcfc4eb5797f859fa80a1a1ffb291e3a7fe"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -1337,6 +1341,46 @@
       "promotion_allowed": false,
       "control_receipt_sha256": "e56dd9a37c6d16aff8048870d0e8c5c4bac35eab36e487cb0408520bb7e44f1d",
       "ordered_tape_sha256": "31bf786832812fa8328d173c0f04844cf125c720edab355793269159a202a194"
+    },
+    "S38": {
+      "status": "pre_update_gradient_diagnostic_fail",
+      "optimizer_updates": 0,
+      "exit_code": 1,
+      "first_loss": 4.861260890960693,
+      "three_path_forward_and_router_parity": true,
+      "gradient_leaves": 717,
+      "zero_recurrence_gradients": 145,
+      "rtol": 0.001,
+      "atol": 0.000001,
+      "sample_total": 89856,
+      "naive_24": {
+        "sample_violations": 10841,
+        "sample_max_abs": 0.0000762939453125,
+        "core_layer6_q_total": 110592,
+        "core_layer6_q_violations": 12472,
+        "core_layer6_q_max_abs": 0.0000057220458984375
+      },
+      "corrected_24": {
+        "sample_violations": 11093,
+        "sample_max_abs": 0.0001220703125,
+        "core_layer6_q_total": 110592,
+        "core_layer6_q_violations": 13896,
+        "core_layer6_q_max_abs": 0.00000667572021484375
+      },
+      "native_archive_replay": {
+        "core_layer6_sample_total": 128,
+        "violations": 14,
+        "max_abs": 0.00000286102294921875
+      },
+      "guard_count": 11,
+      "mlx_peak_bytes": 7518672498,
+      "swap_growth_mb": 0,
+      "all_green": true,
+      "throughput_comparison": null,
+      "quality_comparison": null,
+      "checkpoint_written": false,
+      "candidate_and_active_pointer_unchanged": true,
+      "promotion_allowed": false
     }
   }
 }
