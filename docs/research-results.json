@@ -1,5 +1,5 @@
 {
-  "current_training": "S36 complete; 41M candidate passed static integrity, all three common-mask paired tests, strict no-save reload; quarantined pending historical overlap review; S27 active",
+  "current_training": "S37 native 512-update control complete, 24-visit arm blocked by supervisor self-conflict before model load; no save; S36 quarantined 41M, S27 active",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -34,7 +34,11 @@
     "pretrain/run_records/2026-12-23-sprint36-durable-41m/result.json": "af37a816f2900df6ba505fa65cbbdf5909fd8ae596636ef8caebc17cb7ec8193",
     "pretrain/run_records/2026-12-23-sprint36-terminal-verification/terminal-static.json": "510fc9bdcbff59f91376585df29161b70e0097d3cf1a4d40b91b6bd78e428a90",
     "pretrain/run_records/2026-12-23-sprint36-terminal-verification/paired.json": "01917d72fe361f08652e017fdebf3d7d5bb003656d4f89487c4363a0b473bd75",
-    "pretrain/run_records/2026-12-23-sprint36-terminal-verification/reload-result.json": "d4948c95b133085df3304b04fc12b10db13d8048108d185682777c51f56fccb4"
+    "pretrain/run_records/2026-12-23-sprint36-terminal-verification/reload-result.json": "d4948c95b133085df3304b04fc12b10db13d8048108d185682777c51f56fccb4",
+    "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/driver.log": "e717242fdee42fa3cbba6bf18b6a931d7b405a0fbbe67f2c095ac2dc4a796670",
+    "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/driver.stderr": "7e4248100945297f6004f63c3f417939e3424ad0a6ef68ca31aeb8dc4ab5b555",
+    "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/native.log": "b36edfc4bdc890a1daccb9250b089c2bc464f7ce84bd71a7b10d1c00c3ed73c7",
+    "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/static-receipt.json": "e56dd9a37c6d16aff8048870d0e8c5c4bac35eab36e487cb0408520bb7e44f1d"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -1232,6 +1236,71 @@
       },
       "candidate_saved": true,
       "active_parent_unchanged": true,
+      "promotion_allowed": false
+    },
+    "S37": {
+      "status": "interrupted_second_arm_admission",
+      "parent": "S36_quarantined_41M",
+      "native_updates": 512,
+      "one_pass_updates": 0,
+      "targets": 130560,
+      "lr": 0.0001,
+      "ordered_tape_sha256": "31bf786832812fa8328d173c0f04844cf125c720edab355793269159a202a194",
+      "native_training_seconds": 475.0925339020905,
+      "native_targets_per_second": 274.80962272268937,
+      "median_step_after_16_seconds": 0.9255266244872473,
+      "guard_observations": 970,
+      "mlx_peak_bytes": 7519949406,
+      "swap_growth_mb": 0,
+      "initial_hidden_route_sign_parity": true,
+      "dormant_weights": 145,
+      "dormant_optimizer_slots": 290,
+      "second_arm_admission": {
+        "green": true,
+        "reclaimable_ram_gb": 8.767258624,
+        "disk_bytes": 57306198016,
+        "swap_mb": 394.75,
+        "conflict": "own caffeinate supervisor process"
+      },
+      "paired_native_vs_s36": {
+        "original": {
+          "docs": 123,
+          "reference_bpb": 1.792969406517486,
+          "candidate_bpb": 1.791289312938658,
+          "gain_bpb": 0.0016800935788279954,
+          "ci95": [
+            0.0008261575181144326,
+            0.002566279610035195
+          ],
+          "improved_docs": 75
+        },
+        "second": {
+          "docs": 68,
+          "reference_bpb": 1.726091845721214,
+          "candidate_bpb": 1.7253703185710347,
+          "gain_bpb": 0.0007215271501792756,
+          "ci95": [
+            -0.00020263039183625065,
+            0.0015169965479178526
+          ],
+          "improved_docs": 37
+        },
+        "reused_prospective": {
+          "docs": 138,
+          "reference_bpb": 1.688788617170722,
+          "candidate_bpb": 1.6871050377597467,
+          "gain_bpb": 0.0016835794109754368,
+          "ci95": [
+            0.0010493310861804338,
+            0.0023052609993824595
+          ],
+          "improved_docs": 93
+        }
+      },
+      "bootstrap_replicates": 5000,
+      "bootstrap_seed": 20261221,
+      "throughput_comparison": null,
+      "checkpoint_written": false,
       "promotion_allowed": false
     }
   }

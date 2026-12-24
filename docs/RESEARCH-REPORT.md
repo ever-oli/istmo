@@ -62,7 +62,7 @@ S29–S35 use no-save diagnostics from the verified S27 parent, not incremental 
 
 ### 3.1 Post-38M sprint ledger
 
-**Cutoff: 24 December 2026, 02:51 CT.** Positive BPB gain favors the candidate; the panel counts are fixed within each contrast. The diagnostic arms do not certify newly audited source overlap. S29/S31/S32/S33/S34 use the original 140-document and prior 83-document secondary masks. Historical controls are not concurrent runs.
+**Cutoff: 24 December 2026, 03:30 CT.** Positive BPB gain favors the candidate; the panel counts are fixed within each contrast. The diagnostic arms do not certify newly audited source overlap. S29/S31/S32/S33/S34 use the original 140-document and prior 83-document secondary masks. Historical controls are not concurrent runs.
 
 | Sprint | Treatment and comparator | Updates per arm | Gain vs comparator, primary / secondary BPB | Gain vs verified parent, primary / secondary BPB | Disposition |
 |---|---|---:|---:|---:|---|
@@ -74,6 +74,7 @@ S29–S35 use no-save diagnostics from the verified S27 parent, not incremental 
 | S34 | Independent cached window; fixed-first shuffled vs contemporaneous chronology | 512 | +0.000209 / +0.001094 | +0.002472 / +0.003514 | Mixed replication: primary order effect inconclusive. |
 | S35 | Disjoint cached window; seeded block-local interleaving vs contemporaneous chronology | 2,048 | +0.001163 / +0.001560 | +0.003726 / +0.004245 | Positive screening on both prior panels and prospective panel; no save. |
 | S36 | Full source-reconstructed interleaved continuation vs S27 parent | 11,764 | — | +0.002293 / +0.004122 | 41M candidate saved; third panel +0.001974; strict reload passed; quarantine retained. |
+| S37 | Native 48 vs runtime-only 24 layer visits, same interleaved cached tape | 512 native only | — | +0.001680 / +0.000722 (native vs S36) | Interrupted before second arm; no throughput comparison, no save. |
 
 S33's primary and secondary paired intervals versus the parent were [0.001960, 0.003211] and [0.002331, 0.003821] BPB, respectively; versus the historical control they were [0.005146, 0.006471] and [0.004776, 0.007150]. S34 used a separate 512-chunk input window. Both arms improved versus the parent, but the difference in primary order effects was only +0.000209 (CI [−0.000168, +0.000643]); secondary +0.001094 (CI [0.000450, 0.001726]). The chronological primary endpoint changed from 1.812297 on the S29 window to 1.806835 on the S34 window; the shuffle endpoint changed from 1.806508 to 1.806626. This motivates a data-composition/order hypothesis, not a general claim that shuffling is superior. Earlier stopping and comparable wall times are recorded separately in the JSON. All completed diagnostic arms remained green with no swap growth and saved no model tensors.
 
@@ -98,6 +99,16 @@ At the descriptive 1,024-update midpoint, gains versus chronology were +0.001866
 | Reused prospective (139) | 1.693650 | 1.691676 | +0.001974 [0.000975, 0.002983] | 84 |
 
 The mask was sealed before S36 scoring using prior exclusions and exact/partial overlap checks on the reconstructed suffix, including conservative co-packed exclusions. All three paired document bootstrap intervals favor the candidate (5,000 replicates, seed 20261221). These values cannot be compared directly with S35's differently masked panels. S36 is a successful longer continuation, not an isolated order-only causal comparison at the full horizon. The earlier prospective panel was reused for selection and historical rows 13,148–34,930 are not fully screened. Thus S36 is a resumable, quarantined candidate, not a promoted checkpoint or contamination-certified final evaluation; S27 remains the active parent. No fresh source fetch occurred on strict reload: the next buffered batch was verified against the previously reconstructed native cursor.
+
+**S37 compute-efficiency diagnostic (interrupted):** Both configurations passed initial exact hidden-state and normalized routing-count/sign parity. The native 48-visit control completed 512 matched updates (130,560 targets, LR 1e-4) in 475.09 training seconds (274.81 targets/s, median step 0.9255 s after warmup). All 970 guard observations green, peak MLX 7.520 GB, zero swap growth; all 145 recurrence weights/gradients and 290 optimizer slots remained zero at sampled checks. Both model checkpoints and the active pointer remain unchanged. The second-arm admission found green pressure, 8.767 GB reclaimable RAM, 394.75 MB swap and 57.306 GB disk, but incorrectly flagged the experiment's own caffeinate supervisor as a competing process. Admission failed before the 24-visit arm loaded a model. No matched throughput or quality effect can be inferred.
+
+| S37 native control vs S36, common masks | S36 BPB | Native BPB | Gain (paired 95% CI) |
+|---|---:|---:|---|
+| Original (123) | 1.792969 | 1.791289 | +0.001680 [0.000826, 0.002566] |
+| Secondary (68) | 1.726092 | 1.725370 | +0.000722 [-0.000203, 0.001517] |
+| Reused prospective (138) | 1.688789 | 1.687105 | +0.001684 [0.001049, 0.002305] |
+
+This is a control-only, no-save result. The secondary gain is inconclusive and the historical source gap remains unresolved. A proper comparison must preserve the exact matched tape, original 48-visit evaluation, immutable parent, and existing memory and process guards while distinguishing the run's own supervisor from unrelated processes.
 
 **Research references:** [Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook), including offline sequence shuffling to address spikes from sequential long-document batches; [pretrain-index](https://github.com/Sudhendra/pretrain-index); [curriculum learning and training dynamics](https://arxiv.org/abs/2601.21698); [INTELLECT-5-mini](https://www.primeintellect.ai/pretraining). These motivate the local hypotheses, not external replications.
 
