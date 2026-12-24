@@ -8,17 +8,17 @@ Rather than replacing recurrence and sparse expert routing with a dense toy tran
 
 ## Results at a glance
 
-*Status as of December 22, 2026, after Sprint 28 disposition. A 41M-token continuation completed but failed the quality gate; Sprint 27 remains the verified 38M checkpoint. Sprint 29 is a running no-save learning-rate comparison; no results yet.*
+*Status as of December 23, 2026 (22:34 CT). Sprints 29–34 are complete or stopped; Sprint 35 is running a matched 2,048-update-per-arm diagnostic. Sprint 27 remains the sole verified 38M-token checkpoint.*
 
 - **38.0M predicted training tokens**, 149,016 optimizer updates, with a validated model/optimizer checkpoint and live data-stream reentry.
 - **5.4252 packed held-out next-token loss**, versus 5.4383 for the same token budget at a higher learning rate. On two fixed overlap-screened document panels, the lower-rate run also wins by 0.00438 and 0.00474 bits/byte.
 - **Local hardware only:** approximately 7.51–7.52 GB peak active MLX allocation in recent checks, approximately 270 training tokens/s in the recent continuation. System memory and swap are measured separately.
 
-![Two verified results: packed held-out loss across 32M, 35M and 38M tokens, and paired gains for the lower learning rate.](docs/research-results.svg)
+![S27 historical verified progress: packed held-out loss across 32M, 35M and 38M tokens, and paired gains for the lower learning rate.](docs/research-results.svg)
 
 [Read the research report](docs/RESEARCH-REPORT.md) · [Machine-readable results](docs/research-results.json) · [Publication readiness](docs/RELEASE-READINESS.md)
 
-**More training is not automatically better.** Sprint 28 reached 41.0M predicted tokens but packed held-out loss worsened from 5.4252 to 5.4289. Its prior-mask paired document evaluation also failed the quality gate; the 41M weights were retired, not promoted. The strongest result so far remains the **controlled learning-rate comparison**, not the absolute loss. A numerical failure mode in BF16 optimizer-state decay is reproducible, but tested repairs were inconclusive or hurt local held-out quality. We retain negative results instead of quietly replacing them.
+**More training is not automatically better.** Sprint 28 reached 41.0M predicted tokens but packed held-out loss worsened from 5.4252 to 5.4289. Its prior-mask paired document evaluation also failed the quality gate; the 41M weights were retired, not promoted. The strongest result so far remains the **controlled learning-rate comparison**, not the absolute loss. A numerical failure mode in BF16 optimizer-state decay is reproducible, but tested repairs were inconclusive or hurt local held-out quality. Sprints 29–34 suggest data-window composition and ordering are more promising than another optimizer tweak. S33 shuffled a fixed 512-chunk tape and improved both prior panels against the parent; S34's independent window reproduced parent gains, but the primary incremental advantage of shuffling was inconclusive. We retain negative and mixed results instead of quietly replacing them.
 
 ## Model design
 
@@ -39,7 +39,7 @@ The model is adapted from the MLX-VLM Inkling 2 implementation (vendored revisio
 ## Experimental workflow
 
 1. Pin the training source, held-out evaluation and model configuration.
-2. Start competing optimizer arms from identical verified model, AdamW state and ordered input tape.
+2. Start matched diagnostic arms from identical verified model and AdamW state; pin the input multiset and vary only the intended treatment (e.g., data order or learning rate).
 3. Measure fixed-token and, where available, fixed-time quality, as well as throughput, peak MLX allocation and system swap.
 4. Require checkpoint integrity, a finite no-save reload update, and overlap-screened paired held-out improvements before retaining a replacement.
 5. Preserve the experimental record, retire superseded tensors, and separate in-progress results from validated checkpoints.
@@ -50,4 +50,4 @@ The local implementation uses Python and MLX. The source and replay tooling are 
 
 This is a research prototype, not a production assistant. Greedy text still exhibits repetition; a declining next-token loss does not establish useful generation, reasoning, or multimodal performance. There is no matched dense-transformer baseline yet, no independent external replication, and no public weight release represented by this snapshot.
 
-**Next milestone:** compare against a matched-compute baseline on genuinely fresh, pre-registered text and generation evaluations, rather than treating 100M tokens alone as a success criterion.
+**Next milestone:** complete S35’s longer matched comparison with a new prospective, partially overlap-screened panel; separately prove exact source-cursor continuation before retaining any longer-run checkpoint. See the report’s [sprint ledger](docs/RESEARCH-REPORT.md#31-post-38m-sprint-ledger) for the current handoff. A 100M-token count is not itself a success criterion.

@@ -1,6 +1,6 @@
 # Istmo 1 — Research report
 
-**Research snapshot · 22 December 2026 · Work in progress**
+**Research snapshot · 23 December 2026 · Work in progress**
 
 ## Abstract
 
@@ -58,7 +58,31 @@ S27's strict local reload reloaded model, optimizer and carry; the next no-save 
 
 The new ordered source suffix (rows 34,931–37,614 inclusive) was **not overlap-audited**, so neither S28 panel is newly screened; the secondary mask is the earlier S27 mask. The original panel's provisional paired interval favored the parent, secondary was inconclusive, and the packed loss worsened. No extra overlap download was warranted for this failed promotion. The candidate's model and optimizer tensors were retired (3,698,607,778 bytes); state, scores and logs were preserved. **S27 is still the sole verified active checkpoint.** A training completion and a resumable save are necessary, not sufficient, conditions for promotion.
 
-S29 is a no-save, matched-trajectory AdamW LR ablation from S27: 1.5e-4 versus 1e-4, 512 optimizer updates / 130,560 predicted tokens per arm, plus a shared 120-second comparison. It is running at the report cutoff; no quality result or later training run is asserted.
+S29–S35 use no-save diagnostics from the verified S27 parent, not incremental durable token progress. The active step remains 149,016.
+
+### 3.1 Post-38M sprint ledger
+
+**Cutoff: 23 December 2026, 22:34 CT.** Positive BPB gain favors the candidate; the panel counts are fixed within each contrast. The diagnostic arms do not certify newly audited source overlap. S29/S31/S32/S33/S34 use the original 140-document and prior 83-document secondary masks. Historical controls are not concurrent runs.
+
+| Sprint | Treatment and comparator | Updates per arm | Gain vs comparator, primary / secondary BPB | Gain vs verified parent, primary / secondary BPB | Disposition |
+|---|---|---:|---:|---:|---|
+| S29 | Constant LR 1e-4 vs 1.5e-4; same tape | 512 | +0.001607 / +0.001597 | −0.003199 / −0.002870 | No-go: both rates regressed vs 38M. |
+| S30 | First data-order pilot | 10 before pressure stop | — | — | Interrupted on yellow memory pressure before shuffled arm; no conclusion. |
+| S31 | 128 updates at 1e-4 then 384 linear decay to 1e-5 vs historical S29 1e-4 | 512 | −0.001700 / −0.001149 | −0.004899 / −0.004019 | No-go at fixed token budget. |
+| S32 | FP32 correction-bias shadow vs historical S29 1e-4 | 512 | +0.000715 / +0.000496 | −0.002485 / −0.002374 | Partial primary gain vs control; secondary inconclusive; no-go vs parent. |
+| S33 | Fixed-first shuffled order vs historical S29 chronological 1e-4 | 512 | +0.005789 / +0.005932 | +0.002590 / +0.003062 | Positive screening on both prior panels; no save. |
+| S34 | Independent cached window; fixed-first shuffled vs contemporaneous chronology | 512 | +0.000209 / +0.001094 | +0.002472 / +0.003514 | Mixed replication: primary order effect inconclusive. |
+| S35 | Disjoint cached window; chronological vs seeded block-local interleaving | 2,048 planned each | Pending | Pending | Running; control arm completed, interleaved arm underway. |
+
+S33's primary and secondary paired intervals versus the parent were [0.001960, 0.003211] and [0.002331, 0.003821] BPB, respectively; versus the historical control they were [0.005146, 0.006471] and [0.004776, 0.007150]. S34 used a separate 512-chunk input window. Both arms improved versus the parent, but the difference in primary order effects was only +0.000209 (CI [−0.000168, +0.000643]); secondary +0.001094 (CI [0.000450, 0.001726]). The chronological primary endpoint changed from 1.812297 on the S29 window to 1.806835 on the S34 window; the shuffle endpoint changed from 1.806508 to 1.806626. This motivates a data-composition/order hypothesis, not a general claim that shuffling is superior. Earlier stopping and comparable wall times are recorded separately in the JSON. All completed diagnostic arms remained green with no swap growth and saved no model tensors.
+
+**Architecture investigation:** Direct Fermion symmetry teleportation was rejected before training: the actual soft-capped SwiGLU up projection breaks positive homogeneity, so rescaling up/down matrices is not an exact symmetry. This is not evidence that Eigen-SWA generally fails. Separately, raw byte inspection of S27 found all 145 recurrence-controller/query tensors and all 290 corresponding optimizer slots zero. A guarded runtime-only inactive-loop bypass is a candidate throughput experiment, not validated at the 38M checkpoint. The original repeated architecture remains configured and intact; learned recurrence is not established.
+
+**S35 protocol:** 2,048 disjoint cached chunks per arm (522,240 scored targets each); same exact chunk multiset at each 512-update macroblock boundary; constant LR 1e-4; unchanged stock optimizer and model. Chronological control first, followed by seeded four-stripe interleaving within each macroblock. The 1,024-update midpoint is descriptive; terminal horizon is primary. Preregistered older masks of 136 and 82 documents are common to both arms. A new never-scored 140-document panel contains 91,989 scored targets and 403,003 scored UTF-8 bytes. Its parent baseline is 1.6902484 BPB. It was frozen before S35 and partially screened against the cached tape and known training prefix; historical source rows 13,148–34,930 are not fully overlap-screened. Thus this is prospective evaluation, not contamination-free proof. A positive result requires the shared masks, paired intervals and comparison to the parent and matched control; no checkpoint is saved or promoted.
+
+**Durable-run prerequisite:** The retired S28 state retains a genuine native source cursor at step 160,780. Reconstruct the complete 11,764-chunk canonical source window from the S27 carry, verify the first 4,000 cached chunks, the archived last 64 chunk hashes and exact 1,032-token final carry, and prove live-source reentry. Only then can a permutation of the complete window be trained and saved without silently skipping or duplicating source data. A bounded pinned-source read of row groups 34–37 remains unperformed. Do not advance the active cursor or promote a candidate based on diagnostic tapes alone.
+
+**Research references:** [Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook), including offline sequence shuffling to address spikes from sequential long-document batches; [pretrain-index](https://github.com/Sudhendra/pretrain-index); [curriculum learning and training dynamics](https://arxiv.org/abs/2601.21698); [INTELLECT-5-mini](https://www.primeintellect.ai/pretraining). These motivate the local hypotheses, not external replications.
 
 ## 4. Negative results and numerical investigation
 
@@ -99,6 +123,6 @@ For a reader reviewing the numerical results without executing the model, all ta
 - **Systems scope:** the hardware results refer to one 16 GB Apple M4 and local MLX runs. Active allocation is not system-wide RAM; OS pressure, actual elapsed time and swap matter.
 - **Uncertainty:** matched replay does not guarantee bit-identical GPU training; paired document intervals do not measure seed variance. Fresh seeds and independent replication are important before generalizing.
 
-Next, pre-register a genuinely untouched text panel and blinded generation tests (including repetition and exact copying). The primary report [INTELLECT-5-mini: Automating Pretraining Research](https://www.primeintellect.ai/pretraining) (Bakouch, Müller and Goon, 22 December 2026) motivates comparing candidates on a shared, filtered evaluation and reporting compute-normalized comparisons and ablations. That report evaluated 82 checkpoints alongside 27 other base models on its filtered UncheatableEval; Istmo has not implemented or reproduced that benchmark. For Istmo, freeze a shared document mask independently of candidate losses before scoring either arm; do not condition exclusion on a candidate's apparent performance. Build a matched-parameter/active-compute baseline, compare equal token and equal elapsed-time budgets under identical memory guards, and publish controlled wins **and failures**. A 100M-token milestone is a useful operational target, not by itself a scientific success criterion.
+A never-scored prospective text panel is now frozen for S35, with historical screening gaps explicitly disclosed. Next, complete the source-overlap audit and blinded generation tests (including repetition and exact copying). The primary report [INTELLECT-5-mini: Automating Pretraining Research](https://www.primeintellect.ai/pretraining) (Bakouch, Müller and Goon, 22 December 2026) motivates comparing candidates on a shared, filtered evaluation and reporting compute-normalized comparisons and ablations. That report evaluated 82 checkpoints alongside 27 other base models on its filtered UncheatableEval; Istmo has not implemented or reproduced that benchmark. For Istmo, freeze a shared document mask independently of candidate losses before scoring either arm; do not condition exclusion on a candidate's apparent performance. Build a matched-parameter/active-compute baseline, compare equal token and equal elapsed-time budgets under identical memory guards, and publish controlled wins **and failures**. A 100M-token milestone is a useful operational target, not by itself a scientific success criterion.
 
 The current packet is **work in progress**, not a paper submission, model release, or signed-off reproducibility package.

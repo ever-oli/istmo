@@ -1,5 +1,5 @@
 {
-  "current_training": "S29 no-save matched learning-rate ablation running at documentation cutoff; no outcomes reported",
+  "current_training": "S35 matched no-save chronological vs block-local interleaving; chronological arm completed 2048 updates, interleaved arm running; no final paired result yet",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -24,7 +24,12 @@
     "pretrain/runs/pretrain-s1-sprint27-lr15e5-from-137252/metrics.jsonl": "e31e04c3d073a4fc871288973bfeea2ca35e07ce92cdf1601aa7f6986d3204d5",
     "pretrain/runs/pretrain-s1-sprint27-lr15e5-from-137252/summary.json": "bc993daffa4c864cd082cc89330c3d1b1f9e67b16cc3b3d34faa9dfc7719b0f3",
     "pretrain/runs/pretrain-s1-sprint28-lr15e5-from-149016/metrics.jsonl": "e6ccd861da32f0762b8625279375bfd9e3ca5010f8215bf8a1c654e4a1cdf4bb",
-    "pretrain/runs/pretrain-s1-sprint28-lr15e5-from-149016/summary.json": "78c84e8c776e09b656242efeb3a019332e3ee4efdf856e54980d97dfc2e76be4"
+    "pretrain/runs/pretrain-s1-sprint28-lr15e5-from-149016/summary.json": "78c84e8c776e09b656242efeb3a019332e3ee4efdf856e54980d97dfc2e76be4",
+    "pretrain/run_records/2026-12-22-sprint29-lr10e5-ablation/result.json": "da411011c1e03af4a384bbb29f4060346d48991df5c2dd2fb9749b1c375a8540",
+    "pretrain/run_records/2026-12-23-sprint31-wsd-512/result.json": "acff9d00b79954ad3f7cf4aa8fe434f3a34d0d9bbc553baa96a3e0c3b1a87602",
+    "pretrain/run_records/2026-12-23-sprint32-router-fp32-shadow-512-retry1/result.json": "e6ac4426e8c32d98fd13760cfd61bbd8ced2125e808e4a71da039717bbd6debf",
+    "pretrain/run_records/2026-12-23-sprint33-shuffled-512/result.json": "90d6373dc662e06a9e226e234ebdeca5a3b1ecb146df1c8440748686e3a93622",
+    "pretrain/run_records/2026-12-23-sprint34-disjoint-shuffle-512/result.json": "b87251ca459cc8d2f5c92a335fcc49dc780e3194d7c858716d990a850fc444f6"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -76,7 +81,7 @@
       "docs_improved": 86,
       "gain_bpb": 0.00038443221757932113,
       "paired_document_bootstrap_ci95": [
-        4.603097106838075e-05,
+        0.00004603097106838075,
         0.0008086917340830686
       ],
       "raw_bpb": 1.8175812847155393,
@@ -98,7 +103,7 @@
           "before_bpb": 1.809097692084341,
           "ci95": [
             -0.002350446338414873,
-            -4.7212999877698305e-05
+            -0.000047212999877698305
           ],
           "docs": 140,
           "gain_bpb": -0.001288456541559556,
@@ -132,7 +137,7 @@
       "peak_mlx_bytes": 7518975948,
       "saved": false,
       "step": 160781,
-      "swap_growth_mb": 0.0
+      "swap_growth_mb": 0
     }
   },
   "s24b_lr_comparison": {
@@ -185,8 +190,8 @@
     "matched_predicted_tokens_each": 130560,
     "matched_updates_each": 512,
     "parent_step": 149016,
-    "results_reported": false,
-    "status": "running at documentation cutoff"
+    "results_reported": true,
+    "status": "complete_no_save; no-go vs parent"
   },
   "screened_pairs": {
     "S25_vs_S22": {
@@ -268,7 +273,7 @@
       }
     }
   },
-  "snapshot": "2026-12-22",
+  "snapshot": "2026-12-23",
   "status": "work_in_progress",
   "stochastic_rounding_parity": {
     "deterministic_vector_bit_parity": true,
@@ -324,5 +329,606 @@
       "run": "S27",
       "step": 149016
     }
-  ]
+  ],
+  "post_s28_diagnostics": {
+    "S29": {
+      "parent_gains_bpb": {
+        "tokens-130560/original": -0.0031992944223142583,
+        "tokens-130560/second": -0.0028695056698757604
+      },
+      "status": "complete_no_save",
+      "arms": {
+        "stock": {
+          "event": "finished",
+          "arm": "stock",
+          "learning_rate": 0.00015,
+          "updates": 512,
+          "train_seconds": 495.2953777909861,
+          "common_time_completed": true,
+          "no_save": true,
+          "matched_time": [
+            {
+              "event": "matched-time",
+              "updates": 124,
+              "training_seconds": 120.40699116693577
+            }
+          ],
+          "mlx_peak": 7519434760,
+          "swap_growth_peak": 0
+        },
+        "lower-lr": {
+          "event": "finished",
+          "arm": "lower-lr",
+          "learning_rate": 0.0001,
+          "updates": 512,
+          "train_seconds": 492.489904606482,
+          "common_time_completed": true,
+          "no_save": true,
+          "matched_time": [
+            {
+              "event": "matched-time",
+              "updates": 125,
+              "training_seconds": 120.300532713125
+            }
+          ],
+          "mlx_peak": 7519546868,
+          "swap_growth_peak": 0
+        }
+      },
+      "paired": {
+        "tokens-130560/original": {
+          "stock_bpb": 1.8139041931781401,
+          "lower_lr_bpb": 1.8122969865066552,
+          "gain_bpb": 0.0016072066714850981,
+          "paired_doc_ci95": [
+            0.0011432895843812288,
+            0.0021349012819490624
+          ],
+          "docs": 140,
+          "improved_docs": 95
+        },
+        "tokens-130560/second": {
+          "stock_bpb": 1.720814326863382,
+          "lower_lr_bpb": 1.7192171133499166,
+          "gain_bpb": 0.0015972135134654012,
+          "paired_doc_ci95": [
+            0.0009037716647135357,
+            0.002293377724921886
+          ],
+          "docs": 83,
+          "improved_docs": 54
+        },
+        "time-120s/original": {
+          "stock_bpb": 1.8090395507603396,
+          "lower_lr_bpb": 1.808088611988365,
+          "gain_bpb": 0.000950938771974665,
+          "paired_doc_ci95": [
+            0.0005728505954556177,
+            0.001422560431080414
+          ],
+          "docs": 140,
+          "improved_docs": 88
+        }
+      },
+      "slower_fraction": -0.00566424261218923,
+      "positive_screening_only": false,
+      "coverage": "Provisional; existing original and prior masked secondary (83); no new suffix overlap screen, no promotion.",
+      "scope": "Only change is constant 1.0e-4 vs 1.5e-4 stock AdamW; no model checkpoint or pointer changed."
+    },
+    "S31": {
+      "status": "complete_no_save",
+      "candidate": {
+        "event": "finished",
+        "arm": "wsd",
+        "stable_lr": 0.0001,
+        "final_lr": 0.000009999999999999999,
+        "stable_updates": 128,
+        "decay_updates": 384,
+        "updates": 512,
+        "train_seconds": 475.37353811369394,
+        "common_time_completed": true,
+        "no_save": true,
+        "matched_time": [
+          {
+            "event": "matched-time",
+            "updates": 129,
+            "training_seconds": 120.46750253284699
+          }
+        ],
+        "mlx_peak": 7519559608,
+        "swap_growth_peak": 0
+      },
+      "historical_control": {
+        "event": "finished",
+        "arm": "lower-lr",
+        "learning_rate": 0.0001,
+        "updates": 512,
+        "train_seconds": 492.489904606482,
+        "common_time_completed": true,
+        "no_save": true,
+        "matched_time": [
+          {
+            "event": "matched-time",
+            "updates": 125,
+            "training_seconds": 120.300532713125
+          }
+        ],
+        "mlx_peak": 7519546868,
+        "swap_growth_peak": 0
+      },
+      "paired": {
+        "tokens-130560/original": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.8122969865066552,
+            "wsd_bpb": 1.8139971481071226,
+            "gain_bpb": -0.0017001616004675014,
+            "paired_doc_ci95": [
+              -0.0022165574357526615,
+              -0.0010759147288516395
+            ],
+            "docs": 140,
+            "improved_docs": 41
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.809097692084341,
+            "wsd_bpb": 1.8139971481071226,
+            "gain_bpb": -0.004899456022781651,
+            "paired_doc_ci95": [
+              -0.00573978025241618,
+              -0.00397564726914281
+            ],
+            "docs": 140,
+            "improved_docs": 31
+          }
+        },
+        "tokens-130560/second": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.7192171133499166,
+            "wsd_bpb": 1.7203664383141306,
+            "gain_bpb": -0.0011493249642140525,
+            "paired_doc_ci95": [
+              -0.0018110994951414019,
+              -0.00042217921362428857
+            ],
+            "docs": 83,
+            "improved_docs": 30
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.7163476076800408,
+            "wsd_bpb": 1.7203664383141306,
+            "gain_bpb": -0.004018830634089917,
+            "paired_doc_ci95": [
+              -0.005245039495833592,
+              -0.0028598113009529547
+            ],
+            "docs": 83,
+            "improved_docs": 17
+          }
+        },
+        "time-120s/original": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.808088611988365,
+            "wsd_bpb": 1.807933544197396,
+            "gain_bpb": 0.00015506779096886319,
+            "paired_doc_ci95": [
+              -0.00016235659845965732,
+              0.0004950810379080594
+            ],
+            "docs": 140,
+            "improved_docs": 64
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.809097692084341,
+            "wsd_bpb": 1.807933544197396,
+            "gain_bpb": 0.0011641478869448565,
+            "paired_doc_ci95": [
+              0.0005567838581735939,
+              0.00187436781210608
+            ],
+            "docs": 140,
+            "improved_docs": 81
+          }
+        }
+      },
+      "historical_training_time_change_fraction": -0.034754756052237656,
+      "positive_screening_only": false,
+      "scope": "WSD: 128 stable 1e-4 then 384 linear decay to 1e-5; historical S29 control, not concurrent/fresh; no save/promotion. Prior masked panels; fresh-window replication and audit required."
+    },
+    "S32": {
+      "status": "complete_no_save",
+      "candidate": {
+        "event": "finished",
+        "arm": "router-shadow",
+        "constant_lr": 0.0001,
+        "router_gamma": 0.001,
+        "shadow_bytes": 12288,
+        "router_totals": {
+          "requests": 1572864,
+          "stock_noop": 375906,
+          "shadow_noop": 836522,
+          "optimizer_changed": 0,
+          "materialized_delta_count": 736342
+        },
+        "updates": 512,
+        "train_seconds": 475.76442052895436,
+        "common_time_completed": true,
+        "no_save": true,
+        "matched_time": [
+          {
+            "event": "matched-time",
+            "updates": 129,
+            "training_seconds": 120.50030083427555
+          }
+        ],
+        "mlx_peak": 7519582874,
+        "swap_growth_peak": 0
+      },
+      "historical_control": {
+        "event": "finished",
+        "arm": "lower-lr",
+        "learning_rate": 0.0001,
+        "updates": 512,
+        "train_seconds": 492.489904606482,
+        "common_time_completed": true,
+        "no_save": true,
+        "matched_time": [
+          {
+            "event": "matched-time",
+            "updates": 125,
+            "training_seconds": 120.300532713125
+          }
+        ],
+        "mlx_peak": 7519546868,
+        "swap_growth_peak": 0
+      },
+      "paired": {
+        "tokens-130560/original": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.8122969865066552,
+            "router_shadow_bpb": 1.8115823603329362,
+            "gain_bpb": 0.0007146261737189081,
+            "paired_doc_ci95": [
+              0.000053653960033708376,
+              0.0012416651830496842
+            ],
+            "docs": 140,
+            "improved_docs": 78
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.809097692084341,
+            "router_shadow_bpb": 1.8115823603329362,
+            "gain_bpb": -0.002484668248595241,
+            "paired_doc_ci95": [
+              -0.0033468403626121376,
+              -0.0018134142935194752
+            ],
+            "docs": 140,
+            "improved_docs": 41
+          }
+        },
+        "tokens-130560/second": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.7192171133499166,
+            "router_shadow_bpb": 1.7187215546152808,
+            "gain_bpb": 0.0004955587346357692,
+            "paired_doc_ci95": [
+              -0.00016663463457679931,
+              0.0012013332898988872
+            ],
+            "docs": 83,
+            "improved_docs": 53
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.7163476076800408,
+            "router_shadow_bpb": 1.7187215546152808,
+            "gain_bpb": -0.002373946935240095,
+            "paired_doc_ci95": [
+              -0.00351031858630783,
+              -0.0013374868314025262
+            ],
+            "docs": 83,
+            "improved_docs": 25
+          }
+        },
+        "time-120s/original": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.808088611988365,
+            "router_shadow_bpb": 1.808532398229477,
+            "gain_bpb": -0.00044378624111202157,
+            "paired_doc_ci95": [
+              -0.0009844521913196247,
+              -0.00001462552919474261
+            ],
+            "docs": 140,
+            "improved_docs": 58
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.809097692084341,
+            "router_shadow_bpb": 1.808532398229477,
+            "gain_bpb": 0.0005652938548639716,
+            "paired_doc_ci95": [
+              -0.00013781085536296894,
+              0.0011927051829380623
+            ],
+            "docs": 140,
+            "improved_docs": 71
+          }
+        }
+      },
+      "historical_training_time_change_fraction": -0.03396106990435055,
+      "positive_screening_only": false,
+      "scope": "FP32 router shadow only with 1e-4 constant and same .001 sign update; historical S29 control, not fresh; no save/promotion. Prior masked panels; fresh-window replication and audit required."
+    },
+    "S33": {
+      "status": "complete_no_save",
+      "candidate": {
+        "event": "finished",
+        "arm": "shuffled",
+        "ordered_tape_sha256": "22f8a7cd411c2e6eaf6d404a3f74d67ce55f0f64c4c0d7d4181cc824f5606497",
+        "learning_rate": 0.0001,
+        "updates": 512,
+        "train_seconds": 476.1281059636967,
+        "common_time_completed": true,
+        "no_save": true,
+        "matched_time": [
+          {
+            "event": "matched-time",
+            "updates": 129,
+            "training_seconds": 120.55862342129694
+          }
+        ],
+        "mlx_peak": 7519439266,
+        "swap_growth_peak": 0
+      },
+      "historical_control": {
+        "event": "finished",
+        "arm": "lower-lr",
+        "learning_rate": 0.0001,
+        "updates": 512,
+        "train_seconds": 492.489904606482,
+        "common_time_completed": true,
+        "no_save": true,
+        "matched_time": [
+          {
+            "event": "matched-time",
+            "updates": 125,
+            "training_seconds": 120.300532713125
+          }
+        ],
+        "mlx_peak": 7519546868,
+        "swap_growth_peak": 0
+      },
+      "paired": {
+        "tokens-130560/original": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.8122969865066552,
+            "shuffled_bpb": 1.8065079002370128,
+            "gain_bpb": 0.0057890862696423845,
+            "paired_doc_ci95": [
+              0.0051459444929346345,
+              0.00647149054611134
+            ],
+            "docs": 140,
+            "improved_docs": 122
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.809097692084341,
+            "shuffled_bpb": 1.8065079002370128,
+            "gain_bpb": 0.0025897918473282355,
+            "paired_doc_ci95": [
+              0.0019597751361259824,
+              0.0032111492819875817
+            ],
+            "docs": 140,
+            "improved_docs": 99
+          }
+        },
+        "tokens-130560/second": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.7192171133499166,
+            "shuffled_bpb": 1.7132852587874285,
+            "gain_bpb": 0.005931854562487931,
+            "paired_doc_ci95": [
+              0.0047759810091561085,
+              0.007150462296081474
+            ],
+            "docs": 83,
+            "improved_docs": 76
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.7163476076800408,
+            "shuffled_bpb": 1.7132852587874285,
+            "gain_bpb": 0.003062348892612066,
+            "paired_doc_ci95": [
+              0.002331155107405679,
+              0.003820683732480087
+            ],
+            "docs": 83,
+            "improved_docs": 66
+          }
+        },
+        "time-120s/original": {
+          "vs_s29_historical": {
+            "reference_bpb": 1.808088611988365,
+            "shuffled_bpb": 1.8071348286111213,
+            "gain_bpb": 0.0009537833772437708,
+            "paired_doc_ci95": [
+              0.00028112328470763863,
+              0.0015148079501175356
+            ],
+            "docs": 140,
+            "improved_docs": 95
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.809097692084341,
+            "shuffled_bpb": 1.8071348286111213,
+            "gain_bpb": 0.001962863473219764,
+            "paired_doc_ci95": [
+              0.0014183076671036414,
+              0.0024745652831008407
+            ],
+            "docs": 140,
+            "improved_docs": 98
+          }
+        }
+      },
+      "historical_training_time_change_fraction": -0.03322260718391579,
+      "positive_screening_only": true,
+      "scope": "S33 exact fixed-first-then-shuffled 512-chunk tape, constant LR1e-4; historical S29 chronological control, not concurrent/fresh; no save/promotion. Prior masked panels; new window replication and audit required. Equal-time prefixes differ in content and timing is descriptive."
+    },
+    "S34": {
+      "status": "complete_no_save",
+      "arms": {
+        "chronological": {
+          "event": "finished",
+          "arm": "chronological",
+          "ordered_tape_sha256": "ef2a5f900f890859692e030b4d80903b9d9f9a2330ae856b7dab3213a4a12211",
+          "learning_rate": 0.0001,
+          "updates": 512,
+          "train_seconds": 475.99918570299633,
+          "common_time_completed": true,
+          "no_save": true,
+          "matched_time": [
+            {
+              "event": "matched-time",
+              "updates": 129,
+              "training_seconds": 120.5712412087014
+            }
+          ],
+          "mlx_peak": 7519507496,
+          "swap_growth_peak": 0
+        },
+        "shuffled": {
+          "event": "finished",
+          "arm": "shuffled",
+          "ordered_tape_sha256": "9c1945f2306aaff4cd8aa2ec3c7557b7423c549bef9d1d9815d6117cfdbaec48",
+          "learning_rate": 0.0001,
+          "updates": 512,
+          "train_seconds": 475.0914473452722,
+          "common_time_completed": true,
+          "no_save": true,
+          "matched_time": [
+            {
+              "event": "matched-time",
+              "updates": 130,
+              "training_seconds": 120.7088305891375
+            }
+          ],
+          "mlx_peak": 7519472084,
+          "swap_growth_peak": 0
+        }
+      },
+      "paired": {
+        "tokens-130560/original": {
+          "vs_matched_chronological": {
+            "reference_bpb": 1.8068353039141416,
+            "shuffled_bpb": 1.8066260251845951,
+            "gain_bpb": 0.00020927872954648277,
+            "paired_doc_ci95": [
+              -0.0001680276876387564,
+              0.000642640137273982
+            ],
+            "docs": 140,
+            "improved_docs": 78
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.809097692084341,
+            "shuffled_bpb": 1.8066260251845951,
+            "gain_bpb": 0.002471666899745818,
+            "paired_doc_ci95": [
+              0.0019822334299034712,
+              0.003004251019270479
+            ],
+            "docs": 140,
+            "improved_docs": 105
+          }
+        },
+        "tokens-130560/second": {
+          "vs_matched_chronological": {
+            "reference_bpb": 1.7139279614520657,
+            "shuffled_bpb": 1.7128335308159992,
+            "gain_bpb": 0.0010944306360665787,
+            "paired_doc_ci95": [
+              0.0004504332150235634,
+              0.0017261291067563126
+            ],
+            "docs": 83,
+            "improved_docs": 54
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.7163476076800408,
+            "shuffled_bpb": 1.7128335308159992,
+            "gain_bpb": 0.0035140768640414912,
+            "paired_doc_ci95": [
+              0.002679832285152973,
+              0.0043700534596114865
+            ],
+            "docs": 83,
+            "improved_docs": 67
+          }
+        },
+        "time-120s/original": {
+          "vs_matched_chronological": {
+            "reference_bpb": 1.8084181510725157,
+            "shuffled_bpb": 1.8075713041454216,
+            "gain_bpb": 0.0008468469270943021,
+            "paired_doc_ci95": [
+              0.0004081987552494566,
+              0.0012721515176032953
+            ],
+            "docs": 140,
+            "improved_docs": 84
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.809097692084341,
+            "shuffled_bpb": 1.8075713041454216,
+            "gain_bpb": 0.001526387938919484,
+            "paired_doc_ci95": [
+              0.0010741606173432345,
+              0.001980135451852046
+            ],
+            "docs": 140,
+            "improved_docs": 98
+          }
+        }
+      },
+      "positive_replicated_screening_only": false,
+      "scope": "S34 disjoint cached window 149528–150039, same matched 512 chunks, fixed first randomized rest, constant 1e-4. No untouched panel, token-span screen not source audit. Diagnostic only, no save or promotion."
+    },
+    "S30": {
+      "status": "guard_stopped_no_save",
+      "completed_updates_first_arm": 10,
+      "shuffled_arm_completed": false,
+      "reason": "yellow memory pressure",
+      "no_save": true
+    },
+    "S35": {
+      "status": "running_no_save",
+      "parent_step": 149016,
+      "matched_updates_each": 2048,
+      "matched_predicted_tokens_each": 522240,
+      "learning_rate": 0.0001,
+      "chronological_updates_completed": 2048,
+      "chronological_train_seconds": 1928.8511254161713,
+      "secondary_arm_in_progress": true,
+      "final_results_reported": false,
+      "old_mask_counts": {
+        "original": 136,
+        "secondary": 82
+      },
+      "prospective_panel": {
+        "docs": 140,
+        "targets": 91989,
+        "bytes": 403003,
+        "parent_bpb": 1.690248408609739,
+        "never_previously_scored": true,
+        "full_historical_overlap_screen": false,
+        "unresolved_rows_inclusive": [
+          13148,
+          34930
+        ]
+      },
+      "checkpoint_written": false
+    }
+  }
 }
