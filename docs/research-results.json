@@ -1,5 +1,5 @@
 {
-  "current_training": "S40 disjoint 1952-update native LR arms both completed; incremental lower LR inconclusive on all three reused masks, no save or promotion; active S27 and S36 quarantine unchanged",
+  "current_training": "S36 41M verified active after historical overlap audit and stricter common-mask paired quality gate; S27 superseded and retired; next durable continuation in preparation",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -49,7 +49,10 @@
     "pretrain/run_records/2026-12-24-sprint38-native-topology-512/static-receipt.json": "a628ec7c7c5b77845be2aad4605f4fcfc4eb5797f859fa80a1a1ffb291e3a7fe",
     "pretrain/run_records/2026-12-24-sprint39-native-lr-2048/result-corrected.json": "edb4512e7c75f8a6a7c4dc479bdd0dc8b7215867f2842546cc7c78209f90bd6a",
     "pretrain/run_records/2026-12-24-sprint39-native-lr-2048/result.json": "a7a393809f3b573f2e8c9950cb1b251144cb4858a6c8d26e96ffc7260c4b40ec",
-    "pretrain/run_records/2026-12-24-sprint39-native-lr-2048/static-receipt.json": "3d2fc982b05cf5406e4cc7ecf6fbddc9dfb6abb04164285cac7480de8db272c5"
+    "pretrain/run_records/2026-12-24-sprint39-native-lr-2048/static-receipt.json": "3d2fc982b05cf5406e4cc7ecf6fbddc9dfb6abb04164285cac7480de8db272c5",
+    "S36 historical overlap audit": "9891e54f8a3742092481abf48dafd2cc667fdebedc5f3090fe6042f42d1d74ad",
+    "S36 audited paired evaluation": "0b4362bc59d68f5b31001de2d549abbbad97f0689bb081c5da83361ffca8473f",
+    "S36 verified promotion": "6731aaaced3ff2d384bab9674c58212408323217ebac212b5284beab009a5bac"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -342,12 +345,20 @@
       "step": 149016
     },
     {
-      "disposition": "verified_active",
+      "disposition": "superseded_verified",
       "lr": 0.00015,
       "packed_eval_loss": 5.425186422653496,
       "predicted_tokens": 37999080,
       "run": "S27",
       "step": 149016
+    },
+    {
+      "disposition": "verified_active",
+      "lr": 0.0001,
+      "packed_eval_loss": 5.417252018543727,
+      "predicted_tokens": 40998900,
+      "run": "S36",
+      "step": 160780
     }
   ],
   "post_s28_diagnostics": {
@@ -1795,5 +1806,73 @@
       "checkpoint_written": false,
       "promotion_allowed": false
     }
+  },
+  "s36_historical_resolution": {
+    "status": "verified_active_after_audit",
+    "historical_gap_closed": [
+      13148,
+      34930
+    ],
+    "rows": 21783,
+    "matched_historical_segment_digests": 6,
+    "unique_ranges": 45,
+    "compressed_columns_bytes": 63290660,
+    "payload_bytes": 66752563,
+    "wire_bytes": 67967673,
+    "cap_bytes": 75000000,
+    "requests_including_redirects": 90,
+    "retries": 0,
+    "mask_counts": {
+      "original": 96,
+      "second": 50,
+      "reused_prospective": 123
+    },
+    "paired": {
+      "original": {
+        "docs": 96,
+        "parent_bpb": 1.7672899846998313,
+        "candidate_bpb": 1.7649801025405412,
+        "gain_bpb": 0.0023098821592901797,
+        "ci95": [
+          0.0011391507749755245,
+          0.003534276627299527
+        ],
+        "improved_docs": 65
+      },
+      "second": {
+        "docs": 50,
+        "parent_bpb": 1.701110700770462,
+        "candidate_bpb": 1.697295367160522,
+        "gain_bpb": 0.0038153336099400127,
+        "ci95": [
+          0.0025215366639610563,
+          0.00535617965776153
+        ],
+        "improved_docs": 41
+      },
+      "reused_prospective": {
+        "docs": 123,
+        "parent_bpb": 1.6942182078177894,
+        "candidate_bpb": 1.6922589672540502,
+        "gain_bpb": 0.0019592405637391965,
+        "ci95": [
+          0.0009262357802119268,
+          0.0030705371748521934
+        ],
+        "improved_docs": 75
+      }
+    },
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed": 20261221,
+    "local_history_union_additional_exclusions": 0,
+    "strict_reload_passed": true,
+    "active_step": 160780,
+    "active_predicted_tokens": 40998900,
+    "retired_s27_tensor_bytes": 3698607778,
+    "retained_checkpoint_count": 1,
+    "audit_sha256": "9891e54f8a3742092481abf48dafd2cc667fdebedc5f3090fe6042f42d1d74ad",
+    "paired_receipt_sha256": "0b4362bc59d68f5b31001de2d549abbbad97f0689bb081c5da83361ffca8473f",
+    "promotion_receipt_sha256": "6731aaaced3ff2d384bab9674c58212408323217ebac212b5284beab009a5bac",
+    "scope": "Reused prospective panel; historical source-row coverage closed under documented nonidentical prefix and bridge/suffix criteria. Not global contamination certification or independent evaluation."
   }
 }
