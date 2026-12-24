@@ -62,7 +62,7 @@ S29–S35 use no-save diagnostics from the verified S27 parent, not incremental 
 
 ### 3.1 Post-38M sprint ledger
 
-**Cutoff: 24 December 2026, 03:30 CT.** Positive BPB gain favors the candidate; the panel counts are fixed within each contrast. The diagnostic arms do not certify newly audited source overlap. S29/S31/S32/S33/S34 use the original 140-document and prior 83-document secondary masks. Historical controls are not concurrent runs.
+**Cutoff: 24 December 2026, 12:19 CT.** Positive BPB gain favors the candidate; the panel counts are fixed within each contrast. The diagnostic arms do not certify newly audited source overlap. S29/S31/S32/S33/S34 use the original 140-document and prior 83-document secondary masks. Historical controls are not concurrent runs.
 
 | Sprint | Treatment and comparator | Updates per arm | Gain vs comparator, primary / secondary BPB | Gain vs verified parent, primary / secondary BPB | Disposition |
 |---|---|---:|---:|---:|---|
@@ -75,6 +75,7 @@ S29–S35 use no-save diagnostics from the verified S27 parent, not incremental 
 | S35 | Disjoint cached window; seeded block-local interleaving vs contemporaneous chronology | 2,048 | +0.001163 / +0.001560 | +0.003726 / +0.004245 | Positive screening on both prior panels and prospective panel; no save. |
 | S36 | Full source-reconstructed interleaved continuation vs S27 parent | 11,764 | — | +0.002293 / +0.004122 | 41M candidate saved; third panel +0.001974; strict reload passed; quarantine retained. |
 | S37 | Native 48 vs runtime-only 24 layer visits, same interleaved cached tape | 512 native only | — | +0.001680 / +0.000722 (native vs S36) | Interrupted before second arm; no throughput comparison, no save. |
+| S37R1 | Missing 24-visit arm with corrected supervisor identity | 0 verified (first backward reached) | — | — | Forward parity passed; sampled core gradient criterion failed; no save. |
 
 S33's primary and secondary paired intervals versus the parent were [0.001960, 0.003211] and [0.002331, 0.003821] BPB, respectively; versus the historical control they were [0.005146, 0.006471] and [0.004776, 0.007150]. S34 used a separate 512-chunk input window. Both arms improved versus the parent, but the difference in primary order effects was only +0.000209 (CI [−0.000168, +0.000643]); secondary +0.001094 (CI [0.000450, 0.001726]). The chronological primary endpoint changed from 1.812297 on the S29 window to 1.806835 on the S34 window; the shuffle endpoint changed from 1.806508 to 1.806626. This motivates a data-composition/order hypothesis, not a general claim that shuffling is superior. Earlier stopping and comparable wall times are recorded separately in the JSON. All completed diagnostic arms remained green with no swap growth and saved no model tensors.
 
@@ -109,6 +110,8 @@ The mask was sealed before S36 scoring using prior exclusions and exact/partial 
 | Reused prospective (138) | 1.688789 | 1.687105 | +0.001684 [0.001049, 0.002305] |
 
 This is a control-only, no-save result. The secondary gain is inconclusive and the historical source gap remains unresolved. A proper comparison must preserve the exact matched tape, original 48-visit evaluation, immutable parent, and existing memory and process guards while distinguishing the run's own supervisor from unrelated processes.
+
+**S37R1 supervisor repair and backward test:** The missing 24-visit arm was retried from the exact same quarantined 41M candidate with the original tape, masks, native control receipt and sampled first-gradient witnesses pinned. The launcher now uses a direct supervisor and a PID-bound caffeinate helper, preserving detection of unrelated competing processes. Three green admission samples (7.936–7.944 GB reclaimable memory, zero conflict), runner identity proof, exact model/optimizer restore (1,139/1,436 slots), and exact initial hidden-state and normalized routing-count/sign parity all passed. With the first update in memory, the sampled gradient witness for `language_model.model.layers.6.self_attn.q_proj.weight` failed the preregistered NumPy allclose criterion (rtol 0.001, atol 0.000001). The arm stopped with exit 1 before any verified training-progress event or evaluation; the failed witness was not persisted, so the magnitude and cause are unquantified. No checkpoint was written; both retained checkpoints, model/optimizer hashes, and active pointer remain unchanged. Forward equivalence does not establish training equivalence. No 24-visit throughput or held-out quality verdict is available; retain the native 48-visit architecture, and do not weaken the equivalence criterion to treat this as a success.
 
 **Research references:** [Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook), including offline sequence shuffling to address spikes from sequential long-document batches; [pretrain-index](https://github.com/Sudhendra/pretrain-index); [curriculum learning and training dynamics](https://arxiv.org/abs/2601.21698); [INTELLECT-5-mini](https://www.primeintellect.ai/pretraining). These motivate the local hypotheses, not external replications.
 

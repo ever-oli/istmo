@@ -1,5 +1,5 @@
 {
-  "current_training": "S37 native 512-update control complete, 24-visit arm blocked by supervisor self-conflict before model load; no save; S36 quarantined 41M, S27 active",
+  "current_training": "S37R1 supervisor repair passed; missing 24-visit arm stopped at first gradient-equivalence criterion; no save; native training retained; S36 quarantined 41M, S27 active",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -38,7 +38,11 @@
     "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/driver.log": "e717242fdee42fa3cbba6bf18b6a931d7b405a0fbbe67f2c095ac2dc4a796670",
     "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/driver.stderr": "7e4248100945297f6004f63c3f417939e3424ad0a6ef68ca31aeb8dc4ab5b555",
     "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/native.log": "b36edfc4bdc890a1daccb9250b089c2bc464f7ce84bd71a7b10d1c00c3ed73c7",
-    "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/static-receipt.json": "e56dd9a37c6d16aff8048870d0e8c5c4bac35eab36e487cb0408520bb7e44f1d"
+    "pretrain/run_records/2026-12-24-sprint37-dormant-loop-512/static-receipt.json": "e56dd9a37c6d16aff8048870d0e8c5c4bac35eab36e487cb0408520bb7e44f1d",
+    "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/static-receipt.json": "4d0f588f4768fc9a0b6832259fc2945b895798cb7aa24cb82648b0060e2cba39",
+    "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/one.log": "85c764e7d98073dd5eac00ba423c51a6c20c0f75aaeb44973086bf50ec1b8de6",
+    "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/one.stderr": "65470d5eb129ae5729dacdfd0db16b18c580ba98f64847e14df4811aa7b110c3",
+    "pretrain/run_records/2026-12-24-sprint37r1-dormant-loop-512/driver.log": "06223146e5760c4942269598d1f20363a36a32b08f5575225aee3b8dcad5b99e"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -1302,6 +1306,37 @@
       "throughput_comparison": null,
       "checkpoint_written": false,
       "promotion_allowed": false
+    },
+    "S37R1": {
+      "status": "stopped_gradient_parity",
+      "parent": "S36_quarantined_41M",
+      "native_control": "S37 sealed archived native arm",
+      "one_pass_verified_updates": 0,
+      "first_in_memory_update_reached": true,
+      "exit_code": 1,
+      "process_identity_repair_passed": true,
+      "green_admission": true,
+      "startup_swap_growth_mb": 0,
+      "model_optimizer_restore": {
+        "model_slots": 1139,
+        "optimizer_slots": 1436,
+        "exact": true
+      },
+      "initial_hidden_route_sign_parity": true,
+      "gradient_witness": {
+        "tensor": "language_model.model.layers.6.self_attn.q_proj.weight",
+        "rtol": 0.001,
+        "atol": 0.000001,
+        "passed": false,
+        "magnitude_recorded": false
+      },
+      "throughput_comparison": null,
+      "quality_comparison": null,
+      "checkpoint_written": false,
+      "candidate_and_active_pointer_unchanged": true,
+      "promotion_allowed": false,
+      "control_receipt_sha256": "e56dd9a37c6d16aff8048870d0e8c5c4bac35eab36e487cb0408520bb7e44f1d",
+      "ordered_tape_sha256": "31bf786832812fa8328d173c0f04844cf125c720edab355793269159a202a194"
     }
   }
 }
