@@ -8,7 +8,7 @@ Rather than replacing recurrence and sparse expert routing with a dense toy tran
 
 ## Results at a glance
 
-*Status as of December 23, 2026 (22:34 CT). Sprints 29–34 are complete or stopped; Sprint 35 is running a matched 2,048-update-per-arm diagnostic. Sprint 27 remains the sole verified 38M-token checkpoint.*
+*Status as of December 23, 2026 (23:07 CT). S35 completed a matched 2,048-update-per-arm diagnostic and passed all three panel gates. S27 remains the sole verified 38M-token checkpoint; the S36 durable continuation is being prepared.*
 
 - **38.0M predicted training tokens**, 149,016 optimizer updates, with a validated model/optimizer checkpoint and live data-stream reentry.
 - **5.4252 packed held-out next-token loss**, versus 5.4383 for the same token budget at a higher learning rate. On two fixed overlap-screened document panels, the lower-rate run also wins by 0.00438 and 0.00474 bits/byte.
@@ -18,7 +18,7 @@ Rather than replacing recurrence and sparse expert routing with a dense toy tran
 
 [Read the research report](docs/RESEARCH-REPORT.md) · [Machine-readable results](docs/research-results.json) · [Publication readiness](docs/RELEASE-READINESS.md)
 
-**More training is not automatically better.** Sprint 28 reached 41.0M predicted tokens but packed held-out loss worsened from 5.4252 to 5.4289. Its prior-mask paired document evaluation also failed the quality gate; the 41M weights were retired, not promoted. The strongest result so far remains the **controlled learning-rate comparison**, not the absolute loss. A numerical failure mode in BF16 optimizer-state decay is reproducible, but tested repairs were inconclusive or hurt local held-out quality. Sprints 29–34 suggest data-window composition and ordering are more promising than another optimizer tweak. S33 shuffled a fixed 512-chunk tape and improved both prior panels against the parent; S34's independent window reproduced parent gains, but the primary incremental advantage of shuffling was inconclusive. We retain negative and mixed results instead of quietly replacing them.
+**More training is not automatically better.** Sprint 28 reached 41.0M predicted tokens but packed held-out loss worsened from 5.4252 to 5.4289. Its prior-mask paired document evaluation also failed the quality gate; the 41M weights were retired, not promoted. The strongest result so far remains the **controlled learning-rate comparison**, not the absolute loss. A numerical failure mode in BF16 optimizer-state decay is reproducible, but tested repairs were inconclusive or hurt local held-out quality. Sprints 29–34 suggest data-window composition and ordering are more promising than another optimizer tweak. S33 shuffled a fixed 512-chunk tape and improved both prior panels against the parent; S34's independent window reproduced parent gains, but the primary incremental advantage of shuffling was inconclusive. S35 replicated the ordering gain across both prior panels and a new never-scored, partially overlap-screened panel (+0.00116, +0.00156, +0.00151 BPB versus matched chronology). This is a promising controlled screening result, not a new checkpoint or a clean independent final test. We retain negative and mixed results instead of quietly replacing them.
 
 ## Model design
 
@@ -50,4 +50,4 @@ The local implementation uses Python and MLX. The source and replay tooling are 
 
 This is a research prototype, not a production assistant. Greedy text still exhibits repetition; a declining next-token loss does not establish useful generation, reasoning, or multimodal performance. There is no matched dense-transformer baseline yet, no independent external replication, and no public weight release represented by this snapshot.
 
-**Next milestone:** complete S35’s longer matched comparison with a new prospective, partially overlap-screened panel; separately prove exact source-cursor continuation before retaining any longer-run checkpoint. See the report’s [sprint ledger](docs/RESEARCH-REPORT.md#31-post-38m-sprint-ledger) for the current handoff. A 100M-token count is not itself a success criterion.
+**Next milestone:** prove exact source-cursor continuation for S36, then test the interleaved data recipe over a full 3M-token candidate window before retaining any replacement. See the report’s [sprint ledger](docs/RESEARCH-REPORT.md#31-post-38m-sprint-ledger) for the current handoff. A 100M-token count is not itself a success criterion.

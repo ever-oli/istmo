@@ -1,5 +1,5 @@
 {
-  "current_training": "S35 matched no-save chronological vs block-local interleaving; chronological arm completed 2048 updates, interleaved arm running; no final paired result yet",
+  "current_training": "S35 complete no-save positive screening; S36 durable continuation in preparation, no new active checkpoint",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -29,7 +29,8 @@
     "pretrain/run_records/2026-12-23-sprint31-wsd-512/result.json": "acff9d00b79954ad3f7cf4aa8fe434f3a34d0d9bbc553baa96a3e0c3b1a87602",
     "pretrain/run_records/2026-12-23-sprint32-router-fp32-shadow-512-retry1/result.json": "e6ac4426e8c32d98fd13760cfd61bbd8ced2125e808e4a71da039717bbd6debf",
     "pretrain/run_records/2026-12-23-sprint33-shuffled-512/result.json": "90d6373dc662e06a9e226e234ebdeca5a3b1ecb146df1c8440748686e3a93622",
-    "pretrain/run_records/2026-12-23-sprint34-disjoint-shuffle-512/result.json": "b87251ca459cc8d2f5c92a335fcc49dc780e3194d7c858716d990a850fc444f6"
+    "pretrain/run_records/2026-12-23-sprint34-disjoint-shuffle-512/result.json": "b87251ca459cc8d2f5c92a335fcc49dc780e3194d7c858716d990a850fc444f6",
+    "pretrain/run_records/2026-12-23-sprint35-interleave-2048/result.json": "374678a9bde36551fdf9d516720f071f986e4b901d44e0c77dd7f4315eedc977"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -903,15 +904,234 @@
       "no_save": true
     },
     "S35": {
-      "status": "running_no_save",
-      "parent_step": 149016,
-      "matched_updates_each": 2048,
-      "matched_predicted_tokens_each": 522240,
-      "learning_rate": 0.0001,
-      "chronological_updates_completed": 2048,
-      "chronological_train_seconds": 1928.8511254161713,
-      "secondary_arm_in_progress": true,
-      "final_results_reported": false,
+      "status": "complete_no_save",
+      "arms": {
+        "chronological": {
+          "event": "finished",
+          "arm": "chronological",
+          "ordered_tape_sha256": "d9a859f31f2162ed53e6779005f3d5494c14f9bb4f26734367602b0a62824ab1",
+          "learning_rate": 0.0001,
+          "updates": 2048,
+          "train_seconds": 1928.8511254161713,
+          "interim_completed": true,
+          "fresh_scored": true,
+          "no_save": true,
+          "interim_1024": [
+            {
+              "event": "interim-1024",
+              "updates": 1024,
+              "training_seconds": 964.32555337128
+            }
+          ],
+          "mlx_peak": 7519469786,
+          "swap_growth_peak": 0
+        },
+        "shuffled": {
+          "event": "finished",
+          "arm": "shuffled",
+          "ordered_tape_sha256": "20d378dc4a8f019c8fe14c2a4defa1b6ac560e4b39a292d3a880bfdec28cd499",
+          "learning_rate": 0.0001,
+          "updates": 2048,
+          "train_seconds": 1903.4252949805232,
+          "interim_completed": true,
+          "fresh_scored": true,
+          "no_save": true,
+          "interim_1024": [
+            {
+              "event": "interim-1024",
+              "updates": 1024,
+              "training_seconds": 953.2765930102905
+            }
+          ],
+          "mlx_peak": 7519495242,
+          "swap_growth_peak": 0
+        }
+      },
+      "paired": {
+        "tokens-261120/original": {
+          "vs_matched_chronological": {
+            "reference_bpb": 1.8046757975133838,
+            "shuffled_bpb": 1.8028101081890069,
+            "gain_bpb": 0.0018656893243768607,
+            "paired_doc_ci95": [
+              0.0013395383491132304,
+              0.002470953699999959
+            ],
+            "docs": 136,
+            "improved_docs": 103
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.8060860538492993,
+            "shuffled_bpb": 1.8028101081890069,
+            "gain_bpb": 0.003275945660292247,
+            "paired_doc_ci95": [
+              0.00248672234056206,
+              0.003952923579018131
+            ],
+            "docs": 136,
+            "improved_docs": 104
+          },
+          "chronological_vs_verified_parent": {
+            "reference_bpb": 1.8060860538492993,
+            "shuffled_bpb": 1.8046757975133838,
+            "gain_bpb": 0.0014102563359153861,
+            "paired_doc_ci95": [
+              0.0004166534749103571,
+              0.0021660204592632614
+            ],
+            "docs": 136,
+            "improved_docs": 73
+          }
+        },
+        "tokens-261120/second": {
+          "vs_matched_chronological": {
+            "reference_bpb": 1.7169638037385744,
+            "shuffled_bpb": 1.7144206135168938,
+            "gain_bpb": 0.0025431902216805228,
+            "paired_doc_ci95": [
+              0.0017423279719671243,
+              0.003364743736730898
+            ],
+            "docs": 82,
+            "improved_docs": 58
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.7175434057088983,
+            "shuffled_bpb": 1.7144206135168938,
+            "gain_bpb": 0.0031227921920045807,
+            "paired_doc_ci95": [
+              0.002270313792409395,
+              0.003941956101916861
+            ],
+            "docs": 82,
+            "improved_docs": 61
+          },
+          "chronological_vs_verified_parent": {
+            "reference_bpb": 1.7175434057088983,
+            "shuffled_bpb": 1.7169638037385744,
+            "gain_bpb": 0.0005796019703240581,
+            "paired_doc_ci95": [
+              -0.00047341781870653357,
+              0.0014941536362489739
+            ],
+            "docs": 82,
+            "improved_docs": 50
+          }
+        },
+        "tokens-522240/original": {
+          "vs_matched_chronological": {
+            "reference_bpb": 1.8035235400693836,
+            "shuffled_bpb": 1.8023602332780888,
+            "gain_bpb": 0.0011633067912947305,
+            "paired_doc_ci95": [
+              0.000609320952212776,
+              0.001874680668215938
+            ],
+            "docs": 136,
+            "improved_docs": 93
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.8060860538492993,
+            "shuffled_bpb": 1.8023602332780888,
+            "gain_bpb": 0.0037258205712103224,
+            "paired_doc_ci95": [
+              0.0030233869956350725,
+              0.004622874366195578
+            ],
+            "docs": 136,
+            "improved_docs": 109
+          },
+          "chronological_vs_verified_parent": {
+            "reference_bpb": 1.8060860538492993,
+            "shuffled_bpb": 1.8035235400693836,
+            "gain_bpb": 0.002562513779915592,
+            "paired_doc_ci95": [
+              0.0015903736806484555,
+              0.003411399623589715
+            ],
+            "docs": 136,
+            "improved_docs": 92
+          }
+        },
+        "tokens-522240/second": {
+          "vs_matched_chronological": {
+            "reference_bpb": 1.7148585400843457,
+            "shuffled_bpb": 1.713298135674181,
+            "gain_bpb": 0.001560404410164725,
+            "paired_doc_ci95": [
+              0.0009280739977552381,
+              0.002188889039138845
+            ],
+            "docs": 82,
+            "improved_docs": 51
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.7175434057088983,
+            "shuffled_bpb": 1.713298135674181,
+            "gain_bpb": 0.004245270034717389,
+            "paired_doc_ci95": [
+              0.0033731185268885567,
+              0.005144885494260356
+            ],
+            "docs": 82,
+            "improved_docs": 69
+          },
+          "chronological_vs_verified_parent": {
+            "reference_bpb": 1.7175434057088983,
+            "shuffled_bpb": 1.7148585400843457,
+            "gain_bpb": 0.0026848656245526646,
+            "paired_doc_ci95": [
+              0.0017943767210254744,
+              0.0035832673449104385
+            ],
+            "docs": 82,
+            "improved_docs": 59
+          }
+        },
+        "terminal/fresh": {
+          "vs_matched_chronological": {
+            "reference_bpb": 1.6876150321504384,
+            "shuffled_bpb": 1.6861077682436048,
+            "gain_bpb": 0.0015072639068334863,
+            "paired_doc_ci95": [
+              0.0009683720529241988,
+              0.002048625248893303
+            ],
+            "docs": 140,
+            "improved_docs": 92
+          },
+          "vs_verified_parent": {
+            "reference_bpb": 1.690248408609739,
+            "shuffled_bpb": 1.6861077682436048,
+            "gain_bpb": 0.004140640366134175,
+            "paired_doc_ci95": [
+              0.003495070948089879,
+              0.004772153193806399
+            ],
+            "docs": 140,
+            "improved_docs": 116
+          },
+          "chronological_vs_verified_parent": {
+            "reference_bpb": 1.690248408609739,
+            "shuffled_bpb": 1.6876150321504384,
+            "gain_bpb": 0.0026333764593006893,
+            "paired_doc_ci95": [
+              0.001879897884282815,
+              0.0033809469375882207
+            ],
+            "docs": 140,
+            "improved_docs": 98
+          }
+        }
+      },
+      "interleave_positive_screening_only": true,
+      "interleave_both_parent_panels_positive_ci": true,
+      "chronological_both_parent_panels_positive_ci": true,
+      "fresh_confirmatory_win": true,
+      "fresh_panel_scored": true,
+      "primary_interleave_win": true,
+      "secondary_interleave_win": true,
+      "scope": "S35 exact 2048 chunks indices 150040–152087, same 512 macroblock multisets, seeded 4x128 stripe interleave (first chunk shared), constant 1e-4. 1024 interim descriptive, terminal pre-registered. Two prior panels plus untouched-to-scoring partial-history-overlap-screened local panel if preregistered; not full source audit. Diagnostic only; no save or promotion.",
       "old_mask_counts": {
         "original": 136,
         "secondary": 82
