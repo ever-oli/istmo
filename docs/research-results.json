@@ -1,5 +1,5 @@
 {
-  "current_training": "S41 44M sole verified active; S48 mixed-source pilot improved both new-domain panels but regressed all three prior panels; old-domain gate failed, no save or cursor advance",
+  "current_training": "S41 44M sole verified active; S49 6.25% mixed-source pilot positive all five paired gates; no checkpoint save or cursor advance",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -2974,6 +2974,210 @@
       "mask_sha256": "abd71fb5f53d69933c419de5dad822c5ccf198852e56a12657e8212e779633ca",
       "source_telemetry_sha256": "2e3f788fcaa58c47ed25a96ea3640a08c6b0d239e4a4bd942f79021ea750ac34",
       "train_log_sha256": "0d5bee7a216dbedf983bad8cca5634be155bbd121c155274e43a29c62c6c941b"
+    },
+    "S49": {
+      "status": "complete_no_save",
+      "updates": 2048,
+      "diagnostic_targets": 522240,
+      "ephemeral_last_optimizer_step": 174592,
+      "train_seconds": 1911.1086876027985,
+      "packed_nll": 5.40346175280637,
+      "paired": {
+        "old_panels": {
+          "original": {
+            "parent_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7611494066350106,
+            "gain_bpb": 0.001576402509332478,
+            "paired_ci95": [
+              0.0009100461849452228,
+              0.002229790042330826
+            ],
+            "docs": 96,
+            "improved_docs": 66
+          },
+          "second": {
+            "parent_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.688658406385749,
+            "gain_bpb": 0.001584462448260677,
+            "paired_ci95": [
+              0.0008563079571458825,
+              0.002400053816846541
+            ],
+            "docs": 49,
+            "improved_docs": 36
+          },
+          "fresh": {
+            "parent_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6865102575793085,
+            "gain_bpb": 0.0017180494166681632,
+            "paired_ci95": [
+              0.0010615451878395416,
+              0.002369420793610884
+            ],
+            "docs": 121,
+            "improved_docs": 82
+          }
+        },
+        "new_panels": {
+          "atlantic": {
+            "parent_bpb": 2.3544028121143667,
+            "candidate_bpb": 2.2834150002170652,
+            "gain_bpb": 0.07098781189730152,
+            "paired_ci95": [
+              0.059916451087618096,
+              0.0827407075074114
+            ],
+            "docs": 40,
+            "improved_docs": 39
+          },
+          "finepdf": {
+            "parent_bpb": 2.0548149614342517,
+            "candidate_bpb": 1.9763244182894415,
+            "gain_bpb": 0.07849054314481026,
+            "paired_ci95": [
+              0.06323270409855831,
+              0.09576490262859247
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          }
+        },
+        "old_panels_gate": true,
+        "new_panels_gate": true,
+        "positive_screen": true,
+        "historical_s43_uniform_equal_budget": {
+          "original": {
+            "parent_bpb": 1.7617209105155052,
+            "candidate_bpb": 1.7611494066350106,
+            "gain_bpb": 0.0005715038804944652,
+            "paired_ci95": [
+              0.0001273845885736302,
+              0.0010025001060204703
+            ],
+            "docs": 96,
+            "improved_docs": 52
+          },
+          "second": {
+            "parent_bpb": 1.6888935123392363,
+            "candidate_bpb": 1.688658406385749,
+            "gain_bpb": 0.00023510595348718015,
+            "paired_ci95": [
+              -0.0002183446886018767,
+              0.0007918926569948836
+            ],
+            "docs": 49,
+            "improved_docs": 24
+          },
+          "fresh": {
+            "parent_bpb": 1.6863428510683598,
+            "candidate_bpb": 1.6865102575793085,
+            "gain_bpb": -0.0001674065109486588,
+            "paired_ci95": [
+              -0.0005923426933667593,
+              0.000258268392205714
+            ],
+            "docs": 121,
+            "improved_docs": 54
+          }
+        },
+        "historical_s48_unequal_budget_old": {
+          "original": {
+            "parent_bpb": 1.7649546960907285,
+            "candidate_bpb": 1.7611494066350106,
+            "gain_bpb": 0.0038052894557179754,
+            "paired_ci95": [
+              0.0028386834691142364,
+              0.00469381075379826
+            ],
+            "docs": 96,
+            "improved_docs": 76
+          },
+          "second": {
+            "parent_bpb": 1.6932171586267046,
+            "candidate_bpb": 1.688658406385749,
+            "gain_bpb": 0.004558752240955609,
+            "paired_ci95": [
+              0.003428544062238021,
+              0.00579884827075441
+            ],
+            "docs": 49,
+            "improved_docs": 43
+          },
+          "fresh": {
+            "parent_bpb": 1.6909650491578265,
+            "candidate_bpb": 1.6865102575793085,
+            "gain_bpb": 0.004454791578518151,
+            "paired_ci95": [
+              0.0037519879073548085,
+              0.005167106427422823
+            ],
+            "docs": 121,
+            "improved_docs": 102
+          }
+        },
+        "historical_s48_unequal_budget_new": {
+          "atlantic": {
+            "parent_bpb": 2.1891102215417275,
+            "candidate_bpb": 2.2834150002170652,
+            "gain_bpb": -0.09430477867533762,
+            "paired_ci95": [
+              -0.11057117344369573,
+              -0.07938101246903348
+            ],
+            "docs": 40,
+            "improved_docs": 0
+          },
+          "finepdf": {
+            "parent_bpb": 1.9017380256955285,
+            "candidate_bpb": 1.9763244182894415,
+            "gain_bpb": -0.07458639259391298,
+            "paired_ci95": [
+              -0.09826757656066072,
+              -0.055188844545365344
+            ],
+            "docs": 40,
+            "improved_docs": 1
+          }
+        },
+        "scope": "single low-dose mixed trajectory versus unchanged parent; historical equal-budget S43 uniform differs only 128 positions but nonconcurrent; S48 dose and horizon differ, no stationary mixture comparison or independent holdout"
+      },
+      "active_pointer_sha256": "5ffd35ac3acc2b582dc41105d7563c924c58f28fbfb59967f41fa8aee85538ed",
+      "selection_sha256": "ab27c0604c4f4be96fcdf6532fbfbb8bbe84ed279e3053ce998d388563673ac2",
+      "mask_sha256": "f08d16426dd09c4f7ce1f3f053451383a97a078fff29732fc73b2fb25cc817fd",
+      "source_counts": {
+        "A": 1920,
+        "Atlantic": 64,
+        "PDF": 64
+      },
+      "candidate_saved": false,
+      "promotion_allowed": false,
+      "no_cursor_advance": true,
+      "source_telemetry_sha256": "ddba99d9f6db70d255001eb161280eb87ee2910f02469d8b3e52850d279e8139",
+      "parent_step": 172544,
+      "source_ratio": {
+        "fineweb_edu": 0.9375,
+        "atlantic": 0.03125,
+        "finepdf": 0.03125
+      },
+      "historical_anchor_unchanged_positions": 1920,
+      "predeclared_replaced_positions": 128,
+      "source_wire_bytes": 0,
+      "selection_seed": 20261227,
+      "order_seed": 20261224,
+      "initial_loss": 4.931139945983887,
+      "train_exit": 0,
+      "green_guards": 2682,
+      "peak_mlx_bytes": 7519558490,
+      "swap_growth_mb": 0,
+      "static_pin_count": 79,
+      "physical_parent_verified": true,
+      "static_receipt_sha256": "d977533ec2137194e456ff3704b231a98206f7beabd5f58aea5953a11f744121",
+      "tape_sha256": "5b6e45cfa96b49141d368c2a2c34c031e586b941553a8738dcb6e60f6ca6c8b9",
+      "result_sha256": "4bd1b17eeb22c4b604171c882c1069afa7813bce36ba74f98635f7e8f7b3dcc6",
+      "train_log_sha256": "f14c8756e4e4db49c839d0afef525c1979594562919a1bfea6323e52fe85acae",
+      "historical_s43_noninferiority_margin_bpb": 0.001,
+      "historical_s43_all_lower_ci_above_negative_margin": true,
+      "eval_scope": "Reused fixed panels, historical partial overlap screening; S43 contrast identical-position except predeclared replacements but nonconcurrent; S48 differs dose and horizon."
     }
   },
   "s36_historical_resolution": {
