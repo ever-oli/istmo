@@ -1,5 +1,5 @@
 {
-  "current_training": "S41 44M sole verified active; S46 full-window global interleave lowered packed loss but strictly missed original paired gate; no save",
+  "current_training": "S41 44M sole verified active; S47 stock improved all three reused panels, SR stopped before first optimizer update on cross-process gradient witness; no save",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -2792,6 +2792,76 @@
       "static_receipt_sha256": "20b61958e9f714052b02c79250557955074aa343b9d4cece75cd5afed3a1a305",
       "promoted": false,
       "terminal_receipt_sha256": "6c285782db9fe595ff0ae96d685f7280cc8939cd87eb460d13fdf6ec23bcef4b"
+    },
+    "S47": {
+      "status": "matched_precision_comparison_blocked_before_candidate_update",
+      "parent_step": 172544,
+      "planned_updates_per_arm": 512,
+      "stock_updates": 512,
+      "sr_updates": 0,
+      "stock_targets": 130560,
+      "stock_elapsed_training_seconds": 476.27100733539555,
+      "stock_packed_nll": 5.404099450819194,
+      "stock_exit": 0,
+      "sr_exit": 1,
+      "stock_green_guards": 971,
+      "sr_green_guards": 5,
+      "stock_peak_mlx_bytes": 7519462654,
+      "sr_peak_mlx_bytes": 7518737164,
+      "swap_growth_mb_both": 0,
+      "initial_loss_both": 4.931139945983887,
+      "sampled_slices": 7,
+      "coordinates_per_slice": 1024,
+      "cross_process_gradient_hash_mismatches": 4,
+      "sampled_parameter_moment_hash_mismatches": 0,
+      "within_arm_native_RN_m_v_and_SR_CPU_reference_exact": true,
+      "stock_sample_RN_writes": 73,
+      "stock_sample_hypothetical_SR_writes": 293,
+      "candidate_sample_RN_predicted_writes": 71,
+      "candidate_sample_SR_predicted_writes": 292,
+      "sr_quality_verdict": null,
+      "sr_throughput_verdict": null,
+      "stock_vs_parent": {
+        "original": {
+          "n": 96,
+          "parent_bpb": 1.762725809144,
+          "stock_bpb": 1.761627122841,
+          "gain_bpb": 0.001098686303555738,
+          "ci95": [
+            0.0004207251472000544,
+            0.0017014619230389365
+          ]
+        },
+        "second": {
+          "n": 49,
+          "parent_bpb": 1.690242868834,
+          "stock_bpb": 1.688861699713,
+          "gain_bpb": 0.001381169120557929,
+          "ci95": [
+            0.0004316833743487282,
+            0.0022139098086003746
+          ]
+        },
+        "fresh": {
+          "n": 121,
+          "parent_bpb": 1.688228306996,
+          "stock_bpb": 1.686779301512,
+          "gain_bpb": 0.0014490054846107213,
+          "ci95": [
+            0.0008199256627902413,
+            0.0020688424052247973
+          ]
+        }
+      },
+      "eval_scope": "reused development masks, positive stock-only result on noncontiguous selection; not independent or SR evidence",
+      "static_pin_count": 54,
+      "static_receipt_sha256": "e1e2cdf9f039c6658c1ca0415e213159a17df54c182dc38a831244ea75ff73de",
+      "tape_sha256": "d16cc00e344f2e6cfa8b412422cdc5ca2a607d14baabfe45c4944daf88e1e141",
+      "stock_log_sha256": "70bb5f1ae31da61e14f6d95cf86bd4b10305c05cf928d01ec92c8e64579d969e",
+      "sr_stderr_sha256": "75317d25066e09de1690f0db4b1d9a90ccce0765027e99de4f08cb715d277a1c",
+      "physical_parent_verified": true,
+      "save": false,
+      "promoted": false
     }
   },
   "s36_historical_resolution": {
