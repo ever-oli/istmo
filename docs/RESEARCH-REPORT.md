@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Istmo 1 is a small-hardware foundation-model pretraining experiment that preserves the text-layer layout, recurrent core and sparse routing of an Inkling 2 Mini-derived architecture while scaling the hidden width to 288. On a stock 16 GB M4 Mac mini, the text model reached 43,998,720 scored training tokens and a verified checkpoint at step 172,544. Controlled warm-start comparisons show that reducing the AdamW learning rate from 2e-4 to 1.5e-4 improves two fixed, overlap-screened held-out document panels at matched token count. Precision experiments exposed a reproducible BF16 second-moment decay problem, but candidate fixes did not improve the pre-registered local quality gate. These are interim engineering and optimization results, not evidence of general-purpose model utility or architectural superiority.
+Istmo 1 is a small-hardware foundation-model pretraining experiment that preserves the text-layer layout, recurrent core and sparse routing of an Inkling 2 Mini-derived architecture while scaling the hidden width to 288. On a stock 16 GB M4 Mac mini, the text model reached 43,998,720 scored training tokens and a verified checkpoint at step 172,544. Controlled warm-start comparisons show that reducing the AdamW learning rate from 2e-4 to 1.5e-4 improves two fixed, overlap-screened held-out document panels at matched token count. Precision experiments exposed a reproducible BF16 second-moment decay problem, but candidate fixes did not improve the pre-registered local quality gate. S42 completed a further 3M-token attempt, but its paired quality gate did not pass; no checkpoint was saved and the verified 44M parent remains active. These are interim engineering and optimization results, not evidence of general-purpose model utility or architectural superiority.
 
 ## 1. Research question and setup
 
@@ -37,6 +37,7 @@ A replacement must have intact weight/optimizer hashes, exact locally reconstruc
 | S27 | 149,016 | 37,999,080 | 1.5e-4 | 5.425186 | Verified parent, superseded |
 | S36 | 160,780 | 40,998,900 | 1e-4 | 5.417252 | Verified parent after historical audit, superseded |
 | S41 | 172,544 | 43,998,720 | 1e-4 | 5.408166 | **Verified active parent** |
+| S42 | 184,308 | 46,998,540 | 1e-4 | 5.406689 | Completed attempt only; quality gate failed, no save |
 
 S25 followed matched 512-update and 1,024-update no-save probes that favored 2e-4 over 3e-4. In the 1,024-update extension, the lower rate improved primary BPB by 0.005833 (95% paired CI 0.004924–0.006557); the secondary panel (92 docs) improved by 0.006283 (0.004932–0.007720), provisional for overlap on the new replay rows. Neither arm wrote weights.
 
@@ -82,6 +83,7 @@ S29–S35 use no-save diagnostics from the verified S27 parent, not incremental 
 | S39 | Native 48 visits, constant 7.5e-5 vs 1e-4, matched interleaved tape | 2,048 | +0.000476 / +0.000908 | +0.001924 / +0.001330 | All paired CIs positive for lower LR; primary practical +0.001 threshold missed; no save. |
 | S40 | Native 48 visits, disjoint 1,952-chunk interleaved tape, 7.5e-5 vs 1e-4 | 1,952 | +0.000064 / +0.000278 | +0.002123 / +0.000782 | All incremental CIs cross zero; lower LR not adopted; no save. |
 | S41 | Full native48 source-reconstructed interleaved continuation vs S36 | 11,764 | — | +0.002254 / +0.002057 | Third panel +0.002395; all gates and reload passed; promoted. |
+| S42 | Full native48 source-reconstructed interleaved continuation vs S41 | 11,764 | — | +0.000214 / +0.000943 | Third panel +0.000899; gate failed; no save. |
 
 S33's primary and secondary paired intervals versus the parent were [0.001960, 0.003211] and [0.002331, 0.003821] BPB, respectively; versus the historical control they were [0.005146, 0.006471] and [0.004776, 0.007150]. S34 used a separate 512-chunk input window. Both arms improved versus the parent, but the difference in primary order effects was only +0.000209 (CI [−0.000168, +0.000643]); secondary +0.001094 (CI [0.000450, 0.001726]). The chronological primary endpoint changed from 1.812297 on the S29 window to 1.806835 on the S34 window; the shuffle endpoint changed from 1.806508 to 1.806626. This motivates a data-composition/order hypothesis, not a general claim that shuffling is superior. Earlier stopping and comparable wall times are recorded separately in the JSON. All completed diagnostic arms remained green with no swap growth and saved no model tensors.
 
@@ -162,6 +164,16 @@ The separate union with existing local-history sensitivity flags removed zero fu
 | Reused prospective (122) | 1.690814 | 1.688419 | +0.002395 [0.001629, 0.003168] | 90 |
 
 All paired gates passed and prospective gain exceeded +0.001. One end-only candidate was saved. An independent CPU verifier originally had its acceptance block incorrectly nested in the panel loop; the original was preserved and a dedent-only corrected copy independently reproduced every paired statistic and verified the actual model/optimizer hashes and exact native source cursor. No retraining. The strict independent reload processed the exact proven next chunk with loss 4.931139945983887 at step 172,545, unsaved, peak MLX 7.510 GB, zero swap growth. This is a source-reconstructed next-batch proof, not a separate live network-stream fetch. S41 was atomically promoted at step 172,544 (43,998,720 predicted tokens); superseded S36 model and optimizer only were retired (3,698,607,778 bytes), all state and evidence retained. Panels remain reused and do not certify generalization or contamination-free data. Result SHA-256 `1ebea7d7ad10e8a00779f8e8587ca12cfcbbeb92c2e39ca17ace6a4cfa50ba22`; terminal receipt `6c2862a680d6252f2d2f36860e9ed9b69100970bb88f83b62613eda6b802c3d3`; strict reload `e400812c0121045707f857a59a4e2ff830956705b9587d3fc47e4ef6d7110243`; promotion `a9e8073adca102f066226663fa82e1ae68613ac397d796380083b6b6ca30608c`.
+
+**S42 durable continuation — completed, not promoted:** The next consecutive 2,563 source rows (40,273–42,835) were reconstructed, with independently verified native end carry of 380 tokens and next row 42,836. The original footer-only preflight stopped on a tuple/list representation assertion; the corrected independent attempt preserved the original receipt, and aggregate cap-accounted transport was 16,382,427 of 32,000,000 bytes with no HTTP retries. The masked panels were frozen before scoring (96/49/121 documents). Native 48 visits, stock AdamW 1e-4 and four-stripe block-local interleaving were retained for 11,764 updates (2,999,820 targets). Training finished in 10,977.14 seconds; exit 0, 12,221 green guard observations, zero swap growth, peak MLX 7.520 GB. Packed held-out NLL fell from 5.408166 to 5.406689.
+
+| S42 common mask | Parent BPB | Attempt BPB | Gain BPB (95% paired CI) | Improved documents |
+|---|---:|---:|---:|---:|
+| Original (96) | 1.762726 | 1.762512 | +0.000214 [-0.000661, +0.001150] | 49/96 |
+| Secondary (49) | 1.690243 | 1.689300 | +0.000943 [-0.000403, +0.002047] | 28/49 |
+| Reused prospective (121) | 1.688228 | 1.687329 | +0.000899 [+0.000100, +0.001647] | 75/121 |
+
+The independent CPU verifier reproduced the statistics and confirmed that no candidate checkpoint was saved, the previous parent hashes remained intact, and only one checkpoint was retained. Inconclusive gains on two panels and the missed practical minimum on the third prevent promotion despite lower packed loss; no strict candidate reload was performed because no candidate exists. These panels are reused, not a sealed evaluation. Result SHA-256 `11a9426895fc9ff22d67e3a0f2d0ee9d4493b99b2d9665489996f33b4292d19f`; paired receipt `bc0ab6a1bb7a5e76c6c176e0d72b90587979ce7b5093ac846c5b48936b319fb4`; terminal verification `affedb19220bf5c918812ba5e58fe2f3bc8ca485e92a8d7e3cbc249680196ba4`.
 
 **Research references:** [Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook), including offline sequence shuffling to address spikes from sequential long-document batches; [pretrain-index](https://github.com/Sudhendra/pretrain-index); [curriculum learning and training dynamics](https://arxiv.org/abs/2601.21698); [INTELLECT-5-mini](https://www.primeintellect.ai/pretraining). These motivate the local hypotheses, not external replications.
 
