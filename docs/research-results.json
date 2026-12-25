@@ -1,5 +1,5 @@
 {
-  "current_training": "S41 44M sole verified active; S47 stock improved all three reused panels, SR stopped before first optimizer update on cross-process gradient witness; no save",
+  "current_training": "S41 44M sole verified active; S48 mixed-source pilot improved both new-domain panels but regressed all three prior panels; old-domain gate failed, no save or cursor advance",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -2862,6 +2862,118 @@
       "physical_parent_verified": true,
       "save": false,
       "promoted": false
+    },
+    "S48": {
+      "status": "complete_no_save_old_panel_gate_failed",
+      "parent_step": 172544,
+      "ephemeral_last_step": 176640,
+      "updates": 4096,
+      "targets": 1044480,
+      "train_seconds": 3826.6657858124236,
+      "packed_nll": 5.412807746556606,
+      "source_chunks": {
+        "fineweb_edu": 3072,
+        "atlantic_cc": 512,
+        "finepdf_edu": 512
+      },
+      "source_target_counts": {
+        "fineweb_edu": 783360,
+        "atlantic_cc": 130560,
+        "finepdf_edu": 130560
+      },
+      "cycle_count": 4,
+      "cycle_low_block": [
+        448,
+        32,
+        32
+      ],
+      "cycle_high_block": [
+        320,
+        96,
+        96
+      ],
+      "new_source_train_documents": 179,
+      "new_source_heldout_documents": 80,
+      "source_wire_bytes": 28497629,
+      "http_exchanges": 44,
+      "retries": 0,
+      "initial_loss": 4.931139945983887,
+      "train_exit": 0,
+      "green_guards": 4730,
+      "peak_mlx_bytes": 7519556916,
+      "swap_growth_mb": 0,
+      "static_pin_count": 79,
+      "paired": {
+        "original": {
+          "n": 96,
+          "parent_bpb": 1.7627258091443432,
+          "candidate_bpb": 1.7649546960907285,
+          "gain_bpb": -0.002228886946385497,
+          "ci95": [
+            -0.0031401423948342133,
+            -0.0012197643762756115
+          ],
+          "improved_docs": 30
+        },
+        "second": {
+          "n": 49,
+          "parent_bpb": 1.6902428688340096,
+          "candidate_bpb": 1.6932171586267046,
+          "gain_bpb": -0.002974289792694932,
+          "ci95": [
+            -0.004036269876898539,
+            -0.002010592867461815
+          ],
+          "improved_docs": 10
+        },
+        "fresh": {
+          "n": 121,
+          "parent_bpb": 1.6882283069959767,
+          "candidate_bpb": 1.6909650491578265,
+          "gain_bpb": -0.0027367421618499877,
+          "ci95": [
+            -0.0035352167782719333,
+            -0.0019705653209972696
+          ],
+          "improved_docs": 31
+        },
+        "atlantic": {
+          "n": 40,
+          "parent_bpb": 2.3544028121143667,
+          "candidate_bpb": 2.1891102215417275,
+          "gain_bpb": 0.16529259057263915,
+          "ci95": [
+            0.14088675776928744,
+            0.1925140176055702
+          ],
+          "improved_docs": 40
+        },
+        "finepdf": {
+          "n": 40,
+          "parent_bpb": 2.0548149614342517,
+          "candidate_bpb": 1.9017380256955285,
+          "gain_bpb": 0.15307693573872322,
+          "ci95": [
+            0.11888011045081824,
+            0.19344185433688404
+          ],
+          "improved_docs": 40
+        }
+      },
+      "old_gate": false,
+      "new_gate": true,
+      "positive_screen": false,
+      "physical_parent_verified": true,
+      "save": false,
+      "promoted": false,
+      "cursor_advanced": false,
+      "eval_scope": "Single exploratory mixed trajectory vs unchanged parent; partial historical overlap screen, not a causal comparison of rotation cadence, composition or independent seed variance.",
+      "result_sha256": "dd226892472a7b3674a283f10fece3d706df2d55bf6698688be93ea11121b09c",
+      "static_receipt_sha256": "6bb93e804443c583b8994dd397dba7c76773ea23e1f5394de552761fc4dc8336",
+      "tape_sha256": "f65532bac32a73eb043bbdc9c2561d0facdf7902e0589b6a01cd0f6f22474f11",
+      "mask_sha256": "abd71fb5f53d69933c419de5dad822c5ccf198852e56a12657e8212e779633ca",
+      "source_telemetry_sha256": "2e3f788fcaa58c47ed25a96ea3640a08c6b0d239e4a4bd942f79021ea750ac34",
+      "train_log_sha256": "0d5bee7a216dbedf983bad8cca5634be155bbd121c155274e43a29c62c6c941b"
     }
   },
   "s36_historical_resolution": {
