@@ -1,5 +1,5 @@
 {
-  "current_training": "S41 44M remains sole verified active checkpoint; S42 full continuation missed promotion and S43 matched no-save composition diagnostic was inconclusive head-to-head",
+  "current_training": "S41 44M sole verified active; S42 full attempt and S44 exact short prefix missed quality gate; S43 no-save matched selection inconclusive head-to-head",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -61,7 +61,9 @@
     "S42 paired scores": "bc0ab6a1bb7a5e76c6c176e0d72b90587979ce7b5093ac846c5b48936b319fb4",
     "S42 terminal verification": "affedb19220bf5c918812ba5e58fe2f3bc8ca485e92a8d7e3cbc249680196ba4",
     "S43 result": "e399c1646b951de60fdfd38d0fd766b1029a72c2041607176a8182c8476edc89",
-    "S43 static verification": "a869393dfe0bcad6676f4c8072a16daad3021aa1076b67d7380daeea463735b8"
+    "S43 static verification": "a869393dfe0bcad6676f4c8072a16daad3021aa1076b67d7380daeea463735b8",
+    "S44 result": "504a873f92cc5a2a4f18e90d33c41f5abdb73c8fa4065478f2cdd6b9da3bc99c",
+    "S44 terminal verification": "a0873835e4bc6f0d8ee70ef68356b678638e6750b43ea16416eb59630e4ecbd8"
   },
   "pilot_original_panel": {
     "fp32_selected_v": {
@@ -2190,6 +2192,154 @@
       "original_receipt_sha256": "e399c1646b951de60fdfd38d0fd766b1029a72c2041607176a8182c8476edc89",
       "static_receipt_sha256": "a869393dfe0bcad6676f4c8072a16daad3021aa1076b67d7380daeea463735b8",
       "limitations": "Local no-save diagnostic, reused panels, small replacement dose and induced order changes; no causal claim beyond this comparison, not a direct SoftDedup replication."
+    },
+    "S44": {
+      "status": "complete_no_save_quality_gate_failed",
+      "step": 174592,
+      "predicted_tokens": 44520960,
+      "updates": 2048,
+      "additional_targets": 522240,
+      "lr": 0.0001,
+      "native_visits": 48,
+      "packed_loss": 5.409587213966776,
+      "training_seconds": 1912.4215612966218,
+      "green_guard_observations": 2505,
+      "mlx_peak_bytes": 7519563244,
+      "swap_growth_mb": 0,
+      "source_reconstruction": {
+        "rows": [
+          40273,
+          40716
+        ],
+        "count": 444,
+        "all_cached_source_rows_roundtrip": 2563,
+        "wire_bytes": 0,
+        "carry_tokens": 1403,
+        "native_end_cursor_verified": true,
+        "next_real_row": 40717,
+        "unconsumed_chunks": 9716,
+        "ordered_tape_sha256": "2080478d17d2c7a79e2475643a01cf4379f88ed19b55de9ce4ec78c61894e7ab",
+        "receipt_sha256": "17cb4750828855d402ed3e354409a51d1280843d24ab68c76888b8df370a352d"
+      },
+      "common_mask_sha256": "d3f5053b245b7a4e3964e92352100dc2f5f6c80154a22b0544420fc51a0c2b3a",
+      "paired": {
+        "original": {
+          "parent_bpb": 1.7627258091443432,
+          "candidate_bpb": 1.7629725327009629,
+          "gain_bpb": -0.0002467235566196603,
+          "paired_ci95": [
+            -0.0011808670464871433,
+            0.0007689327942773818
+          ],
+          "docs": 96,
+          "improved_docs": 43
+        },
+        "second": {
+          "parent_bpb": 1.6902428688340096,
+          "candidate_bpb": 1.6908547033762733,
+          "gain_bpb": -0.0006118345422634768,
+          "paired_ci95": [
+            -0.001830838173838825,
+            0.0007794869482907007
+          ],
+          "docs": 49,
+          "improved_docs": 23
+        },
+        "fresh": {
+          "parent_bpb": 1.6882283069959767,
+          "candidate_bpb": 1.688636804664727,
+          "gain_bpb": -0.00040849766875049136,
+          "paired_ci95": [
+            -0.001134220041338374,
+            0.00032942648759157667
+          ],
+          "docs": 121,
+          "improved_docs": 54
+        }
+      },
+      "historical_comparisons_same_mask": {
+        "original": {
+          "S43_uniform": {
+            "gain_vs_S44": 0.001251622185457673,
+            "ci95": [
+              0.0003073391143957252,
+              0.0021165802572195736
+            ]
+          },
+          "S43_diversity": {
+            "gain_vs_S44": 0.0015376248930867448,
+            "ci95": [
+              0.0006320953987883612,
+              0.0023399503369386076
+            ]
+          },
+          "S42_full": {
+            "gain_vs_S44": 0.00046086705232210287,
+            "ci95": [
+              -0.0005496272763843459,
+              0.0014185299954306775
+            ]
+          }
+        },
+        "second": {
+          "S43_uniform": {
+            "gain_vs_S44": 0.0019611910370369735,
+            "ci95": [
+              0.0005148589223722102,
+              0.0031471503154634054
+            ]
+          },
+          "S43_diversity": {
+            "gain_vs_S44": 0.00158793015881914,
+            "ci95": [
+              0.00039478027282605625,
+              0.002604375063167866
+            ]
+          },
+          "S42_full": {
+            "gain_vs_S44": 0.001554487606306543,
+            "ci95": [
+              -0.0004752374562139965,
+              0.0033797391895795353
+            ]
+          }
+        },
+        "fresh": {
+          "S43_uniform": {
+            "gain_vs_S44": 0.0022939535963673132,
+            "ci95": [
+              0.0016140326296312146,
+              0.0029839436411378817
+            ]
+          },
+          "S43_diversity": {
+            "gain_vs_S44": 0.00213466578961493,
+            "ci95": [
+              0.0013962687590088926,
+              0.002888831334378377
+            ]
+          },
+          "S42_full": {
+            "gain_vs_S44": 0.0013077191048458546,
+            "ci95": [
+              0.00044838413577238647,
+              0.0021809385058783643
+            ]
+          }
+        }
+      },
+      "bootstrap_seed": 20261221,
+      "bootstrap_replicates": 5000,
+      "all_gates_passed": false,
+      "candidate_saved": false,
+      "promoted": false,
+      "retained_checkpoint_count": 1,
+      "parent_integrity_verified": true,
+      "strict_reload": null,
+      "original_receipt_sha256": "504a873f92cc5a2a4f18e90d33c41f5abdb73c8fa4065478f2cdd6b9da3bc99c",
+      "paired_receipt_sha256": "e50ca9f38f91412d97ad7bd8d952b58b772172ce42c42af8e3ee50ff2e178e6b",
+      "terminal_receipt_sha256": "a0873835e4bc6f0d8ee70ef68356b678638e6750b43ea16416eb59630e4ecbd8",
+      "static_receipt_sha256": "21ce6da6afb4d9bd13c37b1c3a1274ab871b0dfceb52fcf9d2193429316f646d"
     }
   },
   "s36_historical_resolution": {
