@@ -1,5 +1,5 @@
 {
-  "current_training": "S41 44M sole verified active; S42 full attempt and S44 exact short prefix missed quality gate; S43 no-save matched selection inconclusive head-to-head",
+  "current_training": "S41 44M sole verified active; S42 and S44 quality gates failed; S43 selection inconclusive head-to-head; S45 recurrence revival activated but failed quality and message-content gates",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -2340,6 +2340,329 @@
       "paired_receipt_sha256": "e50ca9f38f91412d97ad7bd8d952b58b772172ce42c42af8e3ee50ff2e178e6b",
       "terminal_receipt_sha256": "a0873835e4bc6f0d8ee70ef68356b678638e6750b43ea16416eb59630e4ecbd8",
       "static_receipt_sha256": "21ce6da6afb4d9bd13c37b1c3a1274ab871b0dfceb52fcf9d2193429316f646d"
+    },
+    "S45": {
+      "status": "complete_no_save",
+      "mechanism": {
+        "status": "complete",
+        "scope": "fixed trained revival model, inference-only removal of gain*message; natural message-dependent forget and gain preserved; 3 common development panels; no training or parameter edits",
+        "method_restored": true,
+        "weights_unchanged": true,
+        "mask_sha256": "d3f5053b245b7a4e3964e92352100dc2f5f6c80154a22b0544420fc51a0c2b3a",
+        "paired": {
+          "original": {
+            "ablated_bpb": 1.761773979455282,
+            "natural_bpb": 1.7629176130324526,
+            "gain_content_bpb": -0.0011436335771706353,
+            "paired_ci95": [
+              -0.001787430671097418,
+              -0.0005162542625536898
+            ],
+            "docs": 96,
+            "improved_docs": 36
+          },
+          "second": {
+            "ablated_bpb": 1.6896588215426134,
+            "natural_bpb": 1.6890150921960299,
+            "gain_content_bpb": 0.000643729346583512,
+            "paired_ci95": [
+              -0.000043838991437716534,
+              0.001260026806187558
+            ],
+            "docs": 49,
+            "improved_docs": 28
+          },
+          "fresh": {
+            "ablated_bpb": 1.687780857776905,
+            "natural_bpb": 1.6873053256301975,
+            "gain_content_bpb": 0.0004755321467075371,
+            "paired_ci95": [
+              -0.00006637345010496363,
+              0.001015743822626763
+            ],
+            "docs": 121,
+            "improved_docs": 69
+          }
+        },
+        "mechanism_pass": false,
+        "criterion": "all three natural vs gain-only-ablated gains and paired lower95 CI >0"
+      },
+      "initialized_parity": {
+        "status": "pass",
+        "seed": 55478,
+        "std": 0.004166666666666667,
+        "down_leaves": 48,
+        "forward_bitwise_equal": true,
+        "aggregate_router_loads_equal": true,
+        "aggregate_router_loads_sha256": "0a0c3b4b7b2d506563e4286176e35e954185c8a64a34ba7ed24bd42aad0fbf80",
+        "aggregate_router_loads_shape": [
+          24,
+          128
+        ],
+        "aggregate_router_loads_total": 97920,
+        "other_parameters_unchanged": true,
+        "optimizer_unchanged": true,
+        "nonzero": {
+          "down_weight": 1769472,
+          "gain_weight": 0,
+          "forget_weight": 0,
+          "message_queries": 0
+        }
+      },
+      "gate_telemetry": [
+        {
+          "update": 1,
+          "grad_nonzero": {
+            "down_weight": 0,
+            "gain_weight": 884736,
+            "forget_weight": 884736,
+            "message_queries": 0
+          },
+          "weight_nonzero": {
+            "down_weight": 1769472,
+            "gain_weight": 884736,
+            "forget_weight": 884736,
+            "message_queries": 0
+          }
+        },
+        {
+          "update": 5,
+          "grad_nonzero": {
+            "down_weight": 1769458,
+            "gain_weight": 884727,
+            "forget_weight": 884728,
+            "message_queries": 13824
+          },
+          "weight_nonzero": {
+            "down_weight": 1769256,
+            "gain_weight": 884531,
+            "forget_weight": 884488,
+            "message_queries": 13812
+          }
+        },
+        {
+          "update": 128,
+          "grad_nonzero": {
+            "down_weight": 1769308,
+            "gain_weight": 884636,
+            "forget_weight": 884653,
+            "message_queries": 13824
+          },
+          "weight_nonzero": {
+            "down_weight": 1769432,
+            "gain_weight": 884707,
+            "forget_weight": 884715,
+            "message_queries": 13824
+          }
+        },
+        {
+          "update": 512,
+          "grad_nonzero": {
+            "down_weight": 1769286,
+            "gain_weight": 884664,
+            "forget_weight": 884668,
+            "message_queries": 13823
+          },
+          "weight_nonzero": {
+            "down_weight": 1769462,
+            "gain_weight": 884731,
+            "forget_weight": 884731,
+            "message_queries": 13823
+          }
+        },
+        {
+          "update": 1024,
+          "grad_nonzero": {
+            "down_weight": 1769307,
+            "gain_weight": 884655,
+            "forget_weight": 884639,
+            "message_queries": 13823
+          },
+          "weight_nonzero": {
+            "down_weight": 1769462,
+            "gain_weight": 884726,
+            "forget_weight": 884729,
+            "message_queries": 13824
+          }
+        }
+      ],
+      "mechanism_pass": false,
+      "initial_loss": {
+        "stock": {
+          "loss": 4.931139945983887,
+          "first_batch_sha256": "ddf655565fe95a87760662395c3c7b6b2790aea89c679d0e4aeaba2a6457b88b",
+          "native_visits": 48,
+          "optimizer_step": 172544,
+          "source_chunk_index": 172544,
+          "phase": "pre-update"
+        },
+        "revival": {
+          "loss": 4.931139945983887,
+          "first_batch_sha256": "ddf655565fe95a87760662395c3c7b6b2790aea89c679d0e4aeaba2a6457b88b",
+          "native_visits": 48,
+          "optimizer_step": 172544,
+          "source_chunk_index": 172544,
+          "phase": "pre-update"
+        }
+      },
+      "arms": {
+        "stock": {
+          "event": "finished",
+          "arm": "stock",
+          "updates": 1024,
+          "targets": 261120,
+          "learning_rate": 0.0001,
+          "training_seconds": 953.8231957515818,
+          "peak_mlx": 7519497622,
+          "ordered_tape_sha256": "d84daec5338640c069743695fe147208723a6d1429e536e062ce5d5f3046dda9",
+          "native_visits": 48,
+          "native_eval": true,
+          "no_save": true,
+          "mlx_peak": 7519497622,
+          "swap_growth_peak": 0
+        },
+        "revival": {
+          "event": "finished",
+          "arm": "revival",
+          "updates": 1024,
+          "targets": 261120,
+          "learning_rate": 0.0001,
+          "training_seconds": 958.3675068271696,
+          "peak_mlx": 7519520086,
+          "ordered_tape_sha256": "d84daec5338640c069743695fe147208723a6d1429e536e062ce5d5f3046dda9",
+          "native_visits": 48,
+          "native_eval": true,
+          "no_save": true,
+          "mlx_peak": 7519520086,
+          "swap_growth_peak": 0
+        }
+      },
+      "paired": {
+        "original": {
+          "revival_vs_stock": {
+            "reference_bpb": 1.7612837892985556,
+            "candidate_bpb": 1.7629176130324526,
+            "gain_bpb": -0.0016338237338971058,
+            "paired_doc_ci95": [
+              -0.002351268124792127,
+              -0.000880157693994776
+            ],
+            "docs": 96,
+            "improved_docs": 40
+          },
+          "revival_vs_s41_parent": {
+            "reference_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7629176130324526,
+            "gain_bpb": -0.00019180388810950818,
+            "paired_doc_ci95": [
+              -0.0010320866770850488,
+              0.0007041717287667428
+            ],
+            "docs": 96,
+            "improved_docs": 49
+          },
+          "stock_vs_s41_parent": {
+            "reference_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7612837892985556,
+            "gain_bpb": 0.0014420198457875976,
+            "paired_doc_ci95": [
+              0.0007186685735192613,
+              0.002146179909448458
+            ],
+            "docs": 96,
+            "improved_docs": 63
+          }
+        },
+        "second": {
+          "revival_vs_stock": {
+            "reference_bpb": 1.6894475361057195,
+            "candidate_bpb": 1.6890150921960299,
+            "gain_bpb": 0.00043244390968973003,
+            "paired_doc_ci95": [
+              -0.0003030412704491571,
+              0.001237310663546524
+            ],
+            "docs": 49,
+            "improved_docs": 27
+          },
+          "revival_vs_s41_parent": {
+            "reference_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.6890150921960299,
+            "gain_bpb": 0.001227776637979965,
+            "paired_doc_ci95": [
+              0.00024407494530229789,
+              0.0022849149591118267
+            ],
+            "docs": 49,
+            "improved_docs": 29
+          },
+          "stock_vs_s41_parent": {
+            "reference_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.6894475361057195,
+            "gain_bpb": 0.000795332728290235,
+            "paired_doc_ci95": [
+              -0.0001176180476506557,
+              0.0017165067432691442
+            ],
+            "docs": 49,
+            "improved_docs": 30
+          }
+        },
+        "fresh": {
+          "revival_vs_stock": {
+            "reference_bpb": 1.6869577524279054,
+            "candidate_bpb": 1.6873053256301975,
+            "gain_bpb": -0.00034757320229203675,
+            "paired_doc_ci95": [
+              -0.0009129406440241062,
+              0.0002243175200312222
+            ],
+            "docs": 121,
+            "improved_docs": 57
+          },
+          "revival_vs_s41_parent": {
+            "reference_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6873053256301975,
+            "gain_bpb": 0.0009229813657791749,
+            "paired_doc_ci95": [
+              0.0001188867123987696,
+              0.0017558115539870033
+            ],
+            "docs": 121,
+            "improved_docs": 67
+          },
+          "stock_vs_s41_parent": {
+            "reference_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6869577524279054,
+            "gain_bpb": 0.0012705545680712117,
+            "paired_doc_ci95": [
+              0.0006433478359523384,
+              0.001889905020577698
+            ],
+            "docs": 121,
+            "improved_docs": 79
+          }
+        }
+      },
+      "positive_revival_screen": false,
+      "revival_all_three_vs_stock_positive_ci": false,
+      "revival_all_three_vs_parent_positive_ci": false,
+      "stock_all_three_vs_parent_positive_ci": false,
+      "fresh_minimum_gain_vs_both": false,
+      "training_time_ratio_revival_over_stock": 1.0047643117674518,
+      "scope": "matched native48 1024-update revival diagnostic, exact shared tape and deterministic down-only initialization, constant LR1e-4, no cursor advancement, no checkpoint save/promotion",
+      "promotion_allowed": false,
+      "selection_sha256": "5a55accbea70a25425cd11eb5147092f39daa206d64f4f8763675c5164ae0058",
+      "mask_sha256": "d3f5053b245b7a4e3964e92352100dc2f5f6c80154a22b0544420fc51a0c2b3a",
+      "guard_observations": {
+        "stock": 1481,
+        "revival": 1937
+      },
+      "parent_integrity_verified": true,
+      "static_pins_verified": 56,
+      "result_sha256": "e1f0dc77be3bc173ebc1577ffdc867dcee3755329d9ad85f79ce446e4f004ee2",
+      "static_receipt_sha256": "617ca80d2af84d257ef778e0947b0c48fd8f1ac4c60d4253c670e736c3aba236",
+      "retained_checkpoint_count": 1
     }
   },
   "s36_historical_resolution": {
