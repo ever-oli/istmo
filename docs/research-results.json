@@ -1,5 +1,5 @@
 {
-  "current_training": "S41 44M sole verified active; S49 6.25% mixed-source pilot positive all five paired gates; no checkpoint save or cursor advance",
+  "current_training": "S41 44M sole verified active; S50 repeated S49 quality pass all five panels; save witness assertion failed, no checkpoint or cursor advance",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -3178,6 +3178,197 @@
       "historical_s43_noninferiority_margin_bpb": 0.001,
       "historical_s43_all_lower_ci_above_negative_margin": true,
       "eval_scope": "Reused fixed panels, historical partial overlap screening; S43 contrast identical-position except predeclared replacements but nonconcurrent; S48 differs dose and horizon."
+    },
+    "S50": {
+      "status": "quality_pass_save_witness_assertion_failed",
+      "updates": 2048,
+      "diagnostic_targets": 522240,
+      "ephemeral_last_optimizer_step": 174592,
+      "train_seconds": 1915.368374449492,
+      "packed_nll": 5.403119743429125,
+      "paired": {
+        "old_panels": {
+          "original": {
+            "parent_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7611467230778695,
+            "gain_bpb": 0.0015790860664736646,
+            "paired_ci95": [
+              0.0009569083926070993,
+              0.002251145903270686
+            ],
+            "docs": 96,
+            "improved_docs": 68
+          },
+          "second": {
+            "parent_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.6889379713691834,
+            "gain_bpb": 0.0013048974648264071,
+            "paired_ci95": [
+              0.00047399800407587505,
+              0.002268710440750301
+            ],
+            "docs": 49,
+            "improved_docs": 29
+          },
+          "fresh": {
+            "parent_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6865062781761002,
+            "gain_bpb": 0.0017220288198764478,
+            "paired_ci95": [
+              0.0011027937341949866,
+              0.002335561002220438
+            ],
+            "docs": 121,
+            "improved_docs": 84
+          }
+        },
+        "new_panels": {
+          "atlantic": {
+            "parent_bpb": 2.3544028121143667,
+            "candidate_bpb": 2.2848885010089335,
+            "gain_bpb": 0.06951431110543299,
+            "paired_ci95": [
+              0.05869783667982489,
+              0.08104161948041602
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          },
+          "finepdf": {
+            "parent_bpb": 2.0548149614342517,
+            "candidate_bpb": 1.977231001255068,
+            "gain_bpb": 0.0775839601791838,
+            "paired_ci95": [
+              0.06229531935802731,
+              0.09528513668147318
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          }
+        },
+        "old_panels_gate": true,
+        "new_panels_gate": true,
+        "positive_screen": true,
+        "historical_s43_uniform_equal_budget": {
+          "original": {
+            "parent_bpb": 1.7617209105155052,
+            "candidate_bpb": 1.7611467230778695,
+            "gain_bpb": 0.0005741874376356518,
+            "paired_ci95": [
+              0.00014254984045103354,
+              0.0010384775434901378
+            ],
+            "docs": 96,
+            "improved_docs": 56
+          },
+          "second": {
+            "parent_bpb": 1.6888935123392363,
+            "candidate_bpb": 1.6889379713691834,
+            "gain_bpb": -0.000044459029947089665,
+            "paired_ci95": [
+              -0.0005511230577528916,
+              0.0005869526013128717
+            ],
+            "docs": 49,
+            "improved_docs": 25
+          },
+          "fresh": {
+            "parent_bpb": 1.6863428510683598,
+            "candidate_bpb": 1.6865062781761002,
+            "gain_bpb": -0.00016342710774037416,
+            "paired_ci95": [
+              -0.0006072308593677112,
+              0.0002876361752390375
+            ],
+            "docs": 121,
+            "improved_docs": 55
+          }
+        },
+        "historical_s48_unequal_budget_old": {
+          "original": {
+            "parent_bpb": 1.7649546960907285,
+            "candidate_bpb": 1.7611467230778695,
+            "gain_bpb": 0.0038079730128591617,
+            "paired_ci95": [
+              0.002937321382564993,
+              0.004613393920829727
+            ],
+            "docs": 96,
+            "improved_docs": 78
+          },
+          "second": {
+            "parent_bpb": 1.6932171586267046,
+            "candidate_bpb": 1.6889379713691834,
+            "gain_bpb": 0.00427918725752134,
+            "paired_ci95": [
+              0.0031556645865870076,
+              0.005601528824585265
+            ],
+            "docs": 49,
+            "improved_docs": 44
+          },
+          "fresh": {
+            "parent_bpb": 1.6909650491578265,
+            "candidate_bpb": 1.6865062781761002,
+            "gain_bpb": 0.004458770981726435,
+            "paired_ci95": [
+              0.0037522921467078242,
+              0.005179064258859236
+            ],
+            "docs": 121,
+            "improved_docs": 103
+          }
+        },
+        "historical_s48_unequal_budget_new": {
+          "atlantic": {
+            "parent_bpb": 2.1891102215417275,
+            "candidate_bpb": 2.2848885010089335,
+            "gain_bpb": -0.09577827946720616,
+            "paired_ci95": [
+              -0.11210337128656933,
+              -0.08084054773780289
+            ],
+            "docs": 40,
+            "improved_docs": 0
+          },
+          "finepdf": {
+            "parent_bpb": 1.9017380256955285,
+            "candidate_bpb": 1.977231001255068,
+            "gain_bpb": -0.07549297555953942,
+            "paired_ci95": [
+              -0.0991898676358616,
+              -0.05606542757945923
+            ],
+            "docs": 40,
+            "improved_docs": 0
+          }
+        },
+        "scope": "single low-dose mixed trajectory versus unchanged parent; historical equal-budget S43 uniform differs only 128 positions but nonconcurrent; S48 dose and horizon differ, no stationary mixture comparison or independent holdout"
+      },
+      "source_counts": {
+        "A": 1920,
+        "Atlantic": 64,
+        "PDF": 64
+      },
+      "candidate_saved": false,
+      "promotion_allowed": false,
+      "no_cursor_advance": true,
+      "train_exit": 1,
+      "green_guards": 2682,
+      "peak_mlx_bytes": 7519521680,
+      "swap_growth_mb": 0,
+      "static_pin_count": 107,
+      "physical_parent_verified": true,
+      "static_receipt_sha256": "e484886425107370833a1e4ed9fc35b8a45f69dd96232cc384a6c785684a2314",
+      "paired_pre_save_sha256": "4bdabfb12b0ea7503a6db7507a9764df75a39187aa868aa0f98a20a089828568",
+      "train_log_sha256": "43a1fa79527312146ed152a773168298c91ccb428ba001de761ef5192a581eb9",
+      "train_stderr_sha256": "64a5c9317a49a88e017421fa568fdfe704d133cf7646ab74bf181c29f79f9e13",
+      "source_telemetry_sha256": "d741364114092718744f782959239c232e35d98ff2c36238c3ba9c33bf1a9a9a",
+      "source_wire_bytes": 0,
+      "tape_sha256": "5b6e45cfa96b49141d368c2a2c34c031e586b941553a8738dcb6e60f6ca6c8b9",
+      "resume_ledger_sha256": "edf8a5fdcad161426984115636beb9847fb22433527f56b3741f18b1bdbe57fb",
+      "reload_attempted": false,
+      "failure": "Composite Python wrapper identity/step assertion after autodiff, before candidate save; no proof of tensor mutation."
     }
   },
   "s36_historical_resolution": {
