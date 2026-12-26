@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified active 44.52M; S53 FIFO continuation failed all three immediate old-domain panels and cumulative gates, no save",
+  "current_training": "S52 sole verified active 44.52M; S55 broad 1024 diagnostic lower packed loss but old-domain immediate paired gate inconclusive; no save.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -3751,6 +3751,173 @@
       "tape_sha256": "4ff465cb831dfa259218362a0b1d76c694d44216b852a23c208acc324e382825",
       "anchor_index_median_adjacent_gap": 1,
       "scope": "Different parent, identities and order vs S52; no causal locality or dose claim; reused five panels."
+    },
+    "S55": {
+      "status": "complete_no_save_quality_gate_failed",
+      "updates": 1024,
+      "diagnostic_targets": 261120,
+      "ephemeral_last_optimizer_step": 175616,
+      "train_seconds": 960.1794743089122,
+      "packed_nll": 5.401004636364386,
+      "paired": {
+        "old_panels": {
+          "original": {
+            "parent_bpb": 1.7610647764140703,
+            "candidate_bpb": 1.7610989682213987,
+            "gain_bpb": -0.00003419180732831123,
+            "paired_ci95": [
+              -0.0006293356765254998,
+              0.0005753113949373171
+            ],
+            "docs": 96,
+            "improved_docs": 50
+          },
+          "second": {
+            "parent_bpb": 1.6889931704168826,
+            "candidate_bpb": 1.6884139303827401,
+            "gain_bpb": 0.0005792400341422934,
+            "paired_ci95": [
+              -0.00028478270084393077,
+              0.0013206290284783551
+            ],
+            "docs": 49,
+            "improved_docs": 29
+          },
+          "fresh": {
+            "parent_bpb": 1.6866050087189353,
+            "candidate_bpb": 1.6868440347716858,
+            "gain_bpb": -0.00023902605275048883,
+            "paired_ci95": [
+              -0.0007385245960200508,
+              0.0002473164159200237
+            ],
+            "docs": 121,
+            "improved_docs": 58
+          }
+        },
+        "new_panels": {
+          "atlantic": {
+            "parent_bpb": 2.285082078210642,
+            "candidate_bpb": 2.2789852646624804,
+            "gain_bpb": 0.00609681354816162,
+            "paired_ci95": [
+              0.003583672895701482,
+              0.008732013798137669
+            ],
+            "docs": 40,
+            "improved_docs": 34
+          },
+          "finepdf": {
+            "parent_bpb": 1.9767764093118712,
+            "candidate_bpb": 1.9729515675602949,
+            "gain_bpb": 0.003824841751576295,
+            "paired_ci95": [
+              0.0014339338072980503,
+              0.00635277182041134
+            ],
+            "docs": 40,
+            "improved_docs": 29
+          }
+        },
+        "old_panels_gate": false,
+        "new_panels_gate": true,
+        "cumulative_s41_old": {
+          "original": {
+            "parent_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7610989682213987,
+            "gain_bpb": 0.0016268409229443614,
+            "paired_ci95": [
+              0.0010263753711913536,
+              0.0022479812092011057
+            ],
+            "docs": 96,
+            "improved_docs": 64
+          },
+          "second": {
+            "parent_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.6884139303827401,
+            "gain_bpb": 0.0018289384512695471,
+            "paired_ci95": [
+              0.0009843512633769173,
+              0.0025820079421586535
+            ],
+            "docs": 49,
+            "improved_docs": 31
+          },
+          "fresh": {
+            "parent_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6868440347716858,
+            "gain_bpb": 0.0013842722242908949,
+            "paired_ci95": [
+              0.0007846551829027283,
+              0.001960954203554894
+            ],
+            "docs": 121,
+            "improved_docs": 80
+          }
+        },
+        "cumulative_s41_new": {
+          "atlantic": {
+            "parent_bpb": 2.3544028121143667,
+            "candidate_bpb": 2.2789852646624804,
+            "gain_bpb": 0.07541754745188638,
+            "paired_ci95": [
+              0.0641299663563277,
+              0.08779984410444285
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          },
+          "finepdf": {
+            "parent_bpb": 2.0548149614342517,
+            "candidate_bpb": 1.9729515675602949,
+            "gain_bpb": 0.0818633938739569,
+            "paired_ci95": [
+              0.06586815553949328,
+              0.100405514986047
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          }
+        },
+        "cumulative_s41_old_gate": true,
+        "cumulative_s41_new_gate": true,
+        "positive_screen": false,
+        "scope": "broad stratified pending-cache diagnostic versus verified S52 parent and cumulative original S41; no-save/no-consumption, reused masks; different horizon and source order from S53 FIFO, not an isolated ordering effect"
+      },
+      "active_pointer_sha256": "69ed93e0efd2a496f8d4abd1d86d8b0a8b48b31c92b92383ccdfc67872908b7e",
+      "selection_sha256": "fdb75fe284af8d50e4649f0253e3828b0a94a1a0192fc0b0bc7125ca5140baf1",
+      "mask_sha256": "e9c9bf6708476f0c43abb0740d475246e24aa373a0c20d09f6c83c577b600d35",
+      "source_counts": {
+        "A": 960,
+        "Atlantic": 32,
+        "PDF": 32
+      },
+      "candidate_saved": false,
+      "promotion_allowed": false,
+      "no_cursor_advance": true,
+      "source_telemetry_sha256": "3a1a25e6a10423b901bcb978834dde7bf68e899ca4bc9e26c28b7d6870dd00c5",
+      "train_exit": 0,
+      "green_guards": 1658,
+      "peak_mlx_bytes": 7519418356,
+      "swap_growth_mb": 0,
+      "static_pin_count": 100,
+      "source_wire_bytes": 0,
+      "static_receipt_sha256": "231d23b19aaee99e96faa4e75acbcbd4e38983b6a1b14f135c0ccad9cfb2783c",
+      "result_sha256": "1b207fa14e5c0af9ff0bed012998145f45d46fa7d70af82d45e3009c0fbc14fa",
+      "paired_sha256": "b2c65b16b605a0435b3a997c05d9a025b3224de7ed1e15ae925e58b1ecb8907e",
+      "train_log_sha256": "cd33ada1e5300c8e0841ef1266b41bc49e6bccc2ac202c824c8d8f02135a7eec",
+      "terminal_static_sha256": "b65c47d473a309412d01f745215ed196fe48b4dd596c0326e4475fb280fc20f2",
+      "tape_sha256": "4a020e2a831396cff94362056ffa7d9d27db9762f6608b7752c9aebd0aa0ee71",
+      "physical_parent_verified": true,
+      "reload_attempted": false,
+      "scope": "Reused panels; different anchor identity/order and horizon vs S53, no independent holdout or causal ordering effect.",
+      "anchor_quarter_counts": [
+        240,
+        240,
+        240,
+        240
+      ]
     }
   },
   "s36_historical_resolution": {
