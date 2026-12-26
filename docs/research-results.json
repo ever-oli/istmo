@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified active 44.52M; S55 broad 1024 diagnostic lower packed loss but old-domain immediate paired gate inconclusive; no save.",
+  "current_training": "S52 sole verified 44.52M; S56 matched 1024 FIFO control regressed all 3 existing panels, S55 broad significantly better on all three and FinePDF, no save.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -3918,6 +3918,227 @@
         240,
         240
       ]
+    },
+    "S56": {
+      "status": "complete_no_save_quality_gate_failed",
+      "updates": 1024,
+      "diagnostic_targets": 261120,
+      "ephemeral_last_optimizer_step": 175616,
+      "train_seconds": 955.4651138707995,
+      "packed_nll": 5.406913562907892,
+      "paired": {
+        "head_to_head_s55_old": {
+          "original": {
+            "parent_bpb": 1.7610989682213987,
+            "candidate_bpb": 1.7622384600532812,
+            "gain_bpb": -0.001139491831882366,
+            "paired_ci95": [
+              -0.0017761325485030003,
+              -0.0005046226920044524
+            ],
+            "docs": 96,
+            "improved_docs": 33
+          },
+          "second": {
+            "parent_bpb": 1.6884139303827401,
+            "candidate_bpb": 1.68992685068435,
+            "gain_bpb": -0.0015129203016095753,
+            "paired_ci95": [
+              -0.0022326086962700833,
+              -0.0007078264914456584
+            ],
+            "docs": 49,
+            "improved_docs": 15
+          },
+          "fresh": {
+            "parent_bpb": 1.6868440347716858,
+            "candidate_bpb": 1.6883153473301666,
+            "gain_bpb": -0.0014713125584809971,
+            "paired_ci95": [
+              -0.0020823140451644356,
+              -0.0008476999733331284
+            ],
+            "docs": 121,
+            "improved_docs": 41
+          }
+        },
+        "head_to_head_s55_new": {
+          "atlantic": {
+            "parent_bpb": 2.2789852646624804,
+            "candidate_bpb": 2.2790005165655773,
+            "gain_bpb": -0.000015251903097257379,
+            "paired_ci95": [
+              -0.002396467317576335,
+              0.0022788532995812244
+            ],
+            "docs": 40,
+            "improved_docs": 22
+          },
+          "finepdf": {
+            "parent_bpb": 1.9729515675602949,
+            "candidate_bpb": 1.977441459619838,
+            "gain_bpb": -0.004489892059543016,
+            "paired_ci95": [
+              -0.006147376069634745,
+              -0.0028308182596960643
+            ],
+            "docs": 40,
+            "improved_docs": 8
+          }
+        },
+        "old_panels": {
+          "original": {
+            "parent_bpb": 1.7610647764140703,
+            "candidate_bpb": 1.7622384600532812,
+            "gain_bpb": -0.0011736836392106772,
+            "paired_ci95": [
+              -0.0017497282786149493,
+              -0.0005876175302671015
+            ],
+            "docs": 96,
+            "improved_docs": 30
+          },
+          "second": {
+            "parent_bpb": 1.6889931704168826,
+            "candidate_bpb": 1.68992685068435,
+            "gain_bpb": -0.0009336802674672818,
+            "paired_ci95": [
+              -0.0019796324882059855,
+              -0.0000430013696666231
+            ],
+            "docs": 49,
+            "improved_docs": 24
+          },
+          "fresh": {
+            "parent_bpb": 1.6866050087189353,
+            "candidate_bpb": 1.6883153473301666,
+            "gain_bpb": -0.001710338611231486,
+            "paired_ci95": [
+              -0.002327005125512835,
+              -0.0010986244110043318
+            ],
+            "docs": 121,
+            "improved_docs": 44
+          }
+        },
+        "new_panels": {
+          "atlantic": {
+            "parent_bpb": 2.285082078210642,
+            "candidate_bpb": 2.2790005165655773,
+            "gain_bpb": 0.006081561645064362,
+            "paired_ci95": [
+              0.0034574324841256617,
+              0.008958017094209457
+            ],
+            "docs": 40,
+            "improved_docs": 32
+          },
+          "finepdf": {
+            "parent_bpb": 1.9767764093118712,
+            "candidate_bpb": 1.977441459619838,
+            "gain_bpb": -0.0006650503079667211,
+            "paired_ci95": [
+              -0.002797486529796473,
+              0.001683419120570473
+            ],
+            "docs": 40,
+            "improved_docs": 15
+          }
+        },
+        "old_panels_gate": false,
+        "new_panels_gate": false,
+        "cumulative_s41_old": {
+          "original": {
+            "parent_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7622384600532812,
+            "gain_bpb": 0.0004873490910619955,
+            "paired_ci95": [
+              -0.00027169181577973674,
+              0.0012457655985639445
+            ],
+            "docs": 96,
+            "improved_docs": 49
+          },
+          "second": {
+            "parent_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.68992685068435,
+            "gain_bpb": 0.00031601814965997186,
+            "paired_ci95": [
+              -0.0005557419011662807,
+              0.0011348500672853615
+            ],
+            "docs": 49,
+            "improved_docs": 26
+          },
+          "fresh": {
+            "parent_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6883153473301666,
+            "gain_bpb": -0.00008704033419010229,
+            "paired_ci95": [
+              -0.0008524587450488756,
+              0.0006527072800378616
+            ],
+            "docs": 121,
+            "improved_docs": 63
+          }
+        },
+        "cumulative_s41_new": {
+          "atlantic": {
+            "parent_bpb": 2.3544028121143667,
+            "candidate_bpb": 2.2790005165655773,
+            "gain_bpb": 0.07540229554878912,
+            "paired_ci95": [
+              0.06400442807729158,
+              0.0880339233097429
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          },
+          "finepdf": {
+            "parent_bpb": 2.0548149614342517,
+            "candidate_bpb": 1.977441459619838,
+            "gain_bpb": 0.07737350181441388,
+            "paired_ci95": [
+              0.061570239192412585,
+              0.0959337462505967
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          }
+        },
+        "cumulative_s41_old_gate": false,
+        "cumulative_s41_new_gate": true,
+        "positive_screen": false,
+        "scope": "exact S53 FIFO 1024-position prefix versus S55 broad same-horizon comparator: external indices/order/positions and first anchor equal; anchor selection differs (not isolated order); all scores compared with verified S52 parent and cumulative original S41; no-save/no-consumption, reused masks"
+      },
+      "active_pointer_sha256": "69ed93e0efd2a496f8d4abd1d86d8b0a8b48b31c92b92383ccdfc67872908b7e",
+      "selection_sha256": "d7cdc9590ac7a7e98cb641e3531ab930339e0c2a47cf0cd1625023ad9eb529b8",
+      "mask_sha256": "b39861fb97db6a6d6d00533439806a7272c24e48bf3a23c3113693ca7f53e425",
+      "source_counts": {
+        "A": 960,
+        "Atlantic": 32,
+        "PDF": 32
+      },
+      "candidate_saved": false,
+      "promotion_allowed": false,
+      "no_cursor_advance": true,
+      "source_telemetry_sha256": "e468e1d1a0a0d58ccf6266eaa970d181a48f71d9d838f100deb6aba145a0aeda",
+      "train_exit": 0,
+      "green_guards": 1658,
+      "peak_mlx_bytes": 7519546550,
+      "swap_growth_mb": 0,
+      "static_pin_count": 110,
+      "source_wire_bytes": 0,
+      "static_receipt_sha256": "a66c97786c94408a3935251bdae374eaedb531e62a2515e00263d5a168d596a5",
+      "result_sha256": "d41b22d0e73bfe164fd013f323012383ecf38f2ee70188f12ebd84e38861e155",
+      "paired_sha256": "1ddbacaa65cf9e4855bbe17ba11fcca92e63d6dfbe4dc58a2846e9c7f5f23ed3",
+      "train_log_sha256": "5d16c7b7b8a514a80fb90f128b4ba891c8d012a8a347255c7f3181b76bdf60e2",
+      "terminal_static_sha256": "68cfbd4dfd1d4f3d76aed459b10572e856f71fd2a587207967282a8195a6f241",
+      "tape_sha256": "f82b56017bce099c203a62d40d2a348ea1fc5bbbd99df544b7291ff2af5ee28c",
+      "physical_parent_verified": true,
+      "reload_attempted": false,
+      "anchor_set_overlap_with_s55": 101,
+      "scope": "Equal-budget with fixed external examples and positions; anchor identities and order differ together; reused panels."
     }
   },
   "s36_historical_resolution": {
