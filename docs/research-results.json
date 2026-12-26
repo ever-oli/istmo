@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified 44.52M; S62 frozen gradient audit failed exact within-process repeat gate despite same loss. No quality/transfer verdict, no training or save/cursor. Private 728-document baseline scored once; no independent future comparison yet.",
+  "current_training": "S52 sole verified 44.52M; S63 frozen 13-backward repeatability characterization completed with real gradient variation despite identical scalar losses (maximum symmetric relative L2 0.006378). S62 transfer gate remains failed; no training, save, source advancement or optimizer-quality verdict. The private 728-document sealed baseline remains intact.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -5133,6 +5133,78 @@
       "sketches_saved": false,
       "optimizer_transfer_analysis_run": false,
       "scope": "One frozen native48 sampled-gradient audit, not training. Synthetic result establishes local actual MLX BF16 coefficient behavior only. Exact within-process repeat failed before post-proof or sketch save, so error magnitude, full-model numerical influence and domain transfer remain unknown. No gate weakening, no retry."
+    },
+    "S63": {
+      "status": "frozen_repeatability_characterized_no_training",
+      "active_step": 174592,
+      "active_predicted_tokens": 44520960,
+      "planned_backward_passes": 13,
+      "completed_backward_passes": 13,
+      "source_rows": 3,
+      "repeats_per_row": 4,
+      "within_pairs": 18,
+      "between_pairs": 48,
+      "all_repeated_scalar_losses_exact": true,
+      "coordinate_count": 89856,
+      "leaf_count": 717,
+      "within_exact_numeric_pairs": 0,
+      "within_exact_raw_pairs": 0,
+      "within_numeric_mismatches_range": [
+        43614,
+        46780
+      ],
+      "within_nonzero_sign_flips_range": [
+        196,
+        341
+      ],
+      "within_zero_crossings_range": [
+        0,
+        3
+      ],
+      "signed_zero_only_mismatches": 0,
+      "weighted_symmetric_relative_l2_max_within": 0.006377502399002025,
+      "weighted_symmetric_relative_l2_min_between": 1.3890686681549487,
+      "within_over_between": 0.0045912074364711135,
+      "min_weighted_cosine": 0.9999796794439604,
+      "targeted_embedding_max_within_rel_l2": 0.009440870911852202,
+      "descriptive_threshold": 0.001,
+      "descriptive_classification": "unresolved_or_material_observed_noise",
+      "leaf_class_counts": {
+        "exact": 8,
+        "low_noise": 4,
+        "unresolved_or_material": 535,
+        "all_zero": 170
+      },
+      "max_prelude_expert_rel_l2": 0.009038233798044968,
+      "synthetic_completed_cases": 33,
+      "synthetic_unsupported_cases": 3,
+      "synthetic_metal_weight_gradient_nonrepeatable_cases": 10,
+      "synthetic_forward_repeatability_exact": true,
+      "synthetic_input_gradient_repeatability_exact": true,
+      "synthetic_guard_count": 333,
+      "synthetic_peak_mlx_bytes": 854536,
+      "static_pins": 27,
+      "green_guards": 81,
+      "peak_mlx_bytes": 5454451868,
+      "swap_growth_mb": 0,
+      "full_raw_model_proof_before_and_after": true,
+      "raw_model_tensors": 1139,
+      "raw_model_bytes": 1646090112,
+      "all_disk_state_unchanged": true,
+      "seal_intact": true,
+      "seal_scores_disclosed": false,
+      "optimizer_updates": 0,
+      "training_targets_added": 0,
+      "model_saved": false,
+      "cursor_advanced": false,
+      "exit_code": 0,
+      "s62_gate_unchanged": true,
+      "synthetic_receipt_sha256": "057af93069eff7a4ce053e8c04bb0476ac56bacf1db25663759709b584264c72",
+      "static_sha256": "1a4a5857cdfdc9e343d924a09a2a9666f049879d2fabfe4d259ff03ba26bc28d",
+      "collection_sha256": "5da85712822f11b1abaab09ba5390fec6593c71b1878a940a7ea7fdccf777420",
+      "analysis_sha256": "1ea652fe97682135bd7a141e32bed676325268d870e7487b8409c8dad6499657",
+      "terminal_sha256": "67f854d0c3b3ef5dd4584c6629c96d615548a995c921b9e3ec3ad73ad85e34f2",
+      "scope": "One frozen same-process diagnostic, not training or quality evidence; variability is measurable but not shown to cause plateau, exact optimizer transfer audit S62 remains failed. No new data or sealed score access."
     }
   },
   "s36_historical_resolution": {
