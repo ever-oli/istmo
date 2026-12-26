@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified 44.52M. S65/S65r1 investigated FP32 activation-gather precision after a repeated-index BF16 synthetic gradient diagnostic. The first startup aborted before updates on a mismatched direct-forward vs AD witness. Corrected startup matched direct forward bits and exact first AD loss. Stock completed 512 updates, failed quality gates (packed NLL 5.403986); treatment completed 128 updates before a log-parser error, with no endpoint evaluation. No head-to-head quality or throughput verdict. Zero swap growth, no save or cursor advance; S52 remains the sole verified checkpoint.",
+  "current_training": "S52 sole verified 44.52M. S66 completed two matched 512-update arms testing Q-projection-only BF16 final-write compensation. CPU arithmetic and actual native/zero-residual write parity passed, with 10.62 MB FP32 residual and 3.66% compute-time overhead, zero swap growth. Head-to-head fresh gain +0.000446 BPB (95% CI positive) missed the predeclared +0.001 floor; Atlantic and FinePDF lower bounds missed noninferiority. Both arms failed durable quality gates. No save or cursor advancement; S52 remains active.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -5674,6 +5674,473 @@
       "checkpoint_saved": false,
       "source_cursor_advanced": false,
       "promotion_allowed": false,
+      "seal_score_access": false
+    },
+    "S66": {
+      "status": "terminal_static_verified",
+      "static_sha256": "a8ed0ad71a007ca1a89efc3e12cb57ebd118471e345486456a2fcb0cd9388d08",
+      "static_pins": 141,
+      "synthetic_receipt_sha256": "ffc97b7e053ba9004e97c6cdee24150e7f6f96721ae90b841f92171638d5f27e",
+      "synthetic_native_signed_error": [
+        0.0061093867,
+        0.0017031133
+      ],
+      "synthetic_zero_native_directions": 256,
+      "terminal_sha256": "0104d3a5c720641062f0e8166de4d920387097eba88a93d25ca60af0d2687773",
+      "source_counts": {
+        "fineweb": 480,
+        "atlantic": 16,
+        "finepdf": 16
+      },
+      "q_coordinates": 2654208,
+      "residual_bytes": 10616832,
+      "actual_update_telemetry": [
+        {
+          "step": 174593,
+          "q_leaves": 24,
+          "q_coordinates": 2654208,
+          "residual_bytes": 10616832,
+          "all_native_subtraction_raw_exact": true,
+          "all_zero_residual_raw_exact": true,
+          "first_native_write_exact": true,
+          "residual_bound_all": true,
+          "non_target_model_references_unchanged": true,
+          "optimizer_slot_references_unchanged": true,
+          "native_stock_changed_coordinates": 36711,
+          "ef_changed_coordinates": 36711,
+          "ef_vs_stock_different_coordinates": 0,
+          "zero_native_direction_coordinates": 1450,
+          "max_residual_abs": 0.00005030632019042969
+        },
+        {
+          "step": 174720,
+          "q_leaves": 24,
+          "q_coordinates": 2654208,
+          "residual_bytes": 10616832,
+          "all_native_subtraction_raw_exact": true,
+          "all_zero_residual_raw_exact": true,
+          "first_native_write_exact": false,
+          "residual_bound_all": true,
+          "non_target_model_references_unchanged": true,
+          "optimizer_slot_references_unchanged": true,
+          "native_stock_changed_coordinates": 36890,
+          "ef_changed_coordinates": 156489,
+          "ef_vs_stock_different_coordinates": 136772,
+          "zero_native_direction_coordinates": 1437,
+          "max_residual_abs": 0.00024414132349193096
+        },
+        {
+          "step": 174848,
+          "q_leaves": 24,
+          "q_coordinates": 2654208,
+          "residual_bytes": 10616832,
+          "all_native_subtraction_raw_exact": true,
+          "all_zero_residual_raw_exact": true,
+          "first_native_write_exact": false,
+          "residual_bound_all": true,
+          "non_target_model_references_unchanged": true,
+          "optimizer_slot_references_unchanged": true,
+          "native_stock_changed_coordinates": 45296,
+          "ef_changed_coordinates": 174568,
+          "ef_vs_stock_different_coordinates": 150734,
+          "zero_native_direction_coordinates": 1665,
+          "max_residual_abs": 0.0002441289834678173
+        },
+        {
+          "step": 174976,
+          "q_leaves": 24,
+          "q_coordinates": 2654208,
+          "residual_bytes": 10616832,
+          "all_native_subtraction_raw_exact": true,
+          "all_zero_residual_raw_exact": true,
+          "first_native_write_exact": false,
+          "residual_bound_all": true,
+          "non_target_model_references_unchanged": true,
+          "optimizer_slot_references_unchanged": true,
+          "native_stock_changed_coordinates": 51747,
+          "ef_changed_coordinates": 190257,
+          "ef_vs_stock_different_coordinates": 162654,
+          "zero_native_direction_coordinates": 2053,
+          "max_residual_abs": 0.0002441410906612873
+        },
+        {
+          "step": 175104,
+          "q_leaves": 24,
+          "q_coordinates": 2654208,
+          "residual_bytes": 10616832,
+          "all_native_subtraction_raw_exact": true,
+          "all_zero_residual_raw_exact": true,
+          "first_native_write_exact": false,
+          "residual_bound_all": true,
+          "non_target_model_references_unchanged": true,
+          "optimizer_slot_references_unchanged": true,
+          "native_stock_changed_coordinates": 50867,
+          "ef_changed_coordinates": 190280,
+          "ef_vs_stock_different_coordinates": 163546,
+          "zero_native_direction_coordinates": 1803,
+          "max_residual_abs": 0.0003194797318428755
+        }
+      ],
+      "actual_diagnostic_updates": 1024,
+      "arms": {
+        "stock": {
+          "result_sha256": "3470af2427503bc0e24d2d246a09b0a5ac1bf937c428ae0937be5db06156e715",
+          "paired_sha256": "4541cdf8ea63fb7e2a1cc86dd0008dbc297a777d011fad011cfcd436ae8ebf8e",
+          "target_witness_sha256": "bfd9d1f4f9f463605349d60baa4e64c41c40d86eb0568b7a2a21ab33260a77ea",
+          "q_ef_witness_sha256": "75ad067885a707ff492806a00a3ed7a04a5a0be4d18cefae938d6687d70f3f28",
+          "arm_wall_seconds": 678.2398969999631,
+          "training_wall_seconds": 491.1922744999756,
+          "telemetry_sha256": "b43d4f5845ce02f5b0f1e05f5c65c01e6efbcdc5682868078e3b2230fc290447",
+          "paired": {
+            "old_panels": {
+              "original": {
+                "parent_bpb": 1.7610647764140703,
+                "candidate_bpb": 1.761200180658158,
+                "gain_bpb": -0.0001354042440875817,
+                "paired_ci95": [
+                  -0.0007378048518449638,
+                  0.0004814394100657451
+                ],
+                "docs": 96,
+                "improved_docs": 49
+              },
+              "second": {
+                "parent_bpb": 1.6889931704168826,
+                "candidate_bpb": 1.6889465415428064,
+                "gain_bpb": 0.00004662887407602508,
+                "paired_ci95": [
+                  -0.0009544225853022112,
+                  0.0009201597591190075
+                ],
+                "docs": 49,
+                "improved_docs": 24
+              },
+              "fresh": {
+                "parent_bpb": 1.6866050087189353,
+                "candidate_bpb": 1.6873189922726406,
+                "gain_bpb": -0.0007139835537052487,
+                "paired_ci95": [
+                  -0.0012703175010756722,
+                  -0.00016724285201583295
+                ],
+                "docs": 121,
+                "improved_docs": 55
+              }
+            },
+            "new_panels": {
+              "atlantic": {
+                "parent_bpb": 2.285082078210642,
+                "candidate_bpb": 2.282723254308894,
+                "gain_bpb": 0.002358823901748248,
+                "paired_ci95": [
+                  0.00021738856880074554,
+                  0.004517369555712621
+                ],
+                "docs": 40,
+                "improved_docs": 23
+              },
+              "finepdf": {
+                "parent_bpb": 1.9767764093118712,
+                "candidate_bpb": 1.977004338437284,
+                "gain_bpb": -0.00022792912541274508,
+                "paired_ci95": [
+                  -0.0024011377901896566,
+                  0.0019774392801095927
+                ],
+                "docs": 40,
+                "improved_docs": 19
+              }
+            },
+            "old_panels_gate": false,
+            "new_panels_gate": false,
+            "cumulative_s41_old": {
+              "original": {
+                "parent_bpb": 1.7627258091443432,
+                "candidate_bpb": 1.761200180658158,
+                "gain_bpb": 0.001525628486185091,
+                "paired_ci95": [
+                  0.0007827919721234772,
+                  0.00229386720314553
+                ],
+                "docs": 96,
+                "improved_docs": 60
+              },
+              "second": {
+                "parent_bpb": 1.6902428688340096,
+                "candidate_bpb": 1.6889465415428064,
+                "gain_bpb": 0.0012963272912032788,
+                "paired_ci95": [
+                  0.0002640583192829987,
+                  0.002162505029397557
+                ],
+                "docs": 49,
+                "improved_docs": 33
+              },
+              "fresh": {
+                "parent_bpb": 1.6882283069959767,
+                "candidate_bpb": 1.6873189922726406,
+                "gain_bpb": 0.0009093147233361351,
+                "paired_ci95": [
+                  0.00030571794826149607,
+                  0.00152503924953086
+                ],
+                "docs": 121,
+                "improved_docs": 71
+              }
+            },
+            "cumulative_s41_new": {
+              "atlantic": {
+                "parent_bpb": 2.3544028121143667,
+                "candidate_bpb": 2.282723254308894,
+                "gain_bpb": 0.07167955780547301,
+                "paired_ci95": [
+                  0.06043631422741226,
+                  0.0839056114686662
+                ],
+                "docs": 40,
+                "improved_docs": 39
+              },
+              "finepdf": {
+                "parent_bpb": 2.0548149614342517,
+                "candidate_bpb": 1.977004338437284,
+                "gain_bpb": 0.07781062299696787,
+                "paired_ci95": [
+                  0.06227439245119182,
+                  0.09537187570043656
+                ],
+                "docs": 40,
+                "improved_docs": 39
+              }
+            },
+            "cumulative_s41_old_gate": false,
+            "cumulative_s41_new_gate": true,
+            "positive_screen": false,
+            "scope": "Matched stock/Q-only deterministic final-write EF first512 S61; all ten original immediate+cumulative quality gates, no save regardless, reused development panels"
+          },
+          "quality_gate_pass": false,
+          "peak_mlx": 7519480532,
+          "peak_swap_growth_mb": 0,
+          "guard_count": 1146,
+          "training_seconds": 476.2410622938187,
+          "packed_nll": 5.403322894188266,
+          "updates": 512
+        },
+        "q-ef": {
+          "result_sha256": "ae294cbaf6194193b900230f86753a2cdeb3cbbab9d0daa25973abf6d01b3c03",
+          "paired_sha256": "57a69b276173951be28cc1d987a8efb730b1c0590fdcc79571ffbac5ecff20f1",
+          "target_witness_sha256": "100e937c05cfe078b9c5029f5e3891453962bda67bb0d1174fb0d7f3ef0fbc98",
+          "q_ef_witness_sha256": "b3dd3c04dd49e7e6a6c1367acfa5c061f73ebcf3b4b917eeb056283ea17f5a63",
+          "arm_wall_seconds": 694.7378373329993,
+          "training_wall_seconds": 506.19995745900087,
+          "telemetry_sha256": "dab3efc22b7d49e4655b7df8e2889b676deaa0623aa160b379d45104341f8c62",
+          "paired": {
+            "old_panels": {
+              "original": {
+                "parent_bpb": 1.7610647764140703,
+                "candidate_bpb": 1.7611958711236353,
+                "gain_bpb": -0.00013109470956494538,
+                "paired_ci95": [
+                  -0.0007418908870580691,
+                  0.0005042095881090116
+                ],
+                "docs": 96,
+                "improved_docs": 44
+              },
+              "second": {
+                "parent_bpb": 1.6889931704168826,
+                "candidate_bpb": 1.689347731881405,
+                "gain_bpb": -0.0003545614645225075,
+                "paired_ci95": [
+                  -0.0013429206504382706,
+                  0.000508536146756552
+                ],
+                "docs": 49,
+                "improved_docs": 24
+              },
+              "fresh": {
+                "parent_bpb": 1.6866050087189353,
+                "candidate_bpb": 1.6868726291466243,
+                "gain_bpb": -0.0002676204276890409,
+                "paired_ci95": [
+                  -0.0008699809948349353,
+                  0.00029965239701678763
+                ],
+                "docs": 121,
+                "improved_docs": 59
+              }
+            },
+            "new_panels": {
+              "atlantic": {
+                "parent_bpb": 2.285082078210642,
+                "candidate_bpb": 2.2823276692485197,
+                "gain_bpb": 0.002754408962122058,
+                "paired_ci95": [
+                  0.0005751053193596238,
+                  0.005123213260867501
+                ],
+                "docs": 40,
+                "improved_docs": 28
+              },
+              "finepdf": {
+                "parent_bpb": 1.9767764093118712,
+                "candidate_bpb": 1.9776457449003946,
+                "gain_bpb": -0.0008693355885233947,
+                "paired_ci95": [
+                  -0.0029287720899950085,
+                  0.0011984352305833678
+                ],
+                "docs": 40,
+                "improved_docs": 20
+              }
+            },
+            "old_panels_gate": false,
+            "new_panels_gate": false,
+            "cumulative_s41_old": {
+              "original": {
+                "parent_bpb": 1.7627258091443432,
+                "candidate_bpb": 1.7611958711236353,
+                "gain_bpb": 0.0015299380207077272,
+                "paired_ci95": [
+                  0.0007218653878460067,
+                  0.0023809321883211747
+                ],
+                "docs": 96,
+                "improved_docs": 61
+              },
+              "second": {
+                "parent_bpb": 1.6902428688340096,
+                "candidate_bpb": 1.689347731881405,
+                "gain_bpb": 0.0008951369526047462,
+                "paired_ci95": [
+                  -0.0000037825832838650528,
+                  0.0017461638839351241
+                ],
+                "docs": 49,
+                "improved_docs": 29
+              },
+              "fresh": {
+                "parent_bpb": 1.6882283069959767,
+                "candidate_bpb": 1.6868726291466243,
+                "gain_bpb": 0.0013556778493523428,
+                "paired_ci95": [
+                  0.000695798021916108,
+                  0.0019808573584757573
+                ],
+                "docs": 121,
+                "improved_docs": 82
+              }
+            },
+            "cumulative_s41_new": {
+              "atlantic": {
+                "parent_bpb": 2.3544028121143667,
+                "candidate_bpb": 2.2823276692485197,
+                "gain_bpb": 0.07207514286584682,
+                "paired_ci95": [
+                  0.060658815226406954,
+                  0.08441591941061205
+                ],
+                "docs": 40,
+                "improved_docs": 39
+              },
+              "finepdf": {
+                "parent_bpb": 2.0548149614342517,
+                "candidate_bpb": 1.9776457449003946,
+                "gain_bpb": 0.07716921653385721,
+                "paired_ci95": [
+                  0.06143691648546693,
+                  0.09501777260728178
+                ],
+                "docs": 40,
+                "improved_docs": 39
+              }
+            },
+            "cumulative_s41_old_gate": false,
+            "cumulative_s41_new_gate": true,
+            "positive_screen": false,
+            "scope": "Matched stock/Q-only deterministic final-write EF first512 S61; all ten original immediate+cumulative quality gates, no save regardless, reused development panels"
+          },
+          "quality_gate_pass": false,
+          "peak_mlx": 7530371710,
+          "peak_swap_growth_mb": 0,
+          "guard_count": 1146,
+          "training_seconds": 493.6577914095833,
+          "packed_nll": 5.40370653826086,
+          "updates": 512
+        }
+      },
+      "head_to_head_treatment_vs_stock": {
+        "original": {
+          "parent_bpb": 1.761200180658158,
+          "candidate_bpb": 1.7611958711236353,
+          "gain_bpb": 0.00000430953452263632,
+          "paired_ci95": [
+            -0.0004422715957112876,
+            0.00046179717730332866
+          ],
+          "docs": 96,
+          "improved_docs": 42
+        },
+        "second": {
+          "parent_bpb": 1.6889465415428064,
+          "candidate_bpb": 1.689347731881405,
+          "gain_bpb": -0.0004011903385985326,
+          "paired_ci95": [
+            -0.0008878870482745548,
+            0.000142561192121007
+          ],
+          "docs": 49,
+          "improved_docs": 24
+        },
+        "fresh": {
+          "parent_bpb": 1.6873189922726406,
+          "candidate_bpb": 1.6868726291466243,
+          "gain_bpb": 0.00044636312601620775,
+          "paired_ci95": [
+            0.000048572788685983894,
+            0.0008504963194830278
+          ],
+          "docs": 121,
+          "improved_docs": 66
+        },
+        "atlantic": {
+          "parent_bpb": 2.282723254308894,
+          "candidate_bpb": 2.2823276692485197,
+          "gain_bpb": 0.00039558506037380985,
+          "paired_ci95": [
+            -0.0012014122594524684,
+            0.0020635481803960363
+          ],
+          "docs": 40,
+          "improved_docs": 18
+        },
+        "finepdf": {
+          "parent_bpb": 1.977004338437284,
+          "candidate_bpb": 1.9776457449003946,
+          "gain_bpb": -0.0006414064631106496,
+          "paired_ci95": [
+            -0.0015871943317650342,
+            0.0003055848188821133
+          ],
+          "docs": 40,
+          "improved_docs": 20
+        }
+      },
+      "research_superiority_screen": false,
+      "all_five_head_to_head_positive_screen": false,
+      "slowdown_ratio": 1.0365712461497478,
+      "training_wall_ratio": 1.0305535810275168,
+      "total_arm_wall_ratio": 1.0243246385327833,
+      "active_pointer_sha256": "69ed93e0efd2a496f8d4abd1d86d8b0a8b48b31c92b92383ccdfc67872908b7e",
+      "selection_sha256": "26910a8ca2aeb4b0d05ea5c065dd63d503e72e06238417e14b0951939aef010e",
+      "mask_sha256": "972916f58d2bfe4ac0b9528fcd154f407d7db61619517a901e5fafe5de4b018f",
+      "candidate_saved": false,
+      "promotion_allowed": false,
+      "no_save": true,
+      "no_cursor_advance": true,
+      "no_seal_access": true,
+      "scope": "Conditional document-bootstrap comparisons on reused development panels, one matched tape and trajectory per arm; no generalization or independent seed replication claim.",
+      "checkpoint_saved": false,
+      "source_cursor_advanced": false,
       "seal_score_access": false
     }
   },

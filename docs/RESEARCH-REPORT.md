@@ -376,3 +376,20 @@ Stock-control paired gains (BPB; positive improves; reused development panels; 5
 | FinePDF | -0.000263109 [-0.002012497, 0.001517129] | 0.077775443 [0.062172089, 0.095585939] |
 
 All ten stock comparisons independently reproduced. Treatment has no final scores, so no treatment-quality or complete throughput conclusion. Static receipt SHA256 `8f88e466a93779c99aad63991ffb0d935e95ed684112421ba7eb68bae54c9518`. Research-only, no new checkpoint.
+
+
+### S66 — Q-only deterministic final-write error feedback (December 26)
+
+The [BF16 training literature](https://arxiv.org/abs/2010.06192) and [pretrain-index Kahan entry](https://github.com/Sudhendra/pretrain-index/blob/2370ee6464f9692df565c8a4b895b24258a499c4/techniques/low-precision-training/kahan-summation-bf16-training.md) motivate retaining sub-ULP updates. Our narrow intervention is not full Kahan or full-precision AdamW. A tiny CPU oracle using 256 fixed exogenous gradient updates and actual native AdamW improved signed constant-coordinate absolute error 0.00610939→0.00170311, odd-initial coordinate 0.00640869→0.00140381, with exact first write, moment, signed-zero, and non-target checks. It cannot recover native zero directions; 256 were observed. Peak MLX 734 bytes. This is mechanism evidence only.
+
+S66 completed two matched 512-update arms testing Q-projection-only BF16 final-write compensation. CPU arithmetic and actual native/zero-residual write parity passed, with 10.62 MB FP32 residual and 3.66% compute-time overhead, zero swap growth. Head-to-head fresh gain +0.000446 BPB (95% CI positive) missed the predeclared +0.001 floor; Atlantic and FinePDF lower bounds missed noninferiority. Both arms failed durable quality gates. No save or cursor advancement; S52 remains active. Both arms used the same 512-chunk tape (480 FineWeb anchor, 16 Atlantic, 16 FinePDF), native 48 visits and AdamW 1e-4 from S52. The treatment retained native base/direction/moments and compensated only 24 language Q weights (2,654,208 coordinates). All per-step reconstruction and residual bounds passed; first write exact, zero-residual exact, non-target checks and sampled raw endpoint checks passed. At the final update, 163,546 corrected Q coordinates differed from their native-write counterfactual on the same treatment trajectory. This is not a stock-versus-treatment checkpoint distance. Residual released before eval. Stock packed NLL 5.403322894 vs Q-EF 5.403706538. Stock 476.241s, Q-EF 493.658s training; total arm ratio 1.024325. Peak 7.519/7.530 GB, 1,146 green guards each, zero swap growth. All 141 pins and all 25 paired comparisons verified. No sealed scoring.
+
+| Panel | Q-EF vs stock BPB gain | paired 95% CI |
+|---|---:|---:|
+| original | 0.000004310 | [-0.000442272, 0.000461797] |
+| second | -0.000401190 | [-0.000887887, 0.000142561] |
+| fresh | 0.000446363 | [0.000048573, 0.000850496] |
+| atlantic | 0.000395585 | [-0.001201412, 0.002063548] |
+| finepdf | -0.000641406 | [-0.001587194, 0.000305585] |
+
+Conditional document bootstrap on reused development panels, single trajectory per arm. Neither arm passed the original ten gates. The research screen required fresh gain ≥0.001 with positive lower bound, and other four lower bounds >−0.001; not met. No replication or durable adoption justified. All 1,024 actual updates count as diagnostic compute. CPU receipt SHA256 `ffc97b7e053ba9004e97c6cdee24150e7f6f96721ae90b841f92171638d5f27e`; terminal receipt `0104d3a5c720641062f0e8166de4d920387097eba88a93d25ca60af0d2687773`.
