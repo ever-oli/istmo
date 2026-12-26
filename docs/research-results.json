@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified 44.52M; S57 order-only intervention improved two old panels vs S53, but failed immediate and cumulative quality gates; no save, no S58.",
+  "current_training": "S52 sole verified 44.52M; S59 lower-dose diagnostic reached packed 5.400153 but failed immediate old and new paired gates; no save/cursor advance; evening experiments stopped.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -4362,6 +4362,226 @@
       "anchor_index_median_adjacent_gap": 581,
       "conditional_durable_replay_allowed": false,
       "scope": "Same exact full S53 multiset, parent, horizon and external positions; anchor-only order; reused panels, not independent seed."
+    },
+    "S59": {
+      "status": "complete_no_save_quality_gate_failed",
+      "updates": 1024,
+      "diagnostic_targets": 261120,
+      "ephemeral_last_optimizer_step": 175616,
+      "train_seconds": 957.2665178484749,
+      "packed_nll": 5.4001532660906815,
+      "paired": {
+        "head_to_head_s55_old": {
+          "original": {
+            "parent_bpb": 1.7610989682213987,
+            "candidate_bpb": 1.7607627509983683,
+            "gain_bpb": 0.00033621722303043433,
+            "paired_ci95": [
+              -0.00013070024715485721,
+              0.0008099578091012383
+            ],
+            "docs": 96,
+            "improved_docs": 54
+          },
+          "second": {
+            "parent_bpb": 1.6884139303827401,
+            "candidate_bpb": 1.6888622496480623,
+            "gain_bpb": -0.00044831926532212996,
+            "paired_ci95": [
+              -0.0010565587243168528,
+              0.0001736396937376198
+            ],
+            "docs": 49,
+            "improved_docs": 21
+          },
+          "fresh": {
+            "parent_bpb": 1.6868440347716858,
+            "candidate_bpb": 1.6869096942435695,
+            "gain_bpb": -0.00006565947188381115,
+            "paired_ci95": [
+              -0.0005022979712973333,
+              0.000369666855442095
+            ],
+            "docs": 121,
+            "improved_docs": 59
+          }
+        },
+        "head_to_head_s55_new": {
+          "atlantic": {
+            "parent_bpb": 2.2789852646624804,
+            "candidate_bpb": 2.28181776390994,
+            "gain_bpb": -0.002832499247459948,
+            "paired_ci95": [
+              -0.0043617592963035075,
+              -0.0012545933721994228
+            ],
+            "docs": 40,
+            "improved_docs": 13
+          },
+          "finepdf": {
+            "parent_bpb": 1.9729515675602949,
+            "candidate_bpb": 1.9760062661742341,
+            "gain_bpb": -0.003054698613939268,
+            "paired_ci95": [
+              -0.004609534306123193,
+              -0.0014413103212620123
+            ],
+            "docs": 40,
+            "improved_docs": 10
+          }
+        },
+        "old_panels": {
+          "original": {
+            "parent_bpb": 1.7610647764140703,
+            "candidate_bpb": 1.7607627509983683,
+            "gain_bpb": 0.0003020254157021231,
+            "paired_ci95": [
+              -0.00029583256469505574,
+              0.0008944206329091969
+            ],
+            "docs": 96,
+            "improved_docs": 55
+          },
+          "second": {
+            "parent_bpb": 1.6889931704168826,
+            "candidate_bpb": 1.6888622496480623,
+            "gain_bpb": 0.00013092076882016348,
+            "paired_ci95": [
+              -0.0005846663062454499,
+              0.0006839029811424214
+            ],
+            "docs": 49,
+            "improved_docs": 24
+          },
+          "fresh": {
+            "parent_bpb": 1.6866050087189353,
+            "candidate_bpb": 1.6869096942435695,
+            "gain_bpb": -0.0003046855246343,
+            "paired_ci95": [
+              -0.000782597730799752,
+              0.00018593665050292094
+            ],
+            "docs": 121,
+            "improved_docs": 54
+          }
+        },
+        "new_panels": {
+          "atlantic": {
+            "parent_bpb": 2.285082078210642,
+            "candidate_bpb": 2.28181776390994,
+            "gain_bpb": 0.003264314300701672,
+            "paired_ci95": [
+              0.001025325879260453,
+              0.005515379312043281
+            ],
+            "docs": 40,
+            "improved_docs": 27
+          },
+          "finepdf": {
+            "parent_bpb": 1.9767764093118712,
+            "candidate_bpb": 1.9760062661742341,
+            "gain_bpb": 0.0007701431376370269,
+            "paired_ci95": [
+              -0.0011512554416834868,
+              0.0027508262915286975
+            ],
+            "docs": 40,
+            "improved_docs": 22
+          }
+        },
+        "old_panels_gate": false,
+        "new_panels_gate": false,
+        "cumulative_s41_old": {
+          "original": {
+            "parent_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7607627509983683,
+            "gain_bpb": 0.0019630581459747958,
+            "paired_ci95": [
+              0.0013095303322694079,
+              0.0026074769595701344
+            ],
+            "docs": 96,
+            "improved_docs": 69
+          },
+          "second": {
+            "parent_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.6888622496480623,
+            "gain_bpb": 0.0013806191859474172,
+            "paired_ci95": [
+              0.0004110400778015188,
+              0.0023438046935559454
+            ],
+            "docs": 49,
+            "improved_docs": 29
+          },
+          "fresh": {
+            "parent_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6869096942435695,
+            "gain_bpb": 0.0013186127524070837,
+            "paired_ci95": [
+              0.000784388684159088,
+              0.0018423454209889672
+            ],
+            "docs": 121,
+            "improved_docs": 80
+          }
+        },
+        "cumulative_s41_new": {
+          "atlantic": {
+            "parent_bpb": 2.3544028121143667,
+            "candidate_bpb": 2.28181776390994,
+            "gain_bpb": 0.07258504820442643,
+            "paired_ci95": [
+              0.061695655602855726,
+              0.08476665208600187
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          },
+          "finepdf": {
+            "parent_bpb": 2.0548149614342517,
+            "candidate_bpb": 1.9760062661742341,
+            "gain_bpb": 0.07880869526001763,
+            "paired_ci95": [
+              0.06303432910794224,
+              0.09687323824934971
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          }
+        },
+        "cumulative_s41_old_gate": true,
+        "cumulative_s41_new_gate": true,
+        "positive_screen": false,
+        "scope": "3.125% external vs S55 6.25%; exactly 960 anchor rows and 32 external rows retained in position, 32 external replaced by predeclared pending anchors balanced across physical quartiles; same budget and parent, reused panels, no cursor or save; ratio and sample replacement jointly vary"
+      },
+      "active_pointer_sha256": "69ed93e0efd2a496f8d4abd1d86d8b0a8b48b31c92b92383ccdfc67872908b7e",
+      "selection_sha256": "7493cf7b023e71299aef08e8d46e70efbe5fd3f1b5b294bd2b3ee1c88fc663ec",
+      "mask_sha256": "225ebd846b1b8fa84062f51a70c775a61b2b20eed1107cd40e13cceaf58cec0d",
+      "source_counts": {
+        "A": 992,
+        "Atlantic": 16,
+        "PDF": 16
+      },
+      "candidate_saved": false,
+      "promotion_allowed": false,
+      "no_cursor_advance": true,
+      "source_telemetry_sha256": "6e4f556ab21c11b34cc7cd2563b89dac05f4d7a8ba0592863c072d48a2d8e39a",
+      "train_exit": 0,
+      "green_guards": 1658,
+      "peak_mlx_bytes": 7519557484,
+      "swap_growth_mb": 0,
+      "static_pin_count": 113,
+      "source_wire_bytes": 0,
+      "static_receipt_sha256": "504f0060811f9748ea0af4ee9c43c1925a563effd00f067cf96fa57ff812015a",
+      "result_sha256": "f475f7d33f17c9f580fc190fbb7ebc3a5eb0d71ff91fcd3c0f833150f00708c1",
+      "paired_sha256": "4c7ecb164f81b0868e4cdad85da5cbcbf23a23afe16fa1c74792036bdfb9fb67",
+      "train_log_sha256": "ca1150f5747612d91f2e88e5543225f42c970d30ac5c5cbe146b11ecbf0ff10e",
+      "terminal_static_sha256": "20d6432972f1861eff129bce75c168d4d579060870046b361afa1c75f0e9487a",
+      "tape_sha256": "f992812e6725547f307cd0621314a98bdab4764f0de949932042773524f6a0be",
+      "physical_parent_verified": true,
+      "reload_attempted": false,
+      "scope": "Matched S55 1024-position tape, 992 unchanged positions; 32 external slots replaced with balanced pending FineWeb anchors. Ratio and samples jointly vary; no independent seed, reused masks."
     }
   },
   "s36_historical_resolution": {
