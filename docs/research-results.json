@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified 44.52M; S63 frozen 13-backward repeatability characterization completed with real gradient variation despite identical scalar losses (maximum symmetric relative L2 0.006378). S62 transfer gate remains failed; no training, save, source advancement or optimizer-quality verdict. The private 728-document sealed baseline remains intact.",
+  "current_training": "S52 sole verified 44.52M; S64 completed 2,048 high-novelty stock updates to ephemeral 45.0432M, packed NLL 5.401151. All five immediate point gains positive and all cumulative gates pass; second/fresh immediate intervals cross zero and fresh practical floor missed. No candidate saved, no reload or cursor advance. Sealed baseline intact.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -307,7 +307,7 @@
       }
     }
   },
-  "snapshot": "2026-12-25",
+  "snapshot": "2026-12-26",
   "status": "work_in_progress",
   "stochastic_rounding_parity": {
     "deterministic_vector_bit_parity": true,
@@ -5205,6 +5205,305 @@
       "analysis_sha256": "1ea652fe97682135bd7a141e32bed676325268d870e7487b8409c8dad6499657",
       "terminal_sha256": "67f854d0c3b3ef5dd4584c6629c96d615548a995c921b9e3ec3ad73ad85e34f2",
       "scope": "One frozen same-process diagnostic, not training or quality evidence; variability is measurable but not shown to cause plateau, exact optimizer transfer audit S62 remains failed. No new data or sealed score access."
+    },
+    "S64": {
+      "status": "complete_no_save_quality_gate_failed",
+      "active_parent_step": 174592,
+      "active_predicted_tokens": 44520960,
+      "ephemeral_step": 176640,
+      "ephemeral_predicted_tokens": 45043200,
+      "updates": 2048,
+      "diagnostic_targets": 522240,
+      "train_seconds": 1899.7605632285122,
+      "packed_nll": 5.401151443499268,
+      "source_counts": {
+        "fineweb": 1920,
+        "atlantic": 64,
+        "finepdf": 64
+      },
+      "exact_s61_prefix_updates": 1024,
+      "novel_suffix_updates": 1024,
+      "anchor_wholly_untouched_relative_to_adopted_s52": 1918,
+      "anchor_count": 1920,
+      "anchor_exposed_positions": 290,
+      "anchor_input_positions": 491520,
+      "anchor_exposed_fraction": 0.0005900065104166666,
+      "explicit_parent_exposure_exceptions": 2,
+      "source_bank_document_unit_novelty_only": true,
+      "external_doc_token_exposure_fraction": {
+        "atlantic": 0.4185,
+        "finepdf": 0.5084
+      },
+      "no_global_novelty_claim": true,
+      "paired": {
+        "historical_s61_unequal_horizon_old": {
+          "original": {
+            "parent_bpb": 1.7608370935205966,
+            "candidate_bpb": 1.7602363658800584,
+            "gain_bpb": 0.0006007276405380132,
+            "paired_ci95": [
+              -0.00008518250339944244,
+              0.0013099998220115264
+            ],
+            "docs": 96,
+            "improved_docs": 56
+          },
+          "second": {
+            "parent_bpb": 1.6883076625028186,
+            "candidate_bpb": 1.6888093358805043,
+            "gain_bpb": -0.0005016733776855589,
+            "paired_ci95": [
+              -0.001120773196732093,
+              0.0002438250579210648
+            ],
+            "docs": 49,
+            "improved_docs": 22
+          },
+          "fresh": {
+            "parent_bpb": 1.6865323919833668,
+            "candidate_bpb": 1.6863318977976216,
+            "gain_bpb": 0.00020049418574529724,
+            "paired_ci95": [
+              -0.00031299125297753214,
+              0.0007322256825769778
+            ],
+            "docs": 121,
+            "improved_docs": 69
+          }
+        },
+        "historical_s61_unequal_horizon_new": {
+          "atlantic": {
+            "parent_bpb": 2.277894919164527,
+            "candidate_bpb": 2.272217419651959,
+            "gain_bpb": 0.005677499512568298,
+            "paired_ci95": [
+              0.0037088618066471748,
+              0.007645600847826237
+            ],
+            "docs": 40,
+            "improved_docs": 31
+          },
+          "finepdf": {
+            "parent_bpb": 1.9732879149814724,
+            "candidate_bpb": 1.968493543871427,
+            "gain_bpb": 0.004794371110045207,
+            "paired_ci95": [
+              0.002435532210588324,
+              0.007354205756336589
+            ],
+            "docs": 40,
+            "improved_docs": 28
+          }
+        },
+        "head_to_head_s53_old": {
+          "original": {
+            "parent_bpb": 1.7631380515781767,
+            "candidate_bpb": 1.7602363658800584,
+            "gain_bpb": 0.0029016856981182323,
+            "paired_ci95": [
+              0.002080112361781453,
+              0.00375384733926648
+            ],
+            "docs": 96,
+            "improved_docs": 74
+          },
+          "second": {
+            "parent_bpb": 1.6906275628094969,
+            "candidate_bpb": 1.6888093358805043,
+            "gain_bpb": 0.0018182269289927324,
+            "paired_ci95": [
+              0.0009504090596311683,
+              0.0028205999230500253
+            ],
+            "docs": 49,
+            "improved_docs": 34
+          },
+          "fresh": {
+            "parent_bpb": 1.688073813347503,
+            "candidate_bpb": 1.6863318977976216,
+            "gain_bpb": 0.0017419155498814656,
+            "paired_ci95": [
+              0.0010803136687161778,
+              0.002377332576275257
+            ],
+            "docs": 121,
+            "improved_docs": 81
+          }
+        },
+        "head_to_head_s53_new": {
+          "atlantic": {
+            "parent_bpb": 2.2758982162992973,
+            "candidate_bpb": 2.272217419651959,
+            "gain_bpb": 0.0036807966473387742,
+            "paired_ci95": [
+              0.0014985253415984055,
+              0.005929577793510104
+            ],
+            "docs": 40,
+            "improved_docs": 27
+          },
+          "finepdf": {
+            "parent_bpb": 1.971741542654602,
+            "candidate_bpb": 1.968493543871427,
+            "gain_bpb": 0.0032479987831750892,
+            "paired_ci95": [
+              0.0010709017246894488,
+              0.005470410334767067
+            ],
+            "docs": 40,
+            "improved_docs": 27
+          }
+        },
+        "head_to_head_s53_gate": true,
+        "old_panels": {
+          "original": {
+            "parent_bpb": 1.7610647764140703,
+            "candidate_bpb": 1.7602363658800584,
+            "gain_bpb": 0.000828410534011957,
+            "paired_ci95": [
+              0.00012353160618140688,
+              0.0015266194252750724
+            ],
+            "docs": 96,
+            "improved_docs": 59
+          },
+          "second": {
+            "parent_bpb": 1.6889931704168826,
+            "candidate_bpb": 1.6888093358805043,
+            "gain_bpb": 0.00018383453637829425,
+            "paired_ci95": [
+              -0.000652879821247326,
+              0.0011126004091384168
+            ],
+            "docs": 49,
+            "improved_docs": 28
+          },
+          "fresh": {
+            "parent_bpb": 1.6866050087189353,
+            "candidate_bpb": 1.6863318977976216,
+            "gain_bpb": 0.0002731109213136469,
+            "paired_ci95": [
+              -0.0002666236030369681,
+              0.0008537079438846472
+            ],
+            "docs": 121,
+            "improved_docs": 72
+          }
+        },
+        "new_panels": {
+          "atlantic": {
+            "parent_bpb": 2.285082078210642,
+            "candidate_bpb": 2.272217419651959,
+            "gain_bpb": 0.01286465855868303,
+            "paired_ci95": [
+              0.010039349416474034,
+              0.015958233987824075
+            ],
+            "docs": 40,
+            "improved_docs": 39
+          },
+          "finepdf": {
+            "parent_bpb": 1.9767764093118712,
+            "candidate_bpb": 1.968493543871427,
+            "gain_bpb": 0.008282865440444084,
+            "paired_ci95": [
+              0.005075876982644676,
+              0.01181654640088288
+            ],
+            "docs": 40,
+            "improved_docs": 32
+          }
+        },
+        "old_panels_gate": false,
+        "new_panels_gate": true,
+        "cumulative_s41_old": {
+          "original": {
+            "parent_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7602363658800584,
+            "gain_bpb": 0.00248944326428463,
+            "paired_ci95": [
+              0.001771228171279924,
+              0.0032402863777786462
+            ],
+            "docs": 96,
+            "improved_docs": 73
+          },
+          "second": {
+            "parent_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.6888093358805043,
+            "gain_bpb": 0.001433532953505548,
+            "paired_ci95": [
+              0.00040133985456539605,
+              0.00259290332506733
+            ],
+            "docs": 49,
+            "improved_docs": 32
+          },
+          "fresh": {
+            "parent_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6863318977976216,
+            "gain_bpb": 0.0018964091983550307,
+            "paired_ci95": [
+              0.0012020948837697127,
+              0.00260926437956544
+            ],
+            "docs": 121,
+            "improved_docs": 84
+          }
+        },
+        "cumulative_s41_new": {
+          "atlantic": {
+            "parent_bpb": 2.3544028121143667,
+            "candidate_bpb": 2.272217419651959,
+            "gain_bpb": 0.08218539246240779,
+            "paired_ci95": [
+              0.06990389374115268,
+              0.09556168824607796
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          },
+          "finepdf": {
+            "parent_bpb": 2.0548149614342517,
+            "candidate_bpb": 1.968493543871427,
+            "gain_bpb": 0.08632141756282469,
+            "paired_ci95": [
+              0.06931088404370402,
+              0.1056143340039312
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          }
+        },
+        "cumulative_s41_old_gate": true,
+        "cumulative_s41_new_gate": true,
+        "positive_screen": false,
+        "scope": "S61 exact prefix + high-novelty suffix; all10 immediate S52 and cumulative S41 gates including both fresh floors. S53 and S61 historical comparisons descriptive only; reused development masks, no independent seed evidence"
+      },
+      "static_pins": 97,
+      "green_guards": 2682,
+      "peak_mlx_bytes": 7519546320,
+      "swap_growth_mb": 0,
+      "static_sha256": "9bb146aee41570334b733b0acb29430ab76b7b009faf95f1c50b729259361b81",
+      "result_sha256": "e95a475bab182e3dd3861e1558706d5bf3588d0d7e2c58bccd08530875b15634",
+      "paired_sha256": "51a143b4b30d92279f8f242b3243c77f9183991f7266be0b1ee0d506ddacbc6e",
+      "terminal_sha256": "f241e502a03d734c8382ec0820133c5193275decd9b65e229c87ed4db556fc07",
+      "train_log_sha256": "8ab8385db7a29e4a1e97b7885922f49495328c8d070308feb0b447dd6679df34",
+      "selection_sha256": "73bad18295984dd66b36efd4a8ef5a5b9afb2669a7e8d32f96a67d5294e288a9",
+      "tape_sha256": "3429905fcc7fb08f7530930a2b9ccc4ad7ac16462692c292a60e30ac5229a91a",
+      "mask_sha256": "42181312ed75de2b85fdf609e9bca8d698e06282bc4ed860be6e18efbfff7cba",
+      "staged_successor_ledger_sha256": "ef576296ad84787e964c8429fa65a384fcb781c9c53750d3fc1d83e54e356825",
+      "staged_next_chunk_sha256": "3ad0402b3a7676e6e4bae4eb1419fdf1aec9159ecdb81ae99e9052a6c36cd3de",
+      "staged_ledger_activated": false,
+      "seal_intact": true,
+      "seal_score_access": false,
+      "preflight_cpu_tests_passed": 10,
+      "checkpoint_saved": false,
+      "source_cursor_advanced": false,
+      "promotion_allowed": false,
+      "strict_reload_run": false,
+      "exit_code": 0,
+      "scope": "Single 2048-update continuation with exact S61 1024-row tape prefix and deterministic high-novelty balanced suffix, same S52 parent/architecture/stock optimizer. Historical horizon and composition differ; no independent-seed or causal proof."
     }
   },
   "s36_historical_resolution": {
