@@ -393,3 +393,18 @@ S66 completed two matched 512-update arms testing Q-projection-only BF16 final-w
 | finepdf | -0.000641406 | [-0.001587194, 0.000305585] |
 
 Conditional document bootstrap on reused development panels, single trajectory per arm. Neither arm passed the original ten gates. The research screen required fresh gain ≥0.001 with positive lower bound, and other four lower bounds >−0.001; not met. No replication or durable adoption justified. All 1,024 actual updates count as diagnostic compute. CPU receipt SHA256 `ffc97b7e053ba9004e97c6cdee24150e7f6f96721ae90b841f92171638d5f27e`; terminal receipt `0104d3a5c720641062f0e8166de4d920387097eba88a93d25ca60af0d2687773`.
+
+
+### S67 — Matched-multiset terminal anchor refresh (December 26)
+
+S67 completed 2,048 stock-optimizer updates on S64's exact multiset and within-source order, moving external-domain examples earlier and ending with 512 FineWeb-only updates. All five immediate BPB point gains were positive, four confidence intervals excluded zero, but the original interval crossed zero and fresh gain +0.000612 missed 0.001. Historical S64 comparison improved the second panel +0.000650, yet failed the predeclared superiority screen. No save or cursor advance; S52 remains sole verified checkpoint. The 2,048 unique 256-token chunks (522,240 text prediction targets) from S64 were reordered, preserving every individual source's internal sequence. First 1,536 updates have 1,408 FineWeb, 64 Atlantic and 64 FinePDF; final 512 are FineWeb only. Only 21 absolute positions match S64. Same S52 parent, AdamW 1e-4, native 48 visits, same source composition and masks. This tests interleaving/recency conditional on a fixed multiset, not independent source novelty. End-of-training mixture precedent: [Smol training playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook/blob/32a5444eda2a18d4f3e3ab63f49128ad54d35528/app/src/content/article.mdx) and [continual pretraining replay](https://arxiv.org/abs/2403.08763).
+
+| Panel | gain vs S52 [paired 95% CI] | gain vs historical S64 [paired 95% CI] |
+|---|---:|---:|
+| original | 0.000457599 [-0.000189036, 0.001150652] | -0.000370812 [-0.000918024, 0.000186729] |
+| second | 0.000834141 [0.000066266, 0.001650599] | 0.000650306 [0.000152557, 0.001104214] |
+| fresh | 0.000612386 [0.000093684, 0.001176282] | 0.000339275 [-0.000067116, 0.000745664] |
+| atlantic | 0.012307245 [0.009558104, 0.015267263] | -0.000557414 [-0.002093325, 0.000885454] |
+| finepdf | 0.008300111 [0.005128777, 0.011873242] | 0.000017246 [-0.001442048, 0.001481769] |
+
+All cumulative S41 quality gates passed, but original immediate gate did not. Historical S64 comparator fresh +0.000339 CI crosses zero and falls below the practical 0.001 target; Atlantic and FinePDF lower bounds fail −0.001 retention. No contemporaneous replication warranted based on this result. Packed NLL 5.402017523; 1,912.363s training, 2,682 green guards, peak MLX 7,519,502,528 B, zero swap growth. All 116 pins and 15 paired comparisons independently verified; 2,048 actual diagnostic updates counted, no candidate/strict reload or sealed scoring. Historical single-trajectory comparison and reused development panels do not establish causal or independent generalization claims. Terminal SHA256 `b57c50c9db9430e4e60ad5b9f9b21e3b702fbd6d093076568c01e14211829eb6`.
