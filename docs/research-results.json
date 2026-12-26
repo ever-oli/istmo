@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified 44.52M. S68/S68r1 investigated fresh external training candidates from already downloaded source projections, with zero new wire. Initial audit stopped without terminal receipt after exact historical exclusion verification; reason unknown. A corrected detached CPU salvage ran 35.09s and independently verified local provenance and matched candidate shape. The sealed evaluation steward found exact reserved-document membership overlap, so the entire candidate was rejected before training, without substitution or access to sealed scores. S52 remains unchanged.",
+  "current_training": "S52 sole verified 44.52M. S69 isolated full-shape synthetic pure-functional compiled stock AdamW passed all 32 chained exact p/m/v bit comparisons. Weighted optimizer median 0.353143→0.115478s (3.058×), with 97.07% modeled parameter coverage and a 23.66% projected historical step-time reduction. Zero swap growth, no model or checkpoint loaded, no actual end-to-end throughput claim; S52 unchanged.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -6420,6 +6420,597 @@
       "checkpoint_saved": false,
       "source_cursor_advanced": false,
       "promotion_allowed": false
+    },
+    "S69": {
+      "status": "pass",
+      "receipt_sha256": "3928d59e0e05e9c32884624ad93635901697cb171d070dd18626018dcd344d5b",
+      "no_model": true,
+      "no_checkpoint_reads_except_pointer": true,
+      "no_save": true,
+      "source_sha256": "66db7619649dca719109e1bda1bf25ca997c74f635ea4b9bccb9574b7068dd44",
+      "optimizer_source_sha256": "a649eeb65133d1a21eec61ab83529badd0ec50938ee6476b1e59f7ee36def1f2",
+      "active_pointer_sha256": "69ed93e0efd2a496f8d4abd1d86d8b0a8b48b31c92b92383ccdfc67872908b7e",
+      "profile_sha256": "59a6129a875027e286b3d1023ecfedf7ba06dedcaf371d4003c3703ae02fe6d3",
+      "results": {
+        "expert_gate_up": {
+          "shape": [
+            128,
+            144,
+            288
+          ],
+          "multiplicity": 48,
+          "fixture": "expert_sparse",
+          "chain": [
+            {
+              "step": 1,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 433551,
+              "finite": true
+            },
+            {
+              "step": 2,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 390531,
+              "finite": true
+            },
+            {
+              "step": 3,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 353752,
+              "finite": true
+            },
+            {
+              "step": 4,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 317736,
+              "finite": true
+            },
+            {
+              "step": 5,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 285014,
+              "finite": true
+            },
+            {
+              "step": 6,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 254034,
+              "finite": true
+            },
+            {
+              "step": 7,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 232121,
+              "finite": true
+            },
+            {
+              "step": 8,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 207858,
+              "finite": true
+            }
+          ],
+          "warm_seconds": {
+            "stock": [
+              0.004559082968626171,
+              0.003443041001446545
+            ],
+            "compiled": [
+              0.0010708330082707107,
+              0.0011347500258125365
+            ]
+          },
+          "times_seconds": {
+            "stock": [
+              0.003551792004145682,
+              0.003938375040888786,
+              0.004104708961676806,
+              0.004007333016488701,
+              0.005143042013514787,
+              0.0036148749641142786,
+              0.00357858301140368,
+              0.0036500829737633467,
+              0.004709750006441027,
+              0.003686541982460767,
+              0.004607249982655048,
+              0.00413412501802668
+            ],
+            "compiled": [
+              0.001534709008410573,
+              0.00162191700655967,
+              0.001042374991811812,
+              0.00101350003387779,
+              0.001208209025207907,
+              0.0011779589694924653,
+              0.0014453749754466116,
+              0.0014765830128453672,
+              0.001433291006833315,
+              0.0016199170495383441,
+              0.0014495420036837459,
+              0.0016097920015454292
+            ]
+          },
+          "median_seconds": {
+            "stock": 0.003972854028688744,
+            "compiled": 0.0014474584895651788
+          },
+          "p95_seconds": {
+            "stock": 0.005143042013514787,
+            "compiled": 0.00162191700655967
+          }
+        },
+        "expert_down": {
+          "shape": [
+            128,
+            288,
+            144
+          ],
+          "multiplicity": 24,
+          "fixture": "expert_sparse",
+          "chain": [
+            {
+              "step": 1,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 433660,
+              "finite": true
+            },
+            {
+              "step": 2,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 390595,
+              "finite": true
+            },
+            {
+              "step": 3,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 353659,
+              "finite": true
+            },
+            {
+              "step": 4,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 317673,
+              "finite": true
+            },
+            {
+              "step": 5,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 284961,
+              "finite": true
+            },
+            {
+              "step": 6,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 254018,
+              "finite": true
+            },
+            {
+              "step": 7,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 232063,
+              "finite": true
+            },
+            {
+              "step": 8,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 207914,
+              "finite": true
+            }
+          ],
+          "warm_seconds": {
+            "stock": [
+              0.0046200419892556965,
+              0.004106500011403114
+            ],
+            "compiled": [
+              0.0013204999850131571,
+              0.0014183340244926512
+            ]
+          },
+          "times_seconds": {
+            "stock": [
+              0.0035343340132385492,
+              0.003965042007621378,
+              0.00439654104411602,
+              0.0036905829911120236,
+              0.004569583979900926,
+              0.0035432499716989696,
+              0.005019458010792732,
+              0.0036050830385647714,
+              0.003987082978710532,
+              0.003502083010971546,
+              0.004643374995794147,
+              0.0035701250308193266
+            ],
+            "compiled": [
+              0.001119124994147569,
+              0.0011384999961592257,
+              0.0014573750086128712,
+              0.0010897089960053563,
+              0.0012692500022239983,
+              0.001167957962024957,
+              0.0011454999912530184,
+              0.001214624964632094,
+              0.0019161670352332294,
+              0.0011225420166738331,
+              0.001408000010997057,
+              0.0016387500218115747
+            ]
+          },
+          "median_seconds": {
+            "stock": 0.0038278124993667006,
+            "compiled": 0.0011912914633285254
+          },
+          "p95_seconds": {
+            "stock": 0.005019458010792732,
+            "compiled": 0.0019161670352332294
+          }
+        },
+        "head": {
+          "shape": [
+            201024,
+            288
+          ],
+          "multiplicity": 1,
+          "fixture": "dense",
+          "chain": [
+            {
+              "step": 1,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 5220798,
+              "finite": true
+            },
+            {
+              "step": 2,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 4253355,
+              "finite": true
+            },
+            {
+              "step": 3,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 4350369,
+              "finite": true
+            },
+            {
+              "step": 4,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 3456554,
+              "finite": true
+            },
+            {
+              "step": 5,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 3627499,
+              "finite": true
+            },
+            {
+              "step": 6,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 2813016,
+              "finite": true
+            },
+            {
+              "step": 7,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 3080734,
+              "finite": true
+            },
+            {
+              "step": 8,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 2338446,
+              "finite": true
+            }
+          ],
+          "warm_seconds": {
+            "stock": [
+              0.04008737503318116,
+              0.039152540965005755
+            ],
+            "compiled": [
+              0.008966416004113853,
+              0.00857904099393636
+            ]
+          },
+          "times_seconds": {
+            "stock": [
+              0.037058457965031266,
+              0.035359959001652896,
+              0.03631166700506583,
+              0.03505408397177234,
+              0.03635929198935628,
+              0.03511799999978393,
+              0.035750083974562585,
+              0.035329165984876454,
+              0.03594354196684435,
+              0.035245042003225535,
+              0.03517587500391528,
+              0.03505725000286475
+            ],
+            "compiled": [
+              0.00846987497061491,
+              0.008841208007652313,
+              0.008477333991322666,
+              0.008924374997150153,
+              0.009141916991211474,
+              0.00856204202864319,
+              0.008540332957636565,
+              0.008936041966080666,
+              0.008972249983344227,
+              0.008809500024653971,
+              0.008960582956206053,
+              0.008494167006574571
+            ]
+          },
+          "median_seconds": {
+            "stock": 0.035344562493264675,
+            "compiled": 0.008825354016153142
+          },
+          "p95_seconds": {
+            "stock": 0.037058457965031266,
+            "compiled": 0.009141916991211474
+          }
+        },
+        "embedding": {
+          "shape": [
+            201024,
+            288
+          ],
+          "multiplicity": 1,
+          "fixture": "embedding_sparse",
+          "chain": [
+            {
+              "step": 1,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 4698143,
+              "finite": true
+            },
+            {
+              "step": 2,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 4260813,
+              "finite": true
+            },
+            {
+              "step": 3,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 3827309,
+              "finite": true
+            },
+            {
+              "step": 4,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 3465053,
+              "finite": true
+            },
+            {
+              "step": 5,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 3075631,
+              "finite": true
+            },
+            {
+              "step": 6,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 2768375,
+              "finite": true
+            },
+            {
+              "step": 7,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 2496694,
+              "finite": true
+            },
+            {
+              "step": 8,
+              "raw_mismatches": [
+                0,
+                0,
+                0
+              ],
+              "changed_weight_bits": 2262555,
+              "finite": true
+            }
+          ],
+          "warm_seconds": {
+            "stock": [
+              0.040796416986268014,
+              0.03925425000488758
+            ],
+            "compiled": [
+              0.009007667016703635,
+              0.008677458972670138
+            ]
+          },
+          "times_seconds": {
+            "stock": [
+              0.03574137500254437,
+              0.03524462500354275,
+              0.03584008303005248,
+              0.03510362503584474,
+              0.03626533300848678,
+              0.03503683302551508,
+              0.035223749990109354,
+              0.03503833297872916,
+              0.03569887502817437,
+              0.035273415967822075,
+              0.03458516701357439,
+              0.03385970898671076
+            ],
+            "compiled": [
+              0.008634416037239134,
+              0.008941999985836446,
+              0.008954832970630378,
+              0.008471457986161113,
+              0.0084495420451276,
+              0.00893195898970589,
+              0.008533707994502038,
+              0.008965457964222878,
+              0.008932750031817704,
+              0.008524624980054796,
+              0.008466625004075468,
+              0.00842058303533122
+            ]
+          },
+          "median_seconds": {
+            "stock": 0.03523418749682605,
+            "compiled": 0.008584062015870586
+          },
+          "p95_seconds": {
+            "stock": 0.03626533300848678,
+            "compiled": 0.008965457964222878
+          }
+        }
+      },
+      "weighted_median_seconds": {
+        "stock": 0.35314324335195124,
+        "compiled": 0.11547841865103692
+      },
+      "weighted_p95_seconds": {
+        "stock": 0.4406567998812534,
+        "compiled": 0.14194740011589602
+      },
+      "weighted_speedup": 3.058088666931882,
+      "coverage_parameter_fraction": 0.970664083945426,
+      "historical_optimizer_fraction": 0.3621585661876525,
+      "amdahl_predicted_latency_reduction": 0.23658201713477417,
+      "prediction_scope": "historical segmented 49k profile; element-proportional coverage approximation; not observed end-to-end throughput",
+      "elapsed_seconds": 14.688207041996066,
+      "guard_count": 69,
+      "peak_mlx": 2258141236,
+      "swap_baseline_mb": 314.75,
+      "raw_bit_mismatches": 0,
+      "chained_fixture_updates": 32,
+      "actual_model_updates": 0,
+      "actual_training_throughput_claim": false,
+      "checkpoint_saved": false,
+      "source_cursor_advanced": false,
+      "seal_score_access": false
     }
   },
   "s36_historical_resolution": {
