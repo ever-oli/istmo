@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified 44.52M; S60 pure-anchor control reached packed 5.401026 but failed immediate old and new paired gates and exploratory retention screen; no save/cursor advance; evening experiments stopped.",
+  "current_training": "S52 sole verified 44.52M; S61 matched document-unit novelty diagnostic reached packed 5.402580, all five parent-relative point gains positive but immediate old intervals inconclusive; no save/cursor advance. Independent evaluation pending.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -4803,6 +4803,263 @@
       "physical_parent_verified": true,
       "reload_attempted": false,
       "scope": "Matched S59 1024 positions; retain 992 prior anchors in position; 32 external slots replaced with unique unused anchors balanced across physical quartiles. Dose and sample replacement jointly vary; reused panels, no independent seed. Zero-dose control is diagnostic only."
+    },
+    "S61": {
+      "status": "complete_no_save_quality_gate_failed",
+      "updates": 1024,
+      "diagnostic_targets": 261120,
+      "ephemeral_last_optimizer_step": 175616,
+      "train_seconds": 948.0822033954319,
+      "packed_nll": 5.402580281752435,
+      "paired": {
+        "head_to_head_s55_old": {
+          "original": {
+            "parent_bpb": 1.7610989682213987,
+            "candidate_bpb": 1.7608370935205966,
+            "gain_bpb": 0.00026187470080225503,
+            "paired_ci95": [
+              -0.0003585073022221337,
+              0.0009072901965613161
+            ],
+            "docs": 96,
+            "improved_docs": 48
+          },
+          "second": {
+            "parent_bpb": 1.6884139303827401,
+            "candidate_bpb": 1.6883076625028186,
+            "gain_bpb": 0.0001062678799215597,
+            "paired_ci95": [
+              -0.0007723406564451746,
+              0.0011848074488196394
+            ],
+            "docs": 49,
+            "improved_docs": 25
+          },
+          "fresh": {
+            "parent_bpb": 1.6868440347716858,
+            "candidate_bpb": 1.6865323919833668,
+            "gain_bpb": 0.00031164278831883853,
+            "paired_ci95": [
+              -0.0002473316687558641,
+              0.0008360910369944454
+            ],
+            "docs": 121,
+            "improved_docs": 60
+          }
+        },
+        "head_to_head_s55_new": {
+          "atlantic": {
+            "parent_bpb": 2.2789852646624804,
+            "candidate_bpb": 2.277894919164527,
+            "gain_bpb": 0.0010903454979531116,
+            "paired_ci95": [
+              -0.0008458003664725559,
+              0.003035051196895555
+            ],
+            "docs": 40,
+            "improved_docs": 24
+          },
+          "finepdf": {
+            "parent_bpb": 1.9729515675602949,
+            "candidate_bpb": 1.9732879149814724,
+            "gain_bpb": -0.00033634742117741653,
+            "paired_ci95": [
+              -0.002022480585992875,
+              0.0013875581053395434
+            ],
+            "docs": 40,
+            "improved_docs": 20
+          }
+        },
+        "old_panels": {
+          "original": {
+            "parent_bpb": 1.7610647764140703,
+            "candidate_bpb": 1.7608370935205966,
+            "gain_bpb": 0.0002276828934739438,
+            "paired_ci95": [
+              -0.0003286176603883114,
+              0.0008258174527962588
+            ],
+            "docs": 96,
+            "improved_docs": 51
+          },
+          "second": {
+            "parent_bpb": 1.6889931704168826,
+            "candidate_bpb": 1.6883076625028186,
+            "gain_bpb": 0.0006855079140638532,
+            "paired_ci95": [
+              -0.00019809285023388907,
+              0.001605629646288496
+            ],
+            "docs": 49,
+            "improved_docs": 28
+          },
+          "fresh": {
+            "parent_bpb": 1.6866050087189353,
+            "candidate_bpb": 1.6865323919833668,
+            "gain_bpb": 0.00007261673556834968,
+            "paired_ci95": [
+              -0.0004682382417790108,
+              0.0005994649043221448
+            ],
+            "docs": 121,
+            "improved_docs": 59
+          }
+        },
+        "new_panels": {
+          "atlantic": {
+            "parent_bpb": 2.285082078210642,
+            "candidate_bpb": 2.277894919164527,
+            "gain_bpb": 0.007187159046114731,
+            "paired_ci95": [
+              0.004555204046221576,
+              0.009965285054054078
+            ],
+            "docs": 40,
+            "improved_docs": 30
+          },
+          "finepdf": {
+            "parent_bpb": 1.9767764093118712,
+            "candidate_bpb": 1.9732879149814724,
+            "gain_bpb": 0.0034884943303988784,
+            "paired_ci95": [
+              0.0014009573364675526,
+              0.005641607244374631
+            ],
+            "docs": 40,
+            "improved_docs": 23
+          }
+        },
+        "old_panels_gate": false,
+        "new_panels_gate": true,
+        "cumulative_s41_old": {
+          "original": {
+            "parent_bpb": 1.7627258091443432,
+            "candidate_bpb": 1.7608370935205966,
+            "gain_bpb": 0.0018887156237466164,
+            "paired_ci95": [
+              0.0012875528250885164,
+              0.002533019702491438
+            ],
+            "docs": 96,
+            "improved_docs": 69
+          },
+          "second": {
+            "parent_bpb": 1.6902428688340096,
+            "candidate_bpb": 1.6883076625028186,
+            "gain_bpb": 0.001935206331191107,
+            "paired_ci95": [
+              0.0009379416326535236,
+              0.002997138021544346
+            ],
+            "docs": 49,
+            "improved_docs": 34
+          },
+          "fresh": {
+            "parent_bpb": 1.6882283069959767,
+            "candidate_bpb": 1.6865323919833668,
+            "gain_bpb": 0.0016959150126097334,
+            "paired_ci95": [
+              0.0009910471997623307,
+              0.0023518548495455108
+            ],
+            "docs": 121,
+            "improved_docs": 80
+          }
+        },
+        "cumulative_s41_new": {
+          "atlantic": {
+            "parent_bpb": 2.3544028121143667,
+            "candidate_bpb": 2.277894919164527,
+            "gain_bpb": 0.07650789294983949,
+            "paired_ci95": [
+              0.06504316221096583,
+              0.08898848276635576
+            ],
+            "docs": 40,
+            "improved_docs": 39
+          },
+          "finepdf": {
+            "parent_bpb": 2.0548149614342517,
+            "candidate_bpb": 1.9732879149814724,
+            "gain_bpb": 0.08152704645277949,
+            "paired_ci95": [
+              0.0653655365870663,
+              0.1000324641777612
+            ],
+            "docs": 40,
+            "improved_docs": 40
+          }
+        },
+        "cumulative_s41_old_gate": true,
+        "cumulative_s41_new_gate": true,
+        "positive_screen": false,
+        "scope": "6.25% external exact S55 comparator: 64 external and 249 anchors retained in position; 711 anchor identities changed to previously untouched SEP document units relative to adopted S52 only; two explicit A4/A6407 exceptions, per-anchor position physical quarter and SEP count matched, no globally-new or semantic novelty claim. Same budget and parent, all five reused development panels, no save/cursor or sealed evaluation"
+      },
+      "active_pointer_sha256": "69ed93e0efd2a496f8d4abd1d86d8b0a8b48b31c92b92383ccdfc67872908b7e",
+      "selection_sha256": "26910a8ca2aeb4b0d05ea5c065dd63d503e72e06238417e14b0951939aef010e",
+      "mask_sha256": "972916f58d2bfe4ac0b9528fcd154f407d7db61619517a901e5fafe5de4b018f",
+      "source_counts": {
+        "A": 960,
+        "Atlantic": 32,
+        "PDF": 32
+      },
+      "candidate_saved": false,
+      "promotion_allowed": false,
+      "no_cursor_advance": true,
+      "source_telemetry_sha256": "c6cff756aaeb1f01374845b5f193a2a98b725a0e4b96432ba708c987038cb61b",
+      "train_exit": 0,
+      "green_guards": 1658,
+      "peak_mlx_bytes": 7519471756,
+      "swap_growth_mb": 0,
+      "static_pin_count": 116,
+      "source_wire_bytes": 0,
+      "static_receipt_sha256": "a12cdec3bf08b94d572af4bed017d42729a56269056405f8df42cc8300d4f745",
+      "result_sha256": "be3107e4ec378bdb59fed15309b15d3f38dd1005d339cddf7f123d7fc1455aaa",
+      "paired_sha256": "ab4304386b196aee0417d7bf5e93b39927a7fe078905248b4d6bbd7512d69db2",
+      "train_log_sha256": "32f6094d33945b62bd3b5010d03fd1dad71825d573e2c14373d0ea18001cd845",
+      "terminal_static_sha256": "aede72afa9c5204cedc519e5b5dbdd1fd86b947cd36942f3276ed729e5030bf5",
+      "tape_sha256": "67b95b846201331ef4ffbcceadc767c48f311b1a346988ea633a297783e7e385",
+      "physical_parent_verified": true,
+      "reload_attempted": false,
+      "scope": "Matched S55 1024 positions. 960 anchors, 32 Atlantic, 32 PDF, all 64 external positions and 249 anchor positions identical; 711 unused anchor chunks substituted using seed20270104, same positional physical quartile and full-input separator count (one predicted EOS difference). Prior SEP document-unit exposure relative to adopted S52 A only; does not identify globally unseen documents or control content, topic, within-document position or diversity. Same reused development masks, not independent seed or sealed test.",
+      "document_exposure": {
+        "s55_anchor_exposed_token_positions": 168189,
+        "s61_anchor_exposed_token_positions": 290,
+        "anchor_input_positions": 245760,
+        "s55_fraction": 0.68436279296875,
+        "s61_fraction": 0.0011800130208333333,
+        "s55_fully_untouched_chunks": 247,
+        "s61_fully_untouched_chunks": 958,
+        "s55_distinct_units": 813,
+        "s61_distinct_units": 724,
+        "replacements": 711,
+        "unchanged_positions": 313,
+        "first_batch_and_stratum_exceptions": 2
+      }
+    },
+    "post_S60_evaluation_audit": {
+      "scope": "Retrospective common-mask original panel decomposition, 19 dependent endpoints; no causal contamination claim, no new model scoring.",
+      "endpoints": 19,
+      "excluded_gain_higher": 14,
+      "original_document_counts": {
+        "direct_lexical": 16,
+        "co_packed_neighbors": 28,
+        "retained": 96
+      },
+      "s59_vs_s52_packed_gain": 0.002579514612900276,
+      "packed_gain_contributions": {
+        "direct": 0.001896995,
+        "adjacent": 0.000248299,
+        "retained": 0.00043422
+      },
+      "excluded_scored_byte_fraction": 0.4898,
+      "s59_text_bpb": {
+        "all": 0.0008742498824577973,
+        "retained": 0.0003020254157021231,
+        "excluded": 0.0014703910696825012
+      },
+      "independent_sealed_evaluation": false
     }
   },
   "s36_historical_resolution": {
