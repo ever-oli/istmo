@@ -357,3 +357,22 @@ S64 completed a 2,048-update stock continuation (522,240 predicted targets) usin
 All cumulative gains versus S41 passed, including fresh +0.001896409. Relative to S53 (same target budget, different data identity/order), all five intervals positive. Relative to S61 (unequal horizon), all three old-panel CIs cross zero while both new domain gains positive with CI excluding zero. These are reused development panels and descriptive historical comparators, not independent replication or evidence of global optimality. Longer novelty exposure did not meet the immediate old retention/fresh requirement. Training wall-clock recorded compute 1,899.760563s, 2,682 green guard observations, peak MLX 7,519,546,320 bytes, zero swap growth. No candidate/strict reload/cursor advance/promotion; active S52 unchanged.
 
 Aggregate receipts: static `9bb146aee41570334b733b0acb29430ab76b7b009faf95f1c50b729259361b81`; result `e95a475bab182e3dd3861e1558706d5bf3588d0d7e2c58bccd08530875b15634`; paired `51a143b4b30d92279f8f242b3243c77f9183991f7266be0b1ee0d506ddacbc6e`; terminal `f241e502a03d734c8382ec0820133c5193275decd9b65e229c87ed4db556fc07`. Raw samples and sealed evaluation values not released.
+
+
+### S65 / S65r1 — FP32 activation-gather diagnostic (incomplete matched comparison, December 26)
+
+A small isolated repeated-index Metal BF16 cotangent fixture (top-8/128, ten repeats) produced up to 3,654 pairwise bit mismatches and maximum pair L2 2.941; L2 error to round-once reference 7.6506. FP32 gather/castback yielded zero mismatches and zero reference error in that fixture; forward bits and unique-index control matched. This does not prove model-wide determinism or better training. [MLX primitive source](https://github.com/ml-explore/mlx/blob/main/mlx/primitives.cpp), [MLX issue 5180](https://github.com/ml-explore/mlx/issues/5180).
+
+S65/S65r1 investigated FP32 activation-gather precision after a repeated-index BF16 synthetic gradient diagnostic. The first startup aborted before updates on a mismatched direct-forward vs AD witness. Corrected startup matched direct forward bits and exact first AD loss. Stock completed 512 updates, failed quality gates (packed NLL 5.403986); treatment completed 128 updates before a log-parser error, with no endpoint evaluation. No head-to-head quality or throughput verdict. Zero swap growth, no save or cursor advance; S52 remains the sole verified checkpoint. Both arms pinned the same 480 FineWeb / 16 Atlantic / 16 FinePDF chunks (512 intended updates each), S52 optimizer, native 48 visits, AdamW 1e-4. Corrected first direct scalar 5.13015079498291 was exact across arms, distinct from actual first AD loss 5.130208492279053 (also exact). Sampled raw preupdate model/optimizer words unchanged. Stock 478.205s, peak 7,519,508,498 bytes, 1,146 green guards. Treatment 128 updates, 119.502s, peak 7,521,745,814 bytes, 221 green guards; the throughput check itself never produced a result because the completed stock log contained pretty-printed JSON amid JSONL events. Neither arm grew swap. No retry, no sealed score access. All 141 static pins verified.
+
+Stock-control paired gains (BPB; positive improves; reused development panels; 5,000 whole-document bootstrap draws):
+
+| Panel | vs S52 gain [95% CI] | vs S41 gain [95% CI] |
+|---|---:|---:|
+| original | -0.000209605 [-0.000799032, 0.000423366] | 0.001451428 [0.000731039, 0.002236315] |
+| second | -0.000231660 [-0.001367004, 0.000819350] | 0.001018038 [-0.000114821, 0.001985890] |
+| fresh | -0.000262547 [-0.000829074, 0.000295642] | 0.001360752 [0.000735431, 0.001994272] |
+| Atlantic | 0.002307983 [0.000220409, 0.004592597] | 0.071628717 [0.060254502, 0.084089096] |
+| FinePDF | -0.000263109 [-0.002012497, 0.001517129] | 0.077775443 [0.062172089, 0.095585939] |
+
+All ten stock comparisons independently reproduced. Treatment has no final scores, so no treatment-quality or complete throughput conclusion. Static receipt SHA256 `8f88e466a93779c99aad63991ffb0d935e95ed684112421ba7eb68bae54c9518`. Research-only, no new checkpoint.
