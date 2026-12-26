@@ -1,5 +1,5 @@
 {
-  "current_training": "S52 sole verified 44.52M. S69 isolated full-shape synthetic pure-functional compiled stock AdamW passed all 32 chained exact p/m/v bit comparisons. Weighted optimizer median 0.353143→0.115478s (3.058×), with 97.07% modeled parameter coverage and a 23.66% projected historical step-time reduction. Zero swap growth, no model or checkpoint loaded, no actual end-to-end throughput claim; S52 unchanged.",
+  "current_training": "S52 sole verified 44.52M. S70 completed a matched two-arm real-model efficiency pilot (512 updates per arm), using the same fixed training tape and native AdamW mathematics. Compiling the exact 74 specified parameter paths reduced measured steady guarded-loop latency by 25.61% (264.11→355.02 tokens/s; 1.344×). Four real same-materialized-gradient parameter/moment proofs were bit-exact and all five reused development-panel noninferiority bounds passed the predeclared margin. Both arms failed the original quality-promotion gates. Zero swap growth, no save or source-cursor advance; S52 remains the sole verified 44.52M checkpoint. Training paused.",
   "original_receipt_sha256": {
     "pretrain/run_records/2026-12-20-attention-swa-pilot/result.json": "407a6300a9cbac347db0e1a758b6c9841c6e6b48f6c206578ce08316afc2ff75",
     "pretrain/run_records/2026-12-20-muon-attention-pilot-r2/result.json": "82040ab77c92471289f7058fb948034e59d624d6090edab2faa48d6a6b81aa38",
@@ -7011,6 +7011,129 @@
       "checkpoint_saved": false,
       "source_cursor_advanced": false,
       "seal_score_access": false
+    },
+    "S70": {
+      "status": "completed_efficiency_screen_pass_no_promotion",
+      "static_sha256": "718237c6dcf0fedee70fa9cf65dd71097383d49c0690037d793c41084aae9e4a",
+      "static_pins": 140,
+      "source_counts_per_arm": {
+        "fineweb": 480,
+        "atlantic": 16,
+        "finepdf": 16
+      },
+      "actual_diagnostic_updates": 1024,
+      "actual_diagnostic_targets": 261120,
+      "adopted_updates": 0,
+      "arms": {
+        "stock": {
+          "result_sha256": "1d065ba80020b786f524e3fe09e2918352998ba00557679d58faf48e82d4001a",
+          "updates": 512,
+          "packed_nll": 5.403300318428698,
+          "quality_gate_pass": false,
+          "steady_seconds": 478.89845340675674,
+          "steady_tok_s": 264.10609410043986,
+          "steady_p95_seconds": 0.9799003750085831,
+          "training_seconds": 479.8610819891328,
+          "training_wall_seconds": 494.4349906250136,
+          "arm_wall_seconds": 683.0032661250443,
+          "guard_count": 1146,
+          "peak_mlx": 7519495850,
+          "peak_swap_growth_mb": 0
+        },
+        "compiled": {
+          "result_sha256": "42ae229603ac0882a9e98902bf40f5d237b112a8943ab66c57e31fa071588479",
+          "updates": 512,
+          "packed_nll": 5.403634625980082,
+          "quality_gate_pass": false,
+          "steady_seconds": 356.2608761198353,
+          "steady_tok_s": 355.0207403561652,
+          "steady_p95_seconds": 0.7361253339913674,
+          "training_seconds": 358.78486966266064,
+          "training_wall_seconds": 368.3570134580368,
+          "arm_wall_seconds": 557.020229250018,
+          "guard_count": 1154,
+          "peak_mlx": 7518612672,
+          "peak_swap_growth_mb": 0
+        }
+      },
+      "steady_warmup_updates": 16,
+      "steady_measured_updates_per_arm": 496,
+      "steady_latency_reduction": 0.25608263383293517,
+      "steady_speedup": 1.3442353216626288,
+      "steady_speed_pass": true,
+      "head_to_head_noninferiority_pass": true,
+      "efficiency_screen": true,
+      "noninferiority_margin_bpb": -0.001,
+      "head_to_head_treatment_vs_stock": {
+        "original": {
+          "docs": 96,
+          "gain_bpb": -0.00028681159311642093,
+          "paired_ci95": [
+            -0.0007056926857983508,
+            0.00008090713110835887
+          ]
+        },
+        "second": {
+          "docs": 49,
+          "gain_bpb": -0.0002148165118311818,
+          "paired_ci95": [
+            -0.0007518603895067635,
+            0.00030898241511435664
+          ]
+        },
+        "fresh": {
+          "docs": 121,
+          "gain_bpb": 0.0002089114578256941,
+          "paired_ci95": [
+            -0.00011124616143299489,
+            0.0005456298120671674
+          ]
+        },
+        "atlantic": {
+          "docs": 40,
+          "gain_bpb": 0.0009074139809399209,
+          "paired_ci95": [
+            -0.0006110363990010213,
+            0.0023584963259748065
+          ]
+        },
+        "finepdf": {
+          "docs": 40,
+          "gain_bpb": 0.00020033891398805805,
+          "paired_ci95": [
+            -0.0009294586629466359,
+            0.001306527213634169
+          ]
+        }
+      },
+      "bootstrap_draws": 5000,
+      "bootstrap_seed": 20261221,
+      "real_shared_gradient_parity": {
+        "representative_count": 4,
+        "raw_mismatches": [
+          0,
+          0,
+          0
+        ],
+        "changed_weight_bits": [
+          13639,
+          31765,
+          128909,
+          215588
+        ],
+        "native_traversal_retained": true,
+        "compiled_calls": 37888,
+        "stock_calls": 329216,
+        "patch_restored": true
+      },
+      "active_step": 174592,
+      "active_predicted_tokens": 44520960,
+      "candidate_saved": false,
+      "checkpoint_saved": false,
+      "source_cursor_advanced": false,
+      "promotion_allowed": false,
+      "seal_score_access": false,
+      "scope": "One matched trajectory per arm; reused development panels. Efficiency screen only, original quality gates both failed. No independent seed replication or generalization claim; no model promotion. Training paused."
     }
   },
   "s36_historical_resolution": {

@@ -429,3 +429,33 @@ S69 isolated full-shape synthetic pure-functional compiled stock AdamW passed al
 | embedding | 1 | 35.2342 | 8.5841 | 4.1046× |
 
 Weighted median native 0.353143243s, compiled 0.115478419s; weighted p95 0.440656800s / 0.141947400s. Exact bit parity in each of 32 chained fixture updates, all finite, nonzero updates. 69 green guards, peak 2,258,141,236 B, elapsed 14.688s, zero swap growth. Weighted speedup passed 1.5× threshold and projected reduction passed 10% floor. Amdahl uses historical 49k segmented optimizer fraction 36.22% and element-proportional coverage 97.07%; it is a projection, not real model throughput or numerical trajectory equivalence across independent processes. No real checkpoint tensors, model, data or sealed score access. Independent arithmetic and timing audit reproduced. Receipt SHA256 `3928d59e0e05e9c32884624ad93635901697cb171d070dd18626018dcd344d5b`.
+
+### S70 — Real-model compiled stock AdamW efficiency pilot (efficiency screen pass; no promotion)
+
+S70 completed a matched two-arm real-model efficiency pilot (512 updates per arm), using the same fixed training tape and native AdamW mathematics. Compiling the exact 74 specified parameter paths reduced measured steady guarded-loop latency by 25.61% (264.11→355.02 tokens/s; 1.344×). Four real same-materialized-gradient parameter/moment proofs were bit-exact and all five reused development-panel noninferiority bounds passed the predeclared margin. Both arms failed the original quality-promotion gates. Zero swap growth, no save or source-cursor advance; S52 remains the sole verified 44.52M checkpoint.
+
+Both arms began from verified S52 and replayed the identical first 512 chunks of the previously audited S61 tape (480 anchor, 16 Atlantic, 16 FinePDF per arm), native 48 visits and learning rate 1e-4. The stock arm used native AdamW; the treatment compiled the same functional update on 74 exact text-parameter paths (head, embedding and 72 expert projections), leaving the other 643 native. The native optimizer traversal and step increment were retained. Four same-materialized-gradient full-tensor parameter/first-moment/second-moment comparisons (head, embedding, expert gate and down projection) had zero raw mismatches; changed-weight counts were 13,639 / 31,765 / 128,909 / 215,588. Both first actual AD losses matched the parent witness and sampled pre-update values were unchanged. The compiled dispatch handled 37,888 updates to target leaves and 329,216 to other leaves and was restored before evaluation.
+
+| Measured metric | Stock | Compiled |
+|---|---:|---:|
+| Steady guarded-loop seconds (updates 17–512) | 478.898453 | 356.260876 |
+| Steady tokens/s | 264.106 | 355.021 |
+| Steady p95 per-step seconds | 0.979900 | 0.736125 |
+| Training computation seconds | 479.861082 | 358.784870 |
+| Training wall seconds | 494.434991 | 368.357013 |
+| Full arm wall seconds | 683.003266 | 557.020229 |
+| Packed held-out NLL | 5.403300318 | 5.403634626 |
+| Peak MLX bytes | 7,519,495,850 | 7,518,612,672 |
+| Green runtime guards | 1,146 | 1,154 |
+
+Total diagnostic training: 1,024 optimizer updates and 261,120 predicted targets across both arms, none adopted; summed arm wall 1,240.023495s and summed training computation 838.645952s (excluding the separate launch/supervisor overhead). The measured 25.61% latency reduction exceeded the predeclared 10% threshold. The document-level conditional efficiency screen also passed: all five paired lower confidence bounds were strictly above the preregistered −0.001 BPB noninferiority margin (5,000 document bootstrap draws; seed 20261221). Positive gain favors compiled.
+
+| Reused development panel | Docs | Gain BPB (compiled vs stock) | Paired 95% interval |
+|---|---:|---:|---:|
+| Original | 96 | -0.000286812 | [-0.000705693, 0.000080907] |
+| Second | 49 | -0.000214817 | [-0.000751860, 0.000308982] |
+| Reused prospective | 121 | 0.000208911 | [-0.000111246, 0.000545630] |
+| Atlantic | 40 | 0.000907414 | [-0.000611036, 0.002358496] |
+| FinePDF | 40 | 0.000200339 | [-0.000929459, 0.001306527] |
+
+Both trajectories failed the original ten immediate/cumulative quality-promotion gates. No claim of loss superiority, equivalence of independently computed gradients, independent training-seed replication, held-out generalization, or model-quality promotion is warranted. The efficiency screen is distinct from quality acceptance. Both processes exited normally; zero swap growth and no candidate, cursor advance, or sealed score access. The independently reproduced aggregates bind stock result SHA256 `1d065ba80020b786f524e3fe09e2918352998ba00557679d58faf48e82d4001a`, compiled result SHA256 `42ae229603ac0882a9e98902bf40f5d237b112a8943ab66c57e31fa071588479`, and the 140-pin static receipt `718237c6dcf0fedee70fa9cf65dd71097383d49c0690037d793c41084aae9e4a`. The active checkpoint remains S52, step 174,592, 44,520,960 predicted tokens. Training is paused.
